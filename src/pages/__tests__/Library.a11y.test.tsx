@@ -190,14 +190,14 @@ describe("Library accessibility", () => {
   });
 
   it('puts a topic read\'s step for today inside "Try this now", above the exercises', async () => {
-    render(<Library />, { initialEntries: ["/library?guide=wellbeing-anxiety-fear-worry-and-uncertainty"] });
+    render(<Library />, { initialEntries: ["/library?guide=wellbeing-thought-patterns-analysis-paralysis-and-second-guessing"] });
     const step = await screen.findByRole("heading", { name: "A small step for today" });
     const tryNow = screen.getByRole("heading", { name: "Try this now" }).closest("section") as HTMLElement;
     expect(tryNow).toContainElement(step);
-    expect(tryNow).toHaveTextContent(/Take the worry that is loudest/);
+    expect(tryNow).toHaveTextContent(/Decide one small thing today within one minute/);
     // Once only: it is no longer also a part of the article above.
     expect(screen.getAllByRole("heading", { name: "A small step for today" })).toHaveLength(1);
-    expect(screen.getAllByText(/Take the worry that is loudest/)).toHaveLength(1);
+    expect(screen.getAllByText(/Decide one small thing today within one minute/)).toHaveLength(1);
   });
 
   it("has no axe violations on a guide's detail view, bookmarked and not", async () => {
@@ -231,8 +231,8 @@ describe("Library accessibility", () => {
     expect(await screen.findByText("Common questions")).toBeInTheDocument();
     expect(screen.getByText("Related reads")).toBeInTheDocument();
     expect(screen.getByText("Last updated")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: /Why do I overthink everything\?/ }));
-    expect(await screen.findByText(/trying to feel safe or in control/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Are overthinkers just careful people\?/ }));
+    expect(await screen.findByText(/Going round puts it off/)).toBeInTheDocument();
     expect(await axe(mainOf(container))).toHaveNoViolations();
   });
 

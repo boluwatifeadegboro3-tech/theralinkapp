@@ -164,15 +164,57 @@ If you feel very sleepy, do not drive or use machines today.` },
       { heading: "When your mind says “I will never cope”", body: `Try: “I am tired, so this feels bigger than it is.” Then do only the next thing.
 
 You do not have to fix your sleep today. You only have to get to this evening.` },
+      { heading: "Why everything feels worse today", body: `After a short night, feelings get stronger and patience gets shorter. A small remark can hurt, and an ordinary problem can look as if it cannot be solved. You may be hungrier too, mostly for sweet and salty things.
+
+None of this tells you anything about your life. It tells you that you are tired. If a dark thought comes up today, write it down and look at it again after a better night. Most of them do not look the same.
+
+It works the other way round as well. If you spend the day watching yourself for signs of tiredness, you will find a great many. Notice it, and then give your attention back to what you are doing.` },
+      { heading: "If you have to work, study or look after someone", body: `- Do the thing that needs the most thought first, while the morning helps you.
+- Read important messages twice, or ask someone to look over them. Do not send anything angry today.
+- Take short breaks before you need them. Five minutes outside does more than half an hour of staring.
+- Tell one person, “I slept badly, so I am a bit slow today.” Then you do not have to pretend.
+- With children, choose the easy version of everything: bread for dinner, a film, an early bath. They will remember that you were there, not what you cooked.
+- If your work is dangerous, or other people’s safety depends on you, tell whoever is in charge. That is responsible, not weak.` },
+      { heading: "What makes the next night harder", body: `These are all understandable, and they are the usual way one bad night becomes three:
+- Lying in until late, or sleeping on the sofa in the evening.
+- Coffee, energy drinks or cola in the afternoon.
+- A drink to make sure that you sleep tonight.
+- Cancelling everything and staying in bed.
+- Reading about sleep all day, and working out how many hours you need to catch up.
+
+You do not need to catch up hour for hour. Your body does most of the repair by itself, by sleeping more deeply.` },
       { heading: "An example", body: `Ella had a terrible night before an important meeting. She wanted to cancel everything.
 
 She got up at her usual time and walked around the block. She told her colleague that she had slept badly, and did the two things that mattered. The rest she moved to Thursday. That night she went to bed at her normal time, and slept.
 
 This is a made-up example.` },
+      { heading: "A plan for today, hour by hour", body: `When you are this tired, deciding is hard. Here is a day that is already decided. Change what does not fit.
+
+- Morning: get up, open the curtains, drink some water and eat something. Go outside for ten minutes, even if it is grey.
+- Late morning: the one thing that matters most today. Everything else may be average.
+- Midday: a proper meal, and your last coffee.
+- Early afternoon: if you can hardly keep your eyes open, lie down for 20 minutes with an alarm. Otherwise take a short walk.
+- Late afternoon: easy jobs, or none.
+- Evening: something pleasant and quiet that is not about sleep. Keep the lights low for the last hour.
+- Bed: when you are sleepy, and not hours earlier than usual.` },
+      { heading: "If you are afraid of tonight", body: `It is common to start thinking about the night at about four in the afternoon. What if it happens again? That fear keeps more people awake than the bad night itself.
+
+Tell yourself what is true: “If I sleep, good. If I do not, I have already shown that I can get through the day after.” Then decide now what you will do if you wake up. If you are calm, stay in bed and rest. If you are getting frustrated, get up, sit somewhere dim, and go back when you are sleepy. Do not look at the clock.
+
+With that decided, there is nothing more to prepare. Trying hard to sleep is the one thing that does not work.` },
+      { heading: "Look back once, and then leave it", body: `Tomorrow or the day after, ask yourself once what was going on that night. Was it an argument, a worry, pain, alcohol, a late meal, or a room that was too warm? Sometimes there is an answer, and you can change something. Sometimes there is none.
+
+If nothing stands out, let it be a bad night. You do not have to find a reason for every one of them.` },
       { heading: "If someone needs you at night", body: `If a baby, a child or someone who is ill keeps waking you, much sleep advice does not fit. Share the nights if you possibly can, rest when it is offered, and let the house be untidy.
 
 If you cannot sleep even when they do, or your mood is getting darker, tell a doctor or midwife soon.` },
       { heading: "When to look for more support", body: "See a doctor if bad nights happen most of the time for more than a month, or if you nod off in the daytime without meaning to. If you are this tired and thinking about ending your life, open Get help now." },
+    ],
+    faq: [
+      { q: "Will one bad night harm me?", a: "No. Nearly everyone has them. It is unpleasant, and the risk today is mainly in driving and in doing dangerous work when you are sleepy." },
+      { q: "Should I cancel my plans for tonight?", a: "Keep the ones that do you good, and go home a little earlier. An evening with someone you like is often better than an evening of worrying about sleep." },
+      { q: "What if tonight is bad too?", a: "Then tomorrow is another day for this read. Two or three bad nights are still ordinary. If it goes on for weeks, read \"How to sleep better\", or talk to a doctor." },
+      { q: "Should I take something to sleep tonight?", a: "One bad night does not need a tablet. If you are thinking about it because there have been many, ask a doctor or pharmacist first." },
     ],
     references: [
       "Milner, C. E. & Cote, K. A. (2009). Benefits of napping in healthy adults. Journal of Sleep Research, 18(2), 272 to 281.",
@@ -259,17 +301,54 @@ Researchers call this bedtime procrastination: going to bed later than you meant
       { heading: "If there really is no time in the day", body: `Then the problem is not your bedtime. Something has to come off your day, or be shared. Pick one job this week that somebody else could do, or that can stay undone.
 
 If you stay up because you dread tomorrow, look at what you are dreading. If you stay up because that is when the house is safe or calm, please see the read “Domestic abuse and coercive control”, or open Get help.` },
+      { heading: "When you are in the middle of it", body: `It is half past twelve and you have noticed. That is the hardest part done.
+
+- Do not start with “I should go to bed.” Start with “What would I like now?” If the answer is sleep, or peace, the screen is not giving it to you.
+- Stand up before you decide. Once you are standing, half of it is done.
+- Put the phone on charge in another room, or at least out of reach.
+- Do not finish the episode. They end on purpose at the point where you want the next one. Stop in the middle, when it is quiet.
+- Be kind about it. Being angry with yourself keeps you awake for longer.
+
+If you carry on tonight after all, then enjoy it, properly. Half watching with a bad conscience is the worst of both.` },
+      { heading: "A plan for the first week", body: `Nights 1 and 2: change nothing. Write down when you wanted to go to bed, when you did, and what you were doing in between.
+
+Nights 3 and 4: put 20 minutes for yourself somewhere earlier in the day. It may be in the car, in the bath, or on a bench. Tell whoever needs to know.
+
+Nights 5 and 6: get ready for bed before your evening begins, and set an alarm for the time you would like to stop. Give it a friendly name.
+
+Night 7: look at what you wrote. What did the late hour give you that you did not get anywhere else? That is what your days need more of. Keep the one change that helped, and try one more next week.` },
+      { heading: "If you live with someone", body: `Sometimes it is the only time you have alone. Say so, before it turns into an argument: “I need some time with nobody around. It is not about you.”
+
+Sometimes it is the only time you have together, and both of you are too tired for it. Then move one evening a week forward: no washing up, no television, children in bed first.
+
+And if one of you always does the evening and the other always has it free, that is worth a conversation in daylight.` },
       { heading: "An example", body: `After the children were asleep, Mei watched videos until one. She did not even like them. What she liked was that nobody was calling her name.
 
 She asked her partner to take the children’s bath on two evenings. On those days she sits in the car with a coffee and a book for half an hour. She still watches something at night, in her pyjamas, with her teeth already brushed. It ends at half past eleven on most nights.
 
 This is a made-up example.` },
+      { heading: "If it does not work straight away", body: `Some nights you will stay up again. That does not mean that the plan has failed. Look at the day before it. Was there any time that was yours? Were you angry, lonely, or dreading the morning? The late nights often follow the days when nobody asked how you were.
+
+Count the nights that went better, and not only the ones that did not. Going from six late nights a week to three gives you back a good deal of sleep.
+
+And change one thing at a time. If you ban the phone, move your bedtime and give up your series in the same week, you will miss all of it at once, and by Thursday it will all be back.` },
+      { heading: "What to do with the time instead", body: `It should feel like yours, and it should be easy to stop. Some ideas that other people like:
+- A long shower or bath with the door locked.
+- One chapter, on paper.
+- Music in the dark, for the length of three songs.
+- A call with a friend who makes you laugh, earlier in the evening.
+- Something with your hands, such as drawing, knitting or fixing something.
+- Nothing at all. Sit with a warm drink and look out of the window.
+
+Keep the series if you love it. Just give it a place where it can end.` },
       { heading: "When to look for more support", body: `If you stay up because you are afraid to sleep, because your mind will not stop, or because you feel low or empty, the hour is not the real problem. A doctor or therapist can help with that.
 
 If you often only feel awake late at night and cannot wake in the morning, whatever you do, your body clock may run late. Tell a doctor. If you think about ending your life, open Get help now.` },
     ],
     faq: [
       { q: "Is this the same as insomnia?", a: "No. With insomnia you go to bed and cannot sleep. Here you could sleep, but you put off going to bed." },
+      { q: "I am simply a night person. Is that bad?", a: "No. Some people's body clocks run later. It is only a problem if you have to get up early and are tired all day. If you can, choose working hours that suit you." },
+      { q: "Is it the phone's fault?", a: "Partly. It is made so that you do not stop. But if you only take the phone away and leave the day as it is, you will find something else." },
       { q: "Can it really change?", a: "Probably. In one small study of 60 young adults, people who had a short programme went to bed sooner than those who waited. Larger studies are still needed." },
     ],
     references: [

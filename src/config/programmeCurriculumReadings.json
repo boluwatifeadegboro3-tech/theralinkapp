@@ -4948,7 +4948,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -4969,7 +4969,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -4977,7 +4977,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -4986,11 +4986,11 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5011,7 +5011,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5019,7 +5019,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5036,7 +5036,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5053,10 +5053,10 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -5074,7 +5074,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5099,7 +5099,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5116,7 +5116,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5128,7 +5128,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5137,7 +5137,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       }
@@ -5157,7 +5157,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5199,7 +5199,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5216,7 +5216,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5267,7 +5267,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5278,8 +5278,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5313,10 +5313,10 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5338,7 +5338,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5365,7 +5365,7 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -5382,7 +5382,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5400,7 +5400,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5417,7 +5417,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "panic-attacks",
@@ -5425,7 +5425,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5442,10 +5442,10 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5467,7 +5467,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5476,15 +5476,15 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "anxiety-body",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "anxiety-body",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "anxiety-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "anxiety-body",
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5538,7 +5538,7 @@
         "title": "Making Grounding a Skill, Not a Tool",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5547,15 +5547,15 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "anxiety-body",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "anxiety-body",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "anxiety-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "anxiety-body",
+            "sectionIndex": 5
           }
         ]
       }
@@ -5571,7 +5571,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5579,7 +5579,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "panic-attacks",
@@ -5592,14 +5592,14 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5617,11 +5617,11 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5642,15 +5642,15 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5658,7 +5658,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5667,7 +5667,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "panic-attacks",
@@ -5679,7 +5679,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -5688,14 +5688,14 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5713,7 +5713,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "panic-attacks",
@@ -5734,7 +5734,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5742,7 +5742,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5755,7 +5755,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "panic-attacks",
@@ -5767,7 +5767,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5780,15 +5780,15 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5812,7 +5812,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5825,11 +5825,11 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -5837,11 +5837,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5854,10 +5854,10 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5878,7 +5878,7 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5887,7 +5887,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5899,7 +5899,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -5908,7 +5908,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -5917,7 +5917,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -5942,7 +5942,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -5955,11 +5955,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6001,7 +6001,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6025,15 +6025,15 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "anxiety-body",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "anxiety-body",
+            "sectionIndex": 5
           }
         ]
       },
@@ -6046,11 +6046,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "panic-attacks",
@@ -6067,7 +6067,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6084,11 +6084,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6105,7 +6105,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "panic-attacks",
@@ -6126,7 +6126,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6143,7 +6143,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "panic-attacks",
@@ -6164,11 +6164,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "panic-attacks",
@@ -6181,14 +6181,14 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -6197,7 +6197,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -6214,11 +6214,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 4
+            "sectionIndex": 3
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6246,7 +6246,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6259,11 +6259,11 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6292,7 +6292,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -6313,7 +6313,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -6326,11 +6326,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6355,7 +6355,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -6376,7 +6376,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -6397,7 +6397,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -6418,7 +6418,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -6439,7 +6439,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       }
@@ -6462,7 +6462,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -6484,11 +6484,11 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -6504,7 +6504,7 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -6525,7 +6525,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -6538,7 +6538,7 @@
         "title": "Step 3: Regulate the Body First",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -6550,7 +6550,7 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -6567,12 +6567,12 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           }
         ]
       },
@@ -6609,7 +6609,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           }
         ]
@@ -6644,7 +6644,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       }
@@ -6664,7 +6664,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6680,8 +6680,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "panic-attacks",
@@ -6702,11 +6702,11 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "panic-attacks",
@@ -6726,8 +6726,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6735,7 +6735,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6755,18 +6755,18 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -6779,19 +6779,19 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 1
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           }
         ]
@@ -6800,16 +6800,16 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6821,8 +6821,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6830,7 +6830,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6850,7 +6850,7 @@
         "readings": [
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6874,8 +6874,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       },
@@ -6883,16 +6883,16 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6908,8 +6908,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6933,7 +6933,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -6953,15 +6953,15 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -6974,16 +6974,16 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -6995,8 +6995,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7004,7 +7004,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7040,15 +7040,15 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -7061,16 +7061,16 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "panic-attacks",
@@ -7086,8 +7086,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7095,7 +7095,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7118,12 +7118,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7135,15 +7135,15 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -7156,16 +7156,16 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7177,8 +7177,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7186,7 +7186,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7214,7 +7214,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -7230,12 +7230,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -7247,16 +7247,16 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           }
         ]
       },
@@ -7269,7 +7269,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -7317,12 +7317,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -7334,12 +7334,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-anxiety-fear",
@@ -7356,7 +7356,7 @@
           },
           {
             "guideId": "anxiety-body",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "avoidance-and-exposure",
@@ -24148,20 +24148,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           }
         ]
       },
@@ -24173,20 +24173,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       },
@@ -24198,20 +24198,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           }
         ]
       },
@@ -24227,12 +24227,12 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       },
@@ -24244,20 +24244,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       },
@@ -24269,16 +24269,16 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
@@ -24294,20 +24294,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           }
         ]
       }
@@ -24322,11 +24322,11 @@
         "title": "Why Worry Feels Like Planning",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -24334,16 +24334,16 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           }
         ]
       },
@@ -24351,27 +24351,27 @@
         "title": "What Real Planning Looks Like",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -24380,28 +24380,28 @@
         "title": "Using Maybe as a Skill",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           }
         ]
       },
@@ -24409,28 +24409,28 @@
         "title": "The Illusion of Control",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           }
         ]
       },
@@ -24438,28 +24438,28 @@
         "title": "The Cost of Certainty-Seeking",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           }
         ]
       },
@@ -24467,24 +24467,24 @@
         "title": "When Planning Becomes Procrastination",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -24496,24 +24496,24 @@
         "title": "Trusting Your Future Self",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
@@ -24532,7 +24532,7 @@
         "title": "Why the Present Is an Antidote",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -24540,20 +24540,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           }
         ]
       },
@@ -24565,20 +24565,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
@@ -24590,8 +24590,8 @@
         "title": "Replacing Thinking with Sensing",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
             "guideId": "thinking-traps",
@@ -24606,12 +24606,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       },
@@ -24623,24 +24623,24 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           }
         ]
       },
@@ -24648,12 +24648,12 @@
         "title": "The Five Senses Reset",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
@@ -24664,15 +24664,15 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -24689,16 +24689,16 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -24718,12 +24718,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
@@ -24742,28 +24742,28 @@
         "title": "Why Scheduling Worry Works",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           }
         ]
       },
@@ -24771,24 +24771,24 @@
         "title": "How to Do Worry Time Correctly",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
@@ -24800,20 +24800,20 @@
         "title": "Moving Worry into Action",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
@@ -24825,24 +24825,24 @@
         "title": "Protecting the Rest of the Day",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
@@ -24854,27 +24854,27 @@
         "title": "What to Do During Worry Time",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           }
         ]
@@ -24883,19 +24883,19 @@
         "title": "When Worry Time Feels Impossible",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -24903,8 +24903,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           }
         ]
       },
@@ -24912,15 +24912,15 @@
         "title": "Trusting the Container",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -24928,12 +24928,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           }
         ]
       }
@@ -24948,7 +24948,7 @@
         "title": "Why Movement Interrupts Loops",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -24956,12 +24956,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -24977,7 +24977,7 @@
         "title": "Micro-Movement for Urgent Loops",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -24985,20 +24985,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           }
         ]
       },
@@ -25006,11 +25006,11 @@
         "title": "Movement for Decision Clarity",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -25018,8 +25018,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
             "guideId": "defusion-values",
@@ -25030,7 +25030,7 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -25039,11 +25039,11 @@
         "title": "Consistent Movement Prevents Loops",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -25055,7 +25055,7 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           }
         ]
@@ -25068,20 +25068,20 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           }
         ]
       },
@@ -25089,24 +25089,24 @@
         "title": "Breaking the Stillness-Rumination Link",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -25122,7 +25122,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -25130,15 +25130,15 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -25154,23 +25154,23 @@
         "title": "Why Self-Criticism Feeds Rumination",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -25183,20 +25183,20 @@
         "title": "Compassion Is Not Excuses",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
@@ -25212,24 +25212,24 @@
         "title": "Normalising the Loop",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25245,20 +25245,20 @@
         "title": "How to Respond After You've Overthought",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25278,20 +25278,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           }
         ]
       },
@@ -25299,27 +25299,27 @@
         "title": "Compassion During Setbacks",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -25332,15 +25332,15 @@
         "title": "Building a Compassionate Inner Voice Over Time",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -25348,12 +25348,12 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       }
@@ -25376,19 +25376,19 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -25397,27 +25397,27 @@
         "title": "Training Attention Like a Muscle",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
             "sectionIndex": 2
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           }
         ]
@@ -25426,20 +25426,20 @@
         "title": "Building Uncertainty Tolerance",
         "readings": [
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
           },
           {
             "guideId": "thinking-traps",
@@ -25455,28 +25455,28 @@
         "title": "A Daily Anti-Rumination Routine",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 4
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           }
         ]
       },
@@ -25484,11 +25484,11 @@
         "title": "The Role of Sleep in Rumination",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
@@ -25500,12 +25500,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           }
         ]
       },
@@ -25521,24 +25521,24 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 2
           },
           {
             "guideId": "thinking-traps",
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 1
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 6
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           }
         ]
       },
@@ -25546,19 +25546,19 @@
         "title": "Long-Term Perspective on Change",
         "readings": [
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
             "guideId": "defusion-values",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -25566,7 +25566,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           }
         ]
@@ -25594,8 +25594,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -25619,12 +25619,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -25648,20 +25648,20 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 2
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       },
@@ -25681,8 +25681,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 3
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 4
           }
         ]
       },
@@ -25710,7 +25710,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           }
         ]
@@ -25738,12 +25738,12 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -25775,8 +25775,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           }
         ]
       },
@@ -25792,16 +25792,16 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           },
           {
             "guideId": "defusion-values",
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -25825,8 +25825,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
-            "sectionIndex": 0
+            "guideId": "how-to-stop-worrying",
+            "sectionIndex": 1
           },
           {
             "guideId": "thinking-traps",
@@ -25846,7 +25846,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
+            "guideId": "how-to-stop-overthinking",
             "sectionIndex": 0
           },
           {
@@ -25854,7 +25854,7 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "worry-vs-problem-solving",
+            "guideId": "how-to-stop-worrying",
             "sectionIndex": 3
           },
           {
@@ -25862,8 +25862,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "overthinking-exhaustion",
-            "sectionIndex": 2
+            "guideId": "how-to-stop-overthinking",
+            "sectionIndex": 1
           }
         ]
       }
@@ -30856,7 +30856,7 @@
           },
           {
             "guideId": "after-a-bad-night",
-            "sectionIndex": 5
+            "sectionIndex": 8
           }
         ]
       }

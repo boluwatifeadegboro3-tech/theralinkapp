@@ -224,42 +224,6 @@ Studies on materialism, including work by Tim Kasser, found that placing a high 
       'Kasser, T. (2002). The High Price of Materialism. MIT Press.',
     ],
   },
-  'overthinking-exhaustion': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Research on repetitive negative thinking, which includes both worry and rumination, shows it is linked with anxiety, depression, poor sleep and fatigue. It uses a lot of mental energy while rarely leading to answers.
-
-Studies on worry by Thomas Borkovec found that worry is mostly verbal and abstract, which keeps the mind busy but can stop people from fully processing feelings. Studies of setting a fixed "worry time" each day have had mixed results, but many people find this helps.
-
-Susan Nolen-Hoeksema's research showed that rumination, going over distress and its causes again and again, is linked with depression. People who ruminate after something stressful tend to feel worse for longer than those who use distraction or problem-solving.
-
-Edward Watkins describes two styles of repetitive thinking. Abstract "why" thinking ("Why does this always happen to me?") tends to deepen low mood. Concrete "how" thinking ("What happened, step by step, and what could I do next?") is more helpful. Rumination-focused CBT teaches people to shift from one to the other.
-
-Mental fatigue from overthinking can feel like physical tiredness. Activities that absorb attention, such as exercise, time in nature or creative tasks, help restore mental energy.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "Overthinking helps me prepare." Planning helps. Going over the same ground again and again usually does not.
-- "If I stop thinking about it, something bad will happen." Worry does not prevent bad events.
-- "I can think my way out of overthinking." Changing what you do, not just what you think, often helps more.
-- "Some people just overthink." It is a habit, and habits can change.
-- "Distraction is avoidance." Short, deliberate distraction can break the loop.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- Is this thinking leading to a decision or action?
-- Am I asking "why" or "how"?
-- How many times have I been over this?
-- What would help me shift my attention for a while?
-- Could I save this for a set worry time?`,
-      },
-    ],
-    extraReferences: [
-      'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
-      'Ehring, T. & Watkins, E. R. (2008). Repetitive negative thinking as a transdiagnostic process. International Journal of Cognitive Therapy, 1(3), 192 to 205.',
-    ],
-  },
   'where-self-worth-comes-from': {
     sections: [
       {
@@ -316,36 +280,6 @@ Reducing the number of small decisions, through routines, defaults and simple ru
     ],
     extraReferences: [
       'Schwartz, B. et al. (2002). Maximizing versus satisficing: happiness is a matter of choice. Journal of Personality and Social Psychology, 83(5), 1178 to 1197.',
-    ],
-  },
-  'future-anxiety': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Research by Michel Dugas and colleagues found that intolerance of uncertainty, finding it very hard to live with not knowing, is a key driver of worry. People who are less tolerant of uncertainty worry more, even about unlikely events.
-
-In one small study, people with generalised anxiety wrote down their worries and tracked what happened. About nine in ten of those worries did not come true.
-
-Treatments that help people gradually tolerate uncertainty, rather than trying to remove it, reduce worry and anxiety.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "If I worry, I'll be prepared." Planning prepares you. Worry mainly adds distress.
-- "I need to know what will happen." No one can know the future. Learning to live with uncertainty helps.
-- "Not worrying would be irresponsible." You can care about the future without constant worry.
-- "Big world events are mine to solve." You can stay informed and act where you can, without carrying it all.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- Is there something I can do about this today?
-- How have I coped with uncertainty before?
-- How likely is this outcome, really?
-- What would I focus on if I trusted myself to cope?`,
-      },
-    ],
-    extraReferences: [
-      'Dugas, M. J. & Robichaud, M. (2007). Cognitive-Behavioral Treatment for Generalized Anxiety Disorder. Routledge.',
-      'LaFreniere, L. S. & Newman, M. G. (2020). Exposing worry\u2019s deceit: percentage of untrue worries in generalized anxiety disorder treatment. Behavior Therapy, 51(3), 413 to 423.',
     ],
   },
   'not-knowing-where-to-start': {

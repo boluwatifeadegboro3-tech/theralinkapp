@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { motion, useReducedMotion } from 'framer-motion';
-import { Anchor, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy, Activity, Footprints, VolumeX, Scale, BatteryLow, CircleHelp, CloudFog, Construction, SlidersHorizontal, Hand, HandHelping, HeartHandshake, Layers, MessageCircleHeart, MessageSquareX, RotateCcw, ShieldAlert, Signpost, Sofa, Users } from 'lucide-react';
+import { Anchor, Flame, HeartCrack, Waves, HeartPulse, Brain, MoonStar, CloudRain, Snowflake, UserRound, Zap, LifeBuoy, Activity, Footprints, VolumeX, Scale, CircleHelp, CloudFog, Construction, SlidersHorizontal, Hand, HandHelping, HeartHandshake, Layers, MessageCircleHeart, MessageSquareX, RotateCcw, ShieldAlert, Signpost, Sofa, Users } from 'lucide-react';
 import { useFocusAreas } from '@/hooks/useFocusAreas';
 import { fireMilestone } from '@/lib/milestones';
 import { useAdaptiveOrder } from '@/hooks/useAdaptiveOrder';
@@ -60,7 +60,6 @@ const MOMENTS: Moment[] = [
   { id: 'disappointing-people', icon: Users, labelKey: 'tileDisappointingPeople', to: '/moments/disappointing-people', focusAffinity: ['people_pleasing','conflict_with_family'] },
   { id: 'all-or-nothing', icon: Scale, labelKey: 'tileAllOrNothing', to: '/moments/all-or-nothing', focusAffinity: ['too_hard_on_myself','perfectionism'] },
   { id: 'too-hard-on-yourself', icon: HeartHandshake, labelKey: 'tileTooHardOnYourself', to: '/moments/too-hard-on-yourself', focusAffinity: ['too_hard_on_myself','not_good_enough'] },
-  { id: 'overthinking-exhaustion', icon: BatteryLow, labelKey: 'tileOverthinkingExhaustion', to: '/moments/overthinking-exhaustion', focusAffinity: ['mind_wont_switch_off','overthinking'] },
   { id: 'control-everything', icon: SlidersHorizontal, labelKey: 'tileControlEverything', to: '/moments/control-everything', focusAffinity: ['feel_overwhelmed','everything_too_much'] },
   { id: 'asking-for-help', icon: HandHelping, labelKey: 'tileAskingForHelp', to: '/moments/asking-for-help', focusAffinity: ['struggling_to_cope','lonely'] },
   { id: 'life-figured-out', icon: Signpost, labelKey: 'tileLifeFiguredOut', to: '/moments/life-figured-out', focusAffinity: ['lost_about_direction','comparing_myself'] },

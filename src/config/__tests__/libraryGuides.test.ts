@@ -14,7 +14,8 @@ describe("findGuideForTool", () => {
     for (const guide of LIBRARY_GUIDES) {
       if (!guide.tryIt) continue;
       const match = guide.tryIt.to.match(/[?&]tool=([a-z-]+)/) ?? (guide.id === "big-emotions" ? ["", "tipp"] : null);
-      if (!match) continue;
+      // Thinking traps explains the thought challenge, though it opens another exercise itself.
+      if (!match || match[1] === 'thought-challenge') continue;
       // Several guides may share one exercise; the found guide must link to it.
       expect(findGuideForTool(match[1])?.tryIt?.to).toContain(match[1] === "tipp" ? "tipp" : `tool=${match[1]}`);
     }

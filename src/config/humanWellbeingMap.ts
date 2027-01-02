@@ -1041,7 +1041,7 @@ function snippet(body: string, max = 158): string {
  * by search on its own. Not listed in Library browsing; area reads remain the hub.
  */
 export const WELLBEING_TOPIC_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.flatMap(area =>
-  area.topics.map(topic => {
+  area.topics.filter(topic => !MERGED_READS[`wellbeing-${area.id}-${slug(topic.title)}`]).map(topic => {
     const id = `wellbeing-${area.id}-${slug(topic.title)}`;
     const detail = DETAILS[id];
     const sections = [

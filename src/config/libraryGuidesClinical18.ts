@@ -304,78 +304,6 @@ This is a composite example.`,
       'Egan, S. J. et al. (2007). The relationship between dichotomous thinking and perfectionism. Behavioural and Cognitive Psychotherapy, 35(3), 343 to 350.',
     ],
   },
-  'overthinking-exhaustion': {
-    summary: 'Going over and over things, whether it is the past or what might happen, can leave you drained without bringing answers. Learning to notice the loop and step out of it gives your mind a chance to rest.',
-    sections: [
-      {
-        heading: 'What overthinking is like',
-        body: `Overthinking usually takes two forms:
-- Rumination: going over past events, mistakes or conversations again and again
-- Worry: imagining future problems and what might go wrong
-
-You might replay a conversation for hours, analyse every possible meaning of a message, or run through endless what-if scenarios. Afterwards, you feel tired, tense and no closer to a solution.`,
-      },
-      {
-        heading: 'Why it is so tiring',
-        body: `Overthinking keeps the mind busy and the body's stress response switched on. It uses mental energy, disrupts sleep, and makes it harder to concentrate on other things. Research links rumination with depression and anxiety, and suggests that it can keep low mood going.
-
-Overthinking often feels productive, as if you are solving a problem. But going over the same ground rarely leads to new answers.`,
-      },
-      {
-        heading: 'Why we overthink',
-        body: `People overthink for many reasons: trying to understand what went wrong, avoid future mistakes, feel prepared, or gain a sense of control. Perfectionism, anxiety, low self-esteem and past difficult experiences can all make overthinking more likely.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Notice the loop. Ask: "Am I solving a problem, or going round in circles?"
-
-Name it. "I am overthinking again." This creates a little distance.
-
-Park the worry. Write the thought down and choose a time to come back to it later. The "park the worry" exercise in the Toolkit can help.
-
-Swap "why" for "how". Instead of "Why am I like this?", ask "What is one small thing I could do now?"
-
-Problem-solve if possible. If there is something you can do, choose one small step.
-
-Shift attention. Do something absorbing that uses your senses or hands, such as cooking, walking, puzzles or music.
-
-Move your body. Physical activity can interrupt the thinking cycle.
-
-Talk it out, once. Sharing a worry with someone can help, but repeatedly seeking reassurance can keep overthinking going.
-
-Practise mindfulness. Noticing thoughts without getting caught up in them is a skill that improves with practice.`,
-      },
-      {
-        heading: 'Overthinking at night',
-        body: `Overthinking often gets worse at night, when there are fewer distractions. Writing down worries earlier in the evening, keeping a notebook by the bed, and using calming techniques can help. The Library read on racing minds at night has more ideas.`,
-      },
-      {
-        heading: 'An example',
-        body: `Aisha, 31, would spend hours replaying conversations at work, wondering whether she had said the wrong thing. By evening, she felt exhausted and could not switch off.
-
-She started noticing when she was overthinking and writing the thought down with a time to revisit it. Usually, by then, it did not seem important. She also took a short walk at lunchtime to clear her head. The overthinking did not disappear, but she spent less time stuck in it and felt less drained.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'Overthinking and decisions',
-        body: `Overthinking can make decisions feel impossible, as you weigh every option endlessly. It can help to set a time limit for deciding, narrow options down to two or three, and accept that most decisions do not need to be perfect.`,
-      },
-      {
-        heading: 'In everyday life',
-        body: `When you notice yourself overthinking, try saying: "Thank you, mind. I have heard you. I will come back to this later." Then turn your attention to something in front of you.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If overthinking is constant, affecting your sleep and mood, or linked to anxiety or depression, talk to your GP or a therapist. CBT and approaches focused on rumination can help. If you are having thoughts of ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Nolen-Hoeksema, S., Wisco, B. E. & Lyubomirsky, S. (2008). Rethinking rumination. Perspectives on Psychological Science, 3(5), 400 to 424.',
-      'Watkins, E. R. (2016). Rumination-Focused Cognitive-Behavioral Therapy for Depression. Guilford Press.',
-      'Querstret, D. & Cropley, M. (2013). Assessing treatments used to reduce rumination and/or worry: a systematic review. Clinical Psychology Review, 33(8), 996 to 1009.',
-    ],
-  },
   'fear-of-disappointing-people': {
     summary: 'The fear of letting people down can drive you to overwork, overcommit and hide your own needs. Disappointing people sometimes is unavoidable, and learning to tolerate it can make life more honest and less exhausting.',
     sections: [
@@ -507,20 +435,6 @@ Learning to spot these patterns is a core part of CBT. The Library read on think
     {
       heading: 'Progress, not perfection',
       body: `A helpful phrase for all-or-nothing thinking is "progress, not perfection". Change rarely happens in one leap. Small, imperfect steps, repeated over time, usually lead further than waiting until you can do everything perfectly.`,
-    },
-  ],
-  'overthinking-exhaustion': [
-    {
-      heading: 'Seeking reassurance',
-      body: `When overthinking, it is common to seek reassurance from others: asking whether you did the right thing, whether someone is upset with you, or whether things will be okay. Reassurance can bring brief relief, but often the doubt returns, and you need more. Gradually reducing reassurance seeking, and learning to tolerate uncertainty, can help break the cycle.`,
-    },
-    {
-      heading: 'After seeing people',
-      body: `Many people replay conversations after being with others and worry about how they came across. This is especially common in social anxiety. Others are usually focused on themselves, and most small slips go unnoticed. If this is a big problem for you, the Library read on social anxiety may help.`,
-    },
-    {
-      heading: 'Reflection versus rumination',
-      body: `Not all thinking about the past is unhelpful. Reflection looks at what happened with curiosity and leads to learning or action. Rumination is repetitive, focuses on what is wrong, and goes round in circles. A useful test is to ask: "After ten minutes of thinking about this, do I have a new idea or plan, or do I just feel worse?"`,
     },
   ],
   'fear-of-disappointing-people': [

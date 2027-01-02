@@ -274,32 +274,6 @@ Fear of failure is closely linked with procrastination and avoidance. By not sta
       'Dweck, C. S. (2006). Mindset: The New Psychology of Success. Random House.',
     ],
   },
-  'thinking-traps': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Aaron Beck developed cognitive therapy in the 1960s after noticing that his patients with depression had automatic thoughts that were consistently negative and often distorted. David Burns later popularised the idea of thinking traps, or cognitive distortions, in his book Feeling Good.
-
-Hundreds of studies support cognitive behavioural therapy for anxiety and depression. Reviews of meta-analyses find it is one of the best-supported psychological treatments. Learning to spot and test thoughts is one of its core skills.
-
-The aim is not positive thinking. It is more accurate, balanced thinking. A balanced thought can still recognise a real problem, but without adding catastrophe or self-blame on top.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "Challenging thoughts means pretending everything is fine." It means checking the evidence, which sometimes confirms a real problem.
-- "If I think it, it must be true." Thoughts are mental events, and many are inaccurate, especially when we are stressed.
-- "Only people with depression have thinking traps." Everyone falls into them, especially when tired or upset.
-- "I should be able to stop negative thoughts." The aim is to notice and question them, not to stop them appearing.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- What is the thought that is bothering me most right now?
-- Which thinking trap might it be?
-- What evidence supports it, and what does not?
-- What would a fair-minded friend say about it?`,
-      },
-    ],
-  },
   'people-pleasing': {
     sections: [
       {

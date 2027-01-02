@@ -10,28 +10,6 @@ export const SEARCH_HELP = 'If you are in danger now, or think you might act on 
 
 export const SEARCH_PHRASE_GUIDES_1: LibraryGuide[] = [
   {
-    id: 'why-do-i-feel-anxious-for-no-reason',
-    category: 'anxiety',
-    title: 'Why do I feel anxious for no reason?',
-    summary: 'Anxiety that seems to come from nowhere usually has a cause you cannot see yet. How to find it, and what to do while you look.',
-    minutes: 6,
-    references: ['NHS. Generalised anxiety disorder in adults. https://www.nhs.uk', 'Barlow, D. H. (2002). Anxiety and Its Disorders (2nd ed.). Guilford Press.'],
-    tryIt: { label: 'Try the "I can\'t stop worrying" Moment', to: '/moments/anxious' },
-    sections: [
-      { heading: 'It rarely comes from nowhere', body: 'Anxiety without an obvious reason is very common. Often the cause is there, just not in plain view: a build-up of small pressures, a body that is tired or hungry, a lot of caffeine, or something coming up that you have not let yourself think about yet.' },
-      { heading: 'Common hidden causes', body: '- Too little sleep over several nights.\n- Caffeine, alcohol the day before, or skipped meals.\n- A deadline, conversation or event you keep pushing out of mind.\n- A long stretch of stress that has not had a chance to settle.\n- Hormonal changes, some medicines, or a health condition such as an overactive thyroid.' },
-      { heading: 'Find the thread', body: 'Write down when the anxiety started today and what was happening in the hour before. Do the same for a week. Patterns often show up on paper that you cannot see in the moment, such as Sunday evenings, after certain messages, or on days with little food.' },
-      { heading: 'What to do while it is here', body: '- Name it: "This is anxiety. It is uncomfortable, not dangerous."\n- Do one ordinary task with your hands, like washing up or tidying a drawer, to give your attention somewhere to go.\n- Put the thing you have been avoiding on a list with one small first step.\n- Cut back caffeine for a few days and see if it changes.' },
-      { heading: 'A small step for today', body: 'Start a short note on your phone: time, what you were doing, and how strong the anxiety was out of ten. One week of notes is often enough to spot the trigger.' },
-      { heading: 'When to look for more support', body: `If anxiety is there most days for several weeks, or it stops you working, sleeping or seeing people, talk to a GP, doctor or therapist. A check-up can also rule out physical causes. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'Can you have anxiety without a reason?', a: 'It can feel that way, but there is usually a cause you have not spotted yet, such as poor sleep, caffeine, a build-up of stress or something you are avoiding thinking about. Keeping a short log for a week often shows it.' },
-      { q: 'Is it normal to feel anxious every day?', a: 'Many people feel some anxiety most days during stressful periods. If it lasts for weeks and gets in the way of daily life, it is worth talking to a doctor or therapist.' },
-      { q: 'Can a physical problem cause anxiety?', a: 'Yes. Thyroid problems, some medicines, low blood sugar and too much caffeine can all cause anxious feelings. A doctor can check this.' },
-    ],
-  },
-  {
     id: 'how-to-calm-down-after-an-argument',
     category: 'relationships',
     title: 'How to calm down after an argument',
@@ -96,29 +74,6 @@ export const SEARCH_PHRASE_GUIDES_1: LibraryGuide[] = [
       { q: 'How do I tell my parents I am struggling?', a: 'Pick a calm moment, start with one sentence such as "I have not been doing well and I wanted to tell you", and say what you need from them. Texting first is fine if it is easier.' },
       { q: 'What if I feel like a burden?', a: 'Most people want to know when someone they care about is struggling. Saying exactly what would help makes it easier for them to support you.' },
       { q: 'Who can I talk to if I do not want to tell family?', a: 'A friend, a GP or doctor, a teacher or manager you trust, a therapist, or a helpline. You only need to start with one person.' },
-    ],
-  },
-  {
-    id: 'how-to-stop-worrying-about-what-people-think',
-    category: 'self-esteem',
-    title: 'How to stop worrying about what people think',
-    summary: 'Why other people\'s opinions feel so loud, and practical ways to make decisions by your own values instead of imagined judgement.',
-    minutes: 6,
-    references: ['Gilovich, T., Medvec, V. H., & Savitsky, K. (2000). The spotlight effect in social judgment. Journal of Personality and Social Psychology, 78(2), 211–222.', 'Neff, K. (2011). Self-Compassion. William Morrow.'],
-    tryIt: { label: 'Try the "Disappointing people" Moment', to: '/moments/disappointing-people' },
-    sections: [
-      { heading: 'Why it matters so much', body: 'Humans are wired to care about belonging, so other people\'s opinions can feel like safety itself. If you grew up having to keep others happy, that alarm may be especially sensitive.' },
-      { heading: 'People notice less than you think', body: 'Research on the "spotlight effect" shows we greatly overestimate how much others notice our mistakes, clothes or awkward moments. Most people are busy thinking about themselves.' },
-      { heading: 'Check the story', body: '- What exactly do I think they are thinking?\n- What is the evidence for that?\n- If they did think it, what would actually happen?\n- Whose opinion here really matters to me, and why?' },
-      { heading: 'Decide by your values', body: 'Before a decision, ask "What would I do if nobody was watching?" and "What matters to me here?" Then act on that in one small way. Confidence usually comes after action, not before.' },
-      { heading: 'Practise small discomfort', body: 'Do one small thing that risks mild disapproval: share an opinion in a meeting, wear what you like, say no to a minor request. Notice that the feared reaction is usually small or absent.' },
-      { heading: 'A small step for today', body: 'Pick one choice you are making to please someone. Ask what you would choose for yourself, and take one step towards it.' },
-      { heading: 'When to look for more support', body: `If fear of judgement stops you going out, working or speaking to people, it may be social anxiety, which responds well to therapy. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'Why do I care so much about what others think?', a: 'Belonging matters to everyone, and some people learned early that keeping others happy kept them safe. That makes the worry louder, but it can be retrained.' },
-      { q: 'Do people really judge me as much as I think?', a: 'Usually not. Studies on the spotlight effect show people notice far less about us than we imagine.' },
-      { q: 'Is worrying about what people think a sign of social anxiety?', a: 'Not always. If it stops you doing everyday things, such as speaking up, going out or working, it may be social anxiety, and a doctor or therapist can help.' },
     ],
   },
   {

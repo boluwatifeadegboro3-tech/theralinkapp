@@ -97,7 +97,10 @@ const GUIDE_PHOTOS: Record<string, string> = {
   'decision-fatigue': overthinkingPhoto,
   'unrealistic-expectations': hillsPhoto,
   'fear-of-failure': mistyForestPhoto,
-  'future-anxiety': riverPhoto,
+  'how-to-stop-worrying': riverPhoto,
+  'when-you-worry-most-days': lakePhoto,
+  'waiting-for-news': mistyForestPhoto,
+  'when-someone-you-love-worries': cosyPhoto,
   'feeling-behind': sunlitForestPhoto,
   'rest-without-guilt': lakePhoto,
   'people-pleasing': cosyPhoto,
@@ -127,7 +130,8 @@ const GUIDE_PHOTOS: Record<string, string> = {
   'avoidance-and-exposure': MOMENT_IMAGES.restless,
   perfectionism: MOMENT_IMAGES['self-doubt'],
   procrastination: stonesPhoto,
-  'worry-vs-problem-solving': overthinkingPhoto,
+  'how-to-stop-overthinking': overthinkingPhoto,
+  'living-with-uncertainty': hillsPhoto,
   'urges-and-cravings': MOMENT_IMAGES.anger,
   'window-of-tolerance': MOMENT_IMAGES['racing-heart'],
   'movement-and-mood': sunlitForestPhoto,
@@ -676,9 +680,10 @@ export default function Library() {
                 id: g.id, to: `/library/${g.id}`, title: read(g.title), time: minutes(g.minutes), group: grp.heading ?? say('Reads'),
                 mark: guideState.get(g.id)?.bookmarked ? <BookmarkCheck className="mt-1 h-4 w-4 text-primary" role="img" aria-label={say('Saved')} /> : undefined,
               }))),
-              ...activeArea.topics.map((topicTitle, index): TopicRow => {
+              ...activeArea.topics.flatMap((topicTitle, index): TopicRow[] => {
                 const r = TOPIC_LIST.find((g) => g.id.startsWith(`wellbeing-${activeArea.id}-`) && g.title === topicTitle);
-                return { id: `t-${index}`, to: `/library/${r?.id ?? `wellbeing-${activeArea.id}?topic=${index}`}`, title: read(topicTitle), time: minutes(r?.minutes), group: say('Key topics') };
+                // A topic whose read was merged is already listed above, as the read it joined.
+                return r ? [{ id: `t-${index}`, to: `/library/${r.id}`, title: read(topicTitle), time: minutes(r.minutes), group: say('Key topics') }] : [];
               }),
             ];
             const rows = [...new Map(reads.map((x) => [x.to, x])).values()];

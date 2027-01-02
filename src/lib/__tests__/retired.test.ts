@@ -16,7 +16,7 @@ describe('things that were replaced', () => {
   it.each(Object.entries(RETIRED_TOOLS))('%s is gone and its links open %s', (old, now) => {
     expect(ids).not.toContain(old);
     expect(ids).toContain(now);
-    expect(resolveToolkitToolRoute(old)).toBe(`/tools?tool=${now}`);
+    expect(resolveToolkitToolRoute(old)).toBe(resolveToolkitToolRoute(now));
     expect(currentToolId(old)).toBe(now);
     expect(replacedBy(now)).toContain(old);
   });

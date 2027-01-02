@@ -63,6 +63,7 @@ const MAP: Record<string, ToolRouteEntry> = {
   custom_moment: { itemKey: 'momentCustomWrite', route: '/moments/custom', category: 'moments', isTool: true },
   ashamed_kind_words: { itemKey: 'momentAshamedWrite', route: '/moments/ashamed', category: 'moments', isTool: true },
   tearful_name_it: { itemKey: 'momentTearfulWrite', route: '/moments/tearful', category: 'moments', isTool: true },
+  waiting_for_news: { itemKey: 'momentWaitingForNewsWrite', route: '/moments/waiting-for-news', category: 'moments', isTool: true },
   dreading_one_step: { itemKey: 'momentDreadingWrite', route: '/moments/dreading', category: 'moments', isTool: true },
   worst_best_likely: { itemKey: 'momentWorstBestLikelyWrite', route: '/moments/worst-best-likely', category: 'moments', isTool: true },
   ex_unsent_message: { itemKey: 'momentMessageMyExWrite', route: '/moments/message-my-ex', category: 'moments', isTool: true },

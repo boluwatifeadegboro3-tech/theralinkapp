@@ -90,6 +90,10 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     worth_knowing: "You cannot keep everyone happy all the time. Disappointing someone is not the same as hurting them.",
     this_week: "Notice one time you said yes only to avoid disappointing someone.",
   },
+  waiting_for_news: {
+    worth_knowing: 'Waiting can be harder than bad news, because there is nothing to do yet. It helps to know when the answer can come and when you will look.',
+    this_week: 'Look only at the times you chose, and ask about it once if the day has passed.',
+  },
   dreading_one_step: {
     worth_knowing: "Dread is usually worse than the thing itself. Starting, even for two minutes, often shrinks it.",
     this_week: "Do your first step before the end of the day.",
