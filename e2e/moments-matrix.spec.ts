@@ -64,6 +64,8 @@ const FLOWS: FlowSpec[] = [
   // pre-existing mismatch this test should not paper over.
   { momentType: 'cant_sleep', path: '/moments/cant-sleep' },
   { momentType: 'bad-dream', path: '/moments/bad-dream' },
+  { momentType: 'switch-off-work', path: '/moments/switch-off-work' },
+  { momentType: 'about-to-snap', path: '/moments/about-to-snap' },
   { momentType: 'waiting-for-news', path: '/moments/waiting-for-news' },
   { momentType: 'numb', path: '/moments/numb' },
   { momentType: 'anxious', path: '/moments/anxious' },

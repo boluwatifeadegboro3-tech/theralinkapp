@@ -87,6 +87,8 @@ const READY_HINTS: Record<string, string> = {
   faraway_anchors: 'one short sentence they can repeat that names where they are and that they are here now. label: "A sentence to come back to"',
   moment_ground_complete: 'one short plan for the next ten minutes, from what they wrote. label: "Your next ten minutes"',
   anxious_write: 'one action for the worry, or a set worry time, from what they wrote. label: "What to do with the worry"',
+  switch_off_work: 'their note for tomorrow, from what they wrote: the thing that is still at work, the first step and when. End with the evening thing they chose, if they wrote one. Never tell them to do any of it tonight. label: "Written down for tomorrow"',
+  about_to_snap: 'one calm sentence they could say when they go back, from the need they wrote. It begins with "I", blames nobody, and never repeats an insult from the message they did not send. Never advise shouting, hitting something or sending that message. If they may be afraid of the other person, do not write words to say to them; suggest Get help now. label: "Words for when you go back"',
   waiting_for_news: 'their plan for the wait, from what they wrote: the day they will know, who they will ring if not, and when they will look. Never guess what the answer will be. label: "Your plan for the wait"',
   bad_dream_note: 'their line for the morning, said back kindly in one sentence. Never describe or explain the dream. label: "For the morning"',
   cant_sleep_write: 'a short list (max 3 items) of what they wrote, parked for the morning. label: "Parked for the morning"',

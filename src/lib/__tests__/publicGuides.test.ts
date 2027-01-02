@@ -1,5 +1,6 @@
 import { MERGED_READS } from '../retired';
 import { LOW_MOOD_READS } from '@/config/lowMoodReads';
+import { STRESS_READS } from '@/config/stressReads';
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
@@ -27,7 +28,7 @@ describe('public Library reads', () => {
 
   it('gives every Wellbeing Map topic its own public read with a short description', () => {
     // A topic whose read was merged opens the read it joined instead, and some are written in a set of their own.
-    const merged = HUMAN_WELLBEING_MAP.flatMap((a) => a.topics.map((t) => `wellbeing-${a.id}-${t.title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')}`)).filter((id) => MERGED_READS[id] || LOW_MOOD_READS.some((g) => g.id === id)).length;
+    const merged = HUMAN_WELLBEING_MAP.flatMap((a) => a.topics.map((t) => `wellbeing-${a.id}-${t.title.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-')}`)).filter((id) => MERGED_READS[id] || [...LOW_MOOD_READS, ...STRESS_READS].some((g) => g.id === id)).length;
     const topics = HUMAN_WELLBEING_MAP.reduce((n, a) => n + a.topics.length, 0) - merged;
     expect(WELLBEING_TOPIC_GUIDES).toHaveLength(topics);
     for (const g of WELLBEING_TOPIC_GUIDES) {

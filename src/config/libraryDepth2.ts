@@ -388,35 +388,6 @@ Clear requests are more likely to be met than hints. In relationship research, p
       'Flynn, F. J. & Lake, V. K. B. (2008). If you need help, just ask. Journal of Personality and Social Psychology, 95(1), 128 to 143.',
     ],
   },
-  'too-much-to-do': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Research on cognitive load shows that working memory can hold only a few things at once. When a long list of tasks lives in your head, it competes for that limited space, which makes it harder to concentrate and adds to the feeling of overwhelm.
-
-Studies by E. J. Masicampo and Roy Baumeister found that unfinished tasks keep intruding on attention, but making a specific plan for them, even without completing them, reduces that intrusion. Writing a plan frees the mind.
-
-Long periods of overwhelm keep the stress response switched on. Over time this is linked with poor sleep, irritability and exhaustion, which in turn make tasks feel even bigger.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "I just need to work harder." When you are overwhelmed, working harder often makes things worse. Prioritising helps more.
-- "Everything is equally urgent." Usually only a few tasks truly are.
-- "Rest is a waste of time when there's so much to do." Short breaks restore focus and help you get more done.
-- "Making a list is procrastinating." A clear plan reduces mental load and helps you start.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- What absolutely has to happen today?
-- What could wait, be done to a lower standard, or be dropped?
-- Who could help?
-- What is the smallest next step on the most important task?`,
-      },
-    ],
-    extraReferences: [
-      'Masicampo, E. J. & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667 to 683.',
-    ],
-  },
   perfectionism: {
     sections: [
       {
@@ -476,36 +447,6 @@ Studies also show that chronic family conflict is linked with stress and poorer 
       'Kerr, M. E. & Bowen, M. (1988). Family Evaluation. Norton.',
     ],
   },
-  'burnout-and-exhaustion': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Christina Maslach's research, which shaped the World Health Organization's definition of burnout, describes three parts: exhaustion, cynicism or distance from work, and a reduced sense of effectiveness. Burnout is classed as an occupational phenomenon, not a medical condition, but it can lead to health problems if it continues.
-
-Maslach and Michael Leiter identified six workplace factors that drive burnout: workload, control, reward, community, fairness and values. Burnout often comes from a mismatch in one or more of these areas, not from personal weakness.
-
-Recovery research suggests that psychological detachment from work, rest, relaxation and activities that bring a sense of mastery all help. Changing the conditions that caused burnout is usually needed for recovery to last.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "Burnout is just being tired." Burnout involves exhaustion, detachment and feeling ineffective, and rest alone may not fix it.
-- "Only weak people burn out." Burnout is common in committed, caring people.
-- "A holiday will fix it." Holidays help briefly, but burnout often returns if nothing changes.
-- "It's all about the job." Caring, parenting and studying can cause burnout too.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- Which of the six areas (workload, control, reward, community, fairness, values) is most out of balance for me?
-- What drains me most each week?
-- What, even briefly, refills me?
-- What one change would make the biggest difference?`,
-      },
-    ],
-    extraReferences: [
-      'Maslach, C. & Leiter, M. P. (2016). Understanding the burnout experience. World Psychiatry, 15(2), 103 to 111.',
-      'World Health Organization (2019). Burn-out an occupational phenomenon: International Classification of Diseases.',
-    ],
-  },
   'defusion-values': {
     sections: [
       {
@@ -530,35 +471,6 @@ Studies suggest that psychological flexibility, the ability to stay present with
 - What matters most to me, deep down?
 - What is one small step towards that value I could take today, even with the thought present?`,
       },
-    ],
-  },
-  'burnout-rest': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Research by Sabine Sonnentag on recovery from work identified four experiences that help people recover: psychological detachment (mentally switching off), relaxation, mastery (learning or achieving something unrelated to work) and control (choosing how to spend your time).
-
-People who manage to detach from work in the evening report less exhaustion and better mood the next day. Checking work messages at home makes detachment harder.
-
-Sleep is central. Ongoing short or poor sleep is linked with lower mood, poorer concentration and higher risk of burnout. Protecting sleep is one of the most effective forms of rest.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "Scrolling on my phone is resting." It can feel restful but often keeps the mind busy and delays sleep.
-- "Rest has to be earned." Rest is a basic need, not a reward.
-- "Doing nothing is the only real rest." Active rest, such as a walk, a hobby or time with friends, can restore you just as well.
-- "I'll rest when things calm down." Waiting often means rest never comes.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- Which kind of rest do I need most: sleep, quiet, connection, creativity or time outdoors?
-- When do I switch off from work or duties, if at all?
-- What gets in the way of rest?
-- What is one restful thing I could protect this week?`,
-      },
-    ],
-    extraReferences: [
-      'Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221.',
     ],
   },
   'self-compassion': {

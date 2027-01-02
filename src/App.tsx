@@ -55,6 +55,8 @@ const MomentFarAway = lazyWithRetry(() => import("./pages/moments/FarAway"));
 const MomentAnger = lazyWithRetry(() => import("./pages/moments/Anger"));
 const MomentGrief = lazyWithRetry(() => import("./pages/moments/Grief"));
 const MomentCantSleep = lazyWithRetry(() => import("./pages/moments/CantSleep"));
+const MomentSwitchOffWork = lazyWithRetry(() => import("./pages/moments/SwitchOffWork"));
+const MomentAboutToSnap = lazyWithRetry(() => import("./pages/moments/AboutToSnap"));
 const MomentWaitingForNews = lazyWithRetry(() => import("./pages/moments/WaitingForNews"));
 const MomentBadDream = lazyWithRetry(() => import("./pages/moments/BadDream"));
 const MomentNumb = lazyWithRetry(() => import("./pages/moments/Numb"));
@@ -380,6 +382,8 @@ const router = createBrowserRouter(
         { path: "/moments/grief", element: <MomentGrief /> },
         { path: "/moments/cant-sleep", element: <MomentCantSleep /> },
         { path: "/moments/bad-dream", element: <MomentBadDream /> },
+        { path: "/moments/switch-off-work", element: <MomentSwitchOffWork /> },
+        { path: "/moments/about-to-snap", element: <MomentAboutToSnap /> },
         { path: "/moments/waiting-for-news", element: <MomentWaitingForNews /> },
         { path: "/moments/numb", element: <MomentNumb /> },
         { path: "/moments/anxious", element: <MomentAnxious /> },

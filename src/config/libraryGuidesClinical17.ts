@@ -6,79 +6,6 @@ import type { GuideRewrite } from './libraryGuideRewrites';
  * id, title and "Try it" link; only the summary and sections are replaced.
  */
 export const PRESSURE_REWRITES_C: Record<string, GuideRewrite> = {
-  'resting-without-earning': {
-    summary: 'Many people believe rest is something you have to earn by working hard enough first. But rest is a basic need, not a reward. Letting go of the idea of earning rest is one of the kindest things you can do for yourself.',
-    sections: [
-      {
-        heading: 'The earning rule',
-        body: `"I will rest when everything is done." "I have not done enough to deserve a break." "Other people are working harder, so I cannot stop." These thoughts reflect a common rule: that rest must be earned.
-
-The problem is that the conditions for earning rest are rarely met. There is always more to do, and the bar for "enough" keeps moving. So rest is postponed again and again, until exhaustion forces a stop.`,
-      },
-      {
-        heading: 'Where the rule comes from',
-        body: `The earning rule often grows from:
-- Childhood messages, such as play only after homework or chores
-- Feeling that love or approval depended on being helpful or achieving
-- Workplaces that reward long hours and constant availability
-- Cultural ideas that busyness equals worth, and rest equals laziness
-- Financial pressure, where time off feels like money lost
-
-Understanding where the rule came from can help you see it as something learned, rather than a truth about you.`,
-      },
-      {
-        heading: 'Rest is a need, not a prize',
-        body: `We do not make people earn food, water or sleep. Rest belongs in the same category. Without it, bodies and minds wear down: concentration falls, mood drops, illness becomes more likely, and burnout follows.
-
-Research on recovery from work shows that genuine breaks, where you mentally detach from tasks, improve wellbeing, energy and even performance. Rest is not the opposite of productivity. It is part of what makes sustained effort possible.`,
-      },
-      {
-        heading: 'What it is like to rest without earning it',
-        body: `At first, resting without having "earned" it can feel uncomfortable. You might notice guilt, restlessness, anxious thoughts, or an urge to justify yourself. These feelings are normal when breaking an old rule. They usually ease with practice.
-
-It can help to remind yourself: "I am allowed to rest because I am human, not because I have done enough."`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Rest before you are exhausted. Schedule breaks into your day and week, rather than waiting until everything is finished.
-
-Start with small doses. Five minutes with a cup of tea, a short walk, or lying down with your eyes closed all count.
-
-Notice the guilt without obeying it. Say to yourself, "I notice the thought that I have not earned this," and continue resting.
-
-Rest on ordinary days, not only on holidays or after hard work.
-
-Ask what kind of rest you need: physical, mental, social, sensory or creative.
-
-Watch for "productive rest", such as listening to work podcasts or tidying while you sit down. Sometimes genuine rest means doing nothing useful at all.`,
-      },
-      {
-        heading: 'An example',
-        body: `Daniel, 44, ran his own business and believed he could only relax once his inbox was empty. It never was. He worked most evenings and felt guilty on the rare days he took off.
-
-After a period of exhaustion, he decided to experiment: every evening at 7pm, he would stop work, whether or not he had finished. The first week, he felt anxious and checked his phone constantly. By the third week, the guilt had softened. He noticed he was sharper in the mornings and his business did not suffer. He began to see rest as part of his job, not a reward for it.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'If your circumstances make rest hard',
-        body: `For some people, rest is limited by real pressures: long working hours, low pay, caring responsibilities or health conditions. In these situations, the problem is not only beliefs about rest but lack of time and support. Small moments still matter, and so does asking for help where possible. It is also worth remembering that struggling to rest under heavy pressure is not a personal failing.`,
-      },
-      {
-        heading: 'In everyday life',
-        body: `Try choosing one small rest every day that you take regardless of what you have achieved, such as a short walk after lunch. Treat it as non-negotiable, like brushing your teeth.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If you cannot rest at all, feel constantly exhausted, or notice signs of burnout, anxiety or depression, talk to your GP or a therapist. Therapy can help you explore the beliefs that make rest feel unsafe.`,
-      },
-    ],
-    extraReferences: [
-      'Sonnentag, S. & Fritz, C. (2015). Recovery from job stress: the stressor-detachment model as an integrative framework. Journal of Organizational Behavior, 36(S1), S72 to S103.',
-      'Bennett, A. A., Bakker, A. B. & Field, J. G. (2018). Recovery from work-related effort: a meta-analysis. Journal of Organizational Behavior, 39(3), 262 to 275.',
-      'Crocker, J. & Park, L. E. (2004). The costly pursuit of self-esteem. Psychological Bulletin, 130(3), 392 to 414.',
-    ],
-  },
   'not-your-responsibility': {
     summary: 'Some people carry other people\'s feelings, problems and choices as if they were their own. Learning what is and is not yours to carry can lift a heavy weight without stopping you from caring.',
     sections: [
@@ -377,24 +304,6 @@ If you notice that someone else is trying to control you, such as monitoring, re
 
 /** Extra depth, inserted before each rewrite's support section. */
 const MORE_C: Record<string, { heading: string; body: string }[]> = {
-  'resting-without-earning': [
-    {
-      heading: 'Worth is not output',
-      body: `The belief that rest must be earned often rests on a deeper belief: that your worth depends on what you produce. Many people only feel acceptable when they are useful, busy or achieving.
-
-It can help to notice that you do not judge the people you love this way. A friend is not worth less on a day they rest. You are not either. The Library read on worth not being performance explores this further.`,
-    },
-    {
-      heading: 'Questions to ask yourself',
-      body: `When guilt about resting appears, try asking:
-- Who taught me that rest has to be earned?
-- What would happen if I rested now?
-- What will I be able to do better after rest?
-- Would I tell a friend they had to earn a break?
-
-These questions do not make the guilt vanish, but they can loosen its grip.`,
-    },
-  ],
   'not-your-responsibility': [
     {
       heading: 'Over-responsibility and anxiety',

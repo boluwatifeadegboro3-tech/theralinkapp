@@ -2,7 +2,6 @@
 export const TOPIC_SUMMARIES: Record<string, string> = {
   'wellbeing-anxiety-fear': 'Anxiety is an alarm that is trying to protect you. This read looks at worry, panic, social fear and health fears, and at how to stop your life from shrinking around them.',
   'wellbeing-thought-patterns': 'Some thinking solves things, and some only goes round. Learn to tell the two apart, and how to step out of a loop.',
-  'wellbeing-stress-overwhelm': 'Stress comes when demands are bigger than the time, energy or help you have. This read is about coping better, and about carrying less.',
   'wellbeing-emotional-regulation': 'Managing your emotions does not mean having fewer of them. It means understanding what you feel, and choosing what you do next.',
   'wellbeing-anger-conflict': 'Anger can be a clear message, or it can hide something softer. Learn how to cool down, say what you mean, and repair things afterwards.',
   'wellbeing-self-worth': 'If you find it hard to feel good enough, there is usually a history behind it. Learn where it can come from, and how to treat yourself more fairly.',
@@ -18,7 +17,6 @@ export const TOPIC_SUMMARIES: Record<string, string> = {
   'wellbeing-life-transitions': 'Even a change that you wanted can feel like a loss. Learn how to steady yourself, make big decisions, and get through the clumsy middle.',
   'wellbeing-identity-belonging': 'Who you are can have several parts, and it can change. This read is about fitting in, being open, staying safe, and finding people who understand.',
   'wellbeing-perfectionism': 'Wanting to do well is not the problem. It hurts when your right to feel acceptable depends on it. Learn how to choose what is good enough.',
-  'wellbeing-burnout-recovery': 'Burnout is a tiredness that a weekend does not touch. Learn the signs, what recovery really needs, and what has to change at work or at home.',
   'wellbeing-motivation-stuck': 'Knowing what to do and still not doing it is very common. Learn what may be in the way, and how small actions can come before motivation.',
   'wellbeing-destructive-patterns': 'If you keep getting in your own way, the pattern may once have protected you. Learn how to see it early, and plan something different.',
   'wellbeing-habits-compulsions': 'When a habit has begun to cost you more than it gives, shame rarely helps. Learn how urges work, how to plan for slips, and where to get help.',

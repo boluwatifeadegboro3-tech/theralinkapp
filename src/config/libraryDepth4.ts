@@ -82,37 +82,6 @@ He still gets the loops. He says that they are shorter now, because he recognise
 "Overthinkers are just careful people." Care leads to a decision. Loops tend to put it off.`,
     'Querstret, D. & Cropley, M. (2013). Assessing treatments used to reduce rumination and/or worry: a systematic review. Clinical Psychology Review, 33(8), 996 to 1009.',
   ),
-  'wellbeing-stress-overwhelm': topicDepth(
-    `- Everything feels equally urgent
-- You begin five things and finish none
-- Forgetting words, names, and why you came into the room
-- Snapping, crying, or feeling nothing at all
-- Headaches, a sore jaw, a stomach that objects
-- Resting without feeling rested
-
-Stress is what happens when demands are bigger than the time, energy or help you have. This means there are two sides to work on: how you cope, and how much there is.`,
-    `A review brought together 36 studies, with 55 different programmes for stress at work and 2,847 people in total. On average, people who took part had less strain afterwards than people who did not.
-
-This is encouraging, but most of these programmes taught individuals to cope. Coping skills help. They do not repair a job, a household or a system that asks for more than one person can give, and it is fair to say so.`,
-    `Empty your head on to paper. Everything, in any order. It is easier to look at a list than to carry one.
-
-Sort it into three: this week, later, and not mine. Most people find something for the last one.
-
-Choose one thing and make it small enough to begin in two minutes.
-
-Take something away. Before you add a relaxing habit, ask what could be cancelled, shared, delayed or done less well.
-
-Give your body an ending. After a hard stretch, walk, stretch, shower or change your clothes. It tells your body that this part is over.`,
-    `Lucía had a new job, a father in hospital and a boiler that had stopped working. She bought a planner. It became one more thing that she was behind on.
-
-A friend sat with her and asked about each thing, "What happens if this does not get done this week?" For eleven things out of nineteen, the answer was "nothing much". She rang her sister about the hospital visits, which she had not wanted to do. Her sister said that she had been waiting to be asked.`,
-    `"Everyone else is managing." You see their outside and your own inside.
-
-"I will rest when it is finished." It is rarely finished. Rest is part of how things get done.
-
-"Some stress is good, so more is better." A short challenge can sharpen you. Months without a break wear you down.`,
-    'Richardson, K. M. & Rothstein, H. R. (2008). Effects of occupational stress management intervention programs: a meta-analysis. Journal of Occupational Health Psychology, 13(1), 69 to 93.',
-  ),
   'wellbeing-emotional-regulation': topicDepth(
     `- Feelings that arrive at full volume, with no warning
 - Going numb, and not knowing what you feel

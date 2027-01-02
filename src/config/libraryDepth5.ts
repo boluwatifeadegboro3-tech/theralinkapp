@@ -36,42 +36,6 @@ He began to keep two columns: how long he spent, and what difference it had made
 "Perfectionists are tidy people." Many live in chaos, because nothing can be started.`,
     'Curran, T. & Hill, A. P. (2019). Perfectionism is increasing over time: a meta-analysis of birth cohort differences from 1989 to 2016. Psychological Bulletin, 145(4), 410 to 429.',
   ),
-  'wellbeing-burnout-recovery': topicDepth(
-    `- Being tired in a way that a weekend does not touch
-- Not caring about something that you used to care about very much
-- Feeling that nothing you do makes any difference
-- Dreading Sunday from Saturday lunchtime
-- Getting every cold that goes round
-- Crying in the car, and then going in
-
-The World Health Organization describes burnout as the result of long-term stress at work that has not been managed. Many people who care for others at home know the same feeling.`,
-    `Recovery needs time when your mind is truly away from work. A review of 91 groups of employees, more than 38,000 people, looked at this "detachment". People who managed to switch off tended to be less exhausted, to sleep better and to be more satisfied with life. High demands made it harder to switch off, and having support and resources made it easier.
-
-Most of these studies took a picture at one moment, so they cannot prove what causes what. And no amount of switching off can repair a job that is impossible.`,
-    `Tell someone who can change something. A manager, a doctor, a union, your family. "I am not coping, and it has been going on for months."
-
-Stop the leak first. What is the one demand that you could drop, hand over or pause this week?
-
-End the day with a ritual. Write down where you stopped and what comes first tomorrow. Close the laptop. Say it out loud if that helps: "That is enough for today."
-
-Take the email off your phone, or at least off the first screen.
-
-Do things that give something back, and not only things that empty your head. Making something, being outside, being with people who do not need you.
-
-Go back slowly. Feeling a bit better is the most dangerous time, because you will want to catch up.`,
-    `Fatima was a nurse who had never been late. One morning she sat on the edge of the bath with one shoe on, and could not think how to put on the other.
-
-She was off work for seven weeks. For the first three she mostly slept, and felt guilty. Then she started to walk to the canal. When she went back it was for three short days, and she had asked not to be the person who always says yes to extra shifts. She was asked in the second week. She said no, and shook. They found somebody else.`,
-    `"Burnout means that you are not strong enough." It often happens to people who cared a lot, for a long time, with too little help.
-
-"A holiday will fix it." It may give you enough energy to see the problem. If nothing changes, it returns.
-
-"It is only stress." Stress is often too much: too many demands, too much feeling. Burnout is often not enough: nothing left.
-
-Burnout and depression can look alike. If you feel hopeless in every part of your life, please see a doctor.`,
-    'Wendsche, J. & Lohmann-Haislah, A. (2017). A meta-analysis on antecedents and outcomes of detachment from work. Frontiers in Psychology, 7, 2072.',
-    'World Health Organization (2019). Burn-out an occupational phenomenon: International Classification of Diseases.',
-  ),
   'wellbeing-motivation-stuck': topicDepth(
     `- Knowing what to do and watching yourself not do it
 - Waiting for Monday, or January, or a feeling
