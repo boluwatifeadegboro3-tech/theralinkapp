@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
@@ -6,6 +7,8 @@ import { format } from '@/lib/dateFormat';
 import {
   assessmentTrends, sleepMoodLink, actionEfficacy,
 } from '@/lib/progressExtras';
+import { toast } from '@/hooks/use-toast';
+import type { SummaryPart } from '@/lib/summaryPdf';
 import { useSay } from '@/i18n/plain';
 import { useTranslation } from 'react-i18next';
 import { CHECKUPS } from '@/lib/checkups';
@@ -39,44 +42,57 @@ function useExtras() {
   });
 }
 
-const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-
-/** A plain one-page summary to print or save as PDF for a GP or another professional. */
+/** One plain page for a doctor or another professional: read here first, then saved as a PDF to print or send. */
 export function PrintSummaryCard({ summary, score, className }: { summary: string; score: number | null; className: string }) {
   const say = useSay();
-  const { t: tr } = useTranslation();
+  const { t: tr, i18n } = useTranslation();
+  const [saving, setSaving] = useState(false);
   const { data, isError, refetch } = useExtras();
   // A page for a doctor must never quietly leave out what could not be read.
   if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
-  const print = () => {
-    // A hidden frame instead of window.open: popups are blocked on phones and
-    // installed apps, which made this button silently do nothing.
-    document.getElementById('tl-print-frame')?.remove();
-    const frame = document.createElement('iframe');
-    frame.id = 'tl-print-frame';
-    frame.setAttribute('aria-hidden', 'true');
-    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;';
-    document.body.appendChild(frame);
-    const w = frame.contentWindow;
-    if (!w) return;
-    const rows = (data?.assessments ?? []).map((t) => `<tr><td>${esc(say(CHECKUPS[t.type as AssessmentType].name))} (${FORM[t.type]})</td><td>${t.count > 1 ? `${t.first} → ${t.latest}` : t.latest}</td><td>${esc(getSeverityLabel(tr, t.latestSeverity as SeverityLevel, t.type === 'who5'))}</td><td>${esc(format(new Date(t.latestDate), 'd MMM yyyy'))}</td></tr>`).join('');
-    const helps = (data?.actions ?? []).map((a) => `<li>${esc(say('{{title}}: helped {{helpful}} of the {{rated}} times it was rated', { title: a.title, helpful: a.helpful, rated: a.rated }))}</li>`).join('');
-    w.document.open();
-    w.document.write(`<!doctype html><html><head><title>${esc(say('Theralink summary'))}</title><style>body{font-family:system-ui,sans-serif;max-width:720px;margin:32px auto;color:#1a1a1a;line-height:1.5}h1{font-size:20px}h2{font-size:14px;text-transform:uppercase;letter-spacing:.05em;color:#555;margin-top:24px}table{width:100%;border-collapse:collapse;font-size:13px}td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}small{color:#666}</style></head><body>
-<h1>${esc(say('Theralink wellbeing summary'))}</h1><small>${esc(say('Created {{date}}. Self-reported by the client. Not a diagnosis.', { date: format(new Date(), 'd MMM yyyy') }))}</small>
-<h2>${esc(say('Overall'))}</h2><p>${score != null ? say('Wellbeing score: {{score}}/100. ', { score }) : ''}${esc(summary || '')}</p>
-${rows ? `<h2>${esc(say('Questionnaires'))}</h2><table><tr><th>${esc(say('Measure'))}</th><th>${esc(say('Score'))}</th><th>${esc(say('Latest level'))}</th><th>${esc(say('Date'))}</th></tr>${rows}</table>` : ''}
-${data?.sleep ? `<h2>${esc(say('Sleep and mood'))}</h2><p>${esc(say('Mood averaged {{low}}/10 after poor sleep and {{good}}/10 after good sleep.', { low: data.sleep.lowSleepMood, good: data.sleep.goodSleepMood }))}</p>` : ''}
-${helps ? `<h2>${esc(say('What helped'))}</h2><ul>${helps}</ul>` : ''}
-</body></html>`);
-    w.document.close();
-    setTimeout(() => { w.focus(); w.print(); }, 250);
+  const overall = [score != null ? say('Wellbeing score: {{score}}/100. ', { score }).trim() : '', summary || ''].filter(Boolean);
+  const parts: SummaryPart[] = data ? [
+    { heading: say('Overall'), lines: overall },
+    {
+      heading: say('Questionnaires'),
+      lines: data.assessments.map((a) => [
+        `${say(CHECKUPS[a.type as AssessmentType].name)} (${FORM[a.type]}): ${a.count > 1 ? `${a.first} → ${a.latest}` : a.latest}`,
+        getSeverityLabel(tr, a.latestSeverity as SeverityLevel, a.type === 'who5'),
+        format(new Date(a.latestDate), 'd MMM yyyy'),
+      ].join(' · ')),
+    },
+    { heading: say('Sleep and mood'), lines: data.sleep ? [say('Mood averaged {{low}}/10 after poor sleep and {{good}}/10 after good sleep.', { low: data.sleep.lowSleepMood, good: data.sleep.goodSleepMood })] : [] },
+    { heading: say('What helped'), lines: data.actions.map((a) => say('{{title}}: helped {{helpful}} of the {{rated}} times it was rated', { title: a.title, helpful: a.helpful, rated: a.rated })) },
+  ].filter((part) => part.lines.length > 0) : [];
+  const note = say('Created {{date}}. Self-reported by the client. Not a diagnosis.', { date: format(new Date(), 'd MMM yyyy') });
+  const save = async () => {
+    if (saving) return;
+    setSaving(true);
+    try {
+      const { saveSummaryPdf } = await import('@/lib/summaryPdf');
+      await saveSummaryPdf({ title: say('Theralink wellbeing summary'), note, parts, rtl: i18n.dir() === 'rtl', file: `theralink-summary-${format(new Date(), 'yyyy-MM-dd')}.pdf` });
+    } catch {
+      toast({ title: say('This could not be saved. Please try again.'), variant: 'destructive' });
+    } finally {
+      setSaving(false);
+    }
   };
   return (
     <section className={className}>
       <h2 className="font-display text-[22px] leading-snug text-foreground">{say('Print for a doctor')}</h2>
-      <p className="mt-1.5 text-[16px] leading-relaxed text-muted-foreground">{say('One page about your last 30 days. You can also save it as a PDF.')}</p>
-      <button type="button" onClick={print} disabled={!data} className="mt-5 flex min-h-12 w-full items-center justify-center rounded-full border-[1.5px] border-forest px-5 text-[16px] font-semibold text-forest hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-60 dark:border-foreground dark:text-foreground">{say('Print')}</button>
+      <p className="mt-1.5 text-[16px] leading-relaxed text-muted-foreground">{say('One page about your last 30 days. Save it, then print it or send it.')}</p>
+      {parts.length > 0 && (
+        <div className="mt-4 space-y-4 rounded-[16px] bg-sage-pale/60 px-5 py-5">
+          {parts.map((part) => (
+            <div key={part.heading}>
+              <h3 className="font-sans text-[15px] font-semibold text-forest dark:text-foreground">{part.heading}</h3>
+              {part.lines.map((line) => <p key={line} className="mt-1 break-words text-[16px] leading-relaxed text-foreground">{line}</p>)}
+            </div>
+          ))}
+          <p className="text-[14px] text-muted-foreground">{note}</p>
+        </div>
+      )}
+      <button type="button" onClick={() => void save()} disabled={!data || saving} className="mt-5 flex min-h-12 w-full items-center justify-center rounded-full border-[1.5px] border-forest px-5 text-[16px] font-semibold text-forest hover:bg-forest/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 dark:border-foreground dark:text-foreground">{saving ? say('Saving…') : say('Save as PDF')}</button>
     </section>
   );
 }

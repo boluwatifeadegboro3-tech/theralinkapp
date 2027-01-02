@@ -75,7 +75,8 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
             .gte('scheduled_for', new Date().toISOString())
             .order('scheduled_for', { ascending: true })
             .limit(1),
-          supabase.rpc('get_client_risk_flags_for_therapist', {
+          // Someone without an account has no flags to read, and asking about them is refused.
+          client.is_external ? { data: [], error: null } : supabase.rpc('get_client_risk_flags_for_therapist', {
             p_therapist_id: user.id,
             p_client_id: client.client_user_id,
           }),
@@ -117,7 +118,7 @@ export function ClientDetailSheet({ client, open, onOpenChange, onChat }: Client
   };
 
   const refetchRiskFlags = async () => {
-    if (!user) return;
+    if (!user || client.is_external) return;
     const { data, error } = await supabase.rpc('get_client_risk_flags_for_therapist', { p_therapist_id: user.id, p_client_id: client.client_user_id });
     setFlagsFailed(!!error);
     if (error) return;

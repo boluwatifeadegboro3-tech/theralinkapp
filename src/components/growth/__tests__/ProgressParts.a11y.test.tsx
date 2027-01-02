@@ -76,7 +76,7 @@ describe('Share or print', () => {
   it('shows only printing without a therapist, and says so when that could not be read', async () => {
     s.links = { data: [], error: null };
     const { unmount } = show(share);
-    expect(await screen.findByRole('button', { name: 'Print' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Save as PDF' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Send' })).not.toBeInTheDocument();
     unmount();
     s.links = { data: [], error: { message: 'down' } };
