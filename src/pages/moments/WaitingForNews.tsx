@@ -20,8 +20,8 @@ export default function WaitingForNews() {
       steps={[
         {
           icon: CircleHelp, label: 'What are you waiting for?', body: 'Pick any that fit.', kind: 'choice', field: 'waiting',
-          options: ['Medical results', 'A job, an exam or a decision', 'An answer from someone', 'Something else'],
-          optionKeywords: [['medical', 'results', 'scan', 'biopsy', 'blood test', 'doctor', 'hospital'], ['job', 'interview', 'exam', 'decision', 'application', 'visa', 'court'], ['answer', 'reply', 'text', 'message', 'call back'], ['something else', 'other']],
+          options: ['Medical results', 'A job, an exam or a decision', 'An answer from someone'],
+          optionKeywords: [['medical', 'results', 'scan', 'biopsy', 'blood test', 'doctor', 'hospital'], ['job', 'interview', 'exam', 'decision', 'application', 'visa', 'court'], ['answer', 'reply', 'text', 'message', 'call back']],
         },
         { icon: CalendarClock, label: 'When will you know?', body: 'Write the latest day you could hear, and who you will ring if you have not. If you do not know, your step for today is to ask.', kind: 'write', field: 'when', placeholder: 'By… If not, I will ring…' },
         { icon: HeartPulse, label: 'If you feel worse', body: 'If something new appears or you feel worse, ring your doctor. You do not have to wait for the date.', onlyFor: [0], doneLabel: 'Okay', waitForTap: true, notAPlan: true },

@@ -9,6 +9,7 @@ export const WORRY_READS: LibraryGuide[] = [
   {
     id: "how-to-stop-worrying",
     category: 'anxiety',
+    subtopic: 'Worry',
     title: "How to stop worrying so much",
     summary: "How to tell a real problem from a “what if”, what to do with each, and how to give worry less of your day.",
     minutes: 6,
@@ -208,6 +209,7 @@ If your thoughts turn to ending your life, or to others being better off without
   {
     id: "when-you-worry-most-days",
     category: 'anxiety',
+    subtopic: 'Worry',
     title: "When you worry most days: generalised anxiety",
     summary: "What generalised anxiety is, how it differs from ordinary worry, what treatment is like, and how to ask for it.",
     minutes: 6,
@@ -313,6 +315,7 @@ If you have chest pain that is new or severe, faint, or cannot get your breath, 
   {
     id: "waiting-for-news",
     category: 'anxiety',
+    subtopic: 'Worry',
     title: "Waiting for news: how to get through not knowing",
     summary: "For test results, a job, an exam or a decision. What makes waiting so hard, and how to get through the days.",
     minutes: 6,
@@ -405,6 +408,7 @@ If the not knowing becomes too much and you think about ending your life, open G
   {
     id: "when-someone-you-love-worries",
     category: 'anxiety',
+    subtopic: 'Worry',
     title: "When someone you love worries all the time",
     summary: "How to be kind without answering the same question again and again, what to say instead, and how to look after yourself.",
     minutes: 6,
@@ -699,6 +703,7 @@ If your thoughts tell you that you are a burden, that there is no hope, or that 
   {
     id: "anxiety-body",
     category: 'anxiety',
+    subtopic: 'Worry',
     title: "Why anxiety lives in the body",
     summary: "What each feeling in your body is for, what to do while it is there, and which signs need a doctor.",
     minutes: 6,
@@ -792,6 +797,7 @@ If you feel so bad that you think about ending your life, open Get help now.` },
   {
     id: "why-do-i-feel-anxious-for-no-reason",
     category: 'anxiety',
+    subtopic: 'Worry',
     title: "Why do I feel anxious for no reason?",
     summary: "The hidden reasons behind anxiety that seems to come from nowhere, and how to find yours.",
     minutes: 6,

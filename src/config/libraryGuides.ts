@@ -117,7 +117,7 @@ export interface LibraryGuide {
 
 /** Ordered subtopics for categories that group their guides. */
 export const LIBRARY_SUBTOPICS: Partial<Record<LibraryGuideCategory, string[]>> = {
-  anxiety: ['Panic', 'Social anxiety', 'Health worries', 'Phobias and avoidance', 'Performance and public speaking', 'Intrusive thoughts and OCD'],
+  anxiety: ['Worry', 'Panic', 'Social anxiety', 'Health worries', 'Phobias and avoidance', 'Performance and public speaking', 'Intrusive thoughts and OCD'],
   'trauma-informed': ['Understanding trauma', 'Childhood experiences', 'Complex and long-term trauma', 'Abuse and violence'],
   relationships: ['Breakups and endings', 'Conflict and communication', 'Closeness and distance', 'Trust and betrayal', 'Healthy and unhealthy relationships', 'Family'],
   'work-and-money': ['Work and study stress'],
@@ -1368,7 +1368,7 @@ for (const guide of LIBRARY_GUIDES) {
 // TIPP's guide links to the standalone /tools/tipp route rather than
 // AllToolsHub's ?tool= query form, so it doesn't match the pattern above.
 // Several reads point at these, so the one that explains each is named here.
-for (const [tool, read] of [['park-the-worry', 'how-to-stop-overthinking'], ['worry-tree', 'how-to-stop-worrying'], ['anxiety-cycle', 'anxiety-body'], ['thought-challenge', 'thinking-traps'], ['test-a-worry', 'thinking-traps'], ['fear-first-ladder', 'avoidance-and-exposure'], ['mood-rumination-switch', 'how-to-stop-overthinking'], ['panic-card', 'panic-attacks']]) {
+for (const [tool, read] of [['park-the-worry', 'how-to-stop-overthinking'], ['worry-tree', 'how-to-stop-worrying'], ['anxiety-cycle', 'anxiety-body'], ['thought-challenge', 'thinking-traps'], ['fear-first-ladder', 'avoidance-and-exposure'], ['mood-rumination-switch', 'how-to-stop-overthinking'], ['panic-card', 'panic-attacks']]) {
   TOOL_ID_TO_GUIDE.set(tool, LIBRARY_GUIDES.find((g) => g.id === read)!);
 }
 TOOL_ID_TO_GUIDE.set('tipp', LIBRARY_GUIDES.find((g) => g.id === 'big-emotions')!);

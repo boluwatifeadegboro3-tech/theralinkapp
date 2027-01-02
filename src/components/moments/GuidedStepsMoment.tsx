@@ -417,7 +417,7 @@ export function GuidedStepsMoment({
                     const ownOpen = own.length > 0 || openOwn === field;
                     return (
                       <div className="mt-5 text-left">
-                        {!current.single && <p className="mb-2 text-center text-[13px] text-muted-foreground">{t('newMoments.pickAny', 'Pick any that fit.')}</p>}
+                        {!current.single && current.body !== say('Pick any that fit.') && <p className="mb-2 text-center text-[13px] text-muted-foreground">{t('newMoments.pickAny', 'Pick any that fit.')}</p>}
                         <div className="grid gap-2" role="group" aria-label={current.label}>
                           {current.options?.map((option, oi) => {
                             const on = mine.includes(oi);
