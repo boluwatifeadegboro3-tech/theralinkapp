@@ -9837,6 +9837,10 @@ export type Database = {
         Args: { p_id: string; p_settings: Json }
         Returns: Json
       }
+      tell_therapist_not_safe: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
       therapist_accepts_card_payments: {
         Args: { _therapist_id: string }
         Returns: boolean
