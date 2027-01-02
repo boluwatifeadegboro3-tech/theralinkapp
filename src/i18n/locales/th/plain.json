@@ -5939,5 +5939,17 @@
   "Add more detail": "เพิ่มรายละเอียด",
   "What you sent, and how it went.": "สิ่งที่คุณส่งไป และผลเป็นอย่างไร",
   "They see it in My therapist. Your notes stay private.": "แผนจะแสดงในหน้านักบำบัดของฉัน บันทึกของคุณยังคงเป็นส่วนตัว",
-  "Ask about fees": "สอบถามค่าบริการ"
+  "Ask about fees": "สอบถามค่าบริการ",
+  "Nothing here yet.": "ยังไม่มีอะไรที่นี่",
+  "You sent": "สิ่งที่คุณส่ง",
+  "To talk about": "เรื่องที่จะคุย",
+  "Their week": "สัปดาห์ของเขา",
+  "Last time": "ครั้งที่แล้ว",
+  "Start with these": "เริ่มจากเรื่องเหล่านี้",
+  "{{name}} wants to talk about": "{{name}} อยากคุยเรื่อง",
+  "Theralink suggests": "Theralink แนะนำ",
+  "What {{name}} said helped": "สิ่งที่ {{name}} บอกว่าช่วยได้",
+  "Nothing was written down as agreed last time.": "ครั้งที่แล้วไม่ได้จดสิ่งที่ตกลงกันไว้",
+  "Prepared {{when}}": "จัดเตรียม {{when}}",
+  "See everyone": "ดูทุกคน"
 }

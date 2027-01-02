@@ -5939,5 +5939,17 @@
   "Add more detail": "הוספת פרטים",
   "What you sent, and how it went.": "מה שלחתם, ואיך זה הלך.",
   "They see it in My therapist. Your notes stay private.": "התוכנית מופיעה תחת המטפל/ת שלי. ההערות שלכם נשארות פרטיות.",
-  "Ask about fees": "שאלו על המחירים"
+  "Ask about fees": "שאלו על המחירים",
+  "Nothing here yet.": "אין כאן עדיין כלום.",
+  "You sent": "מה ששלחתם",
+  "To talk about": "לשוחח על",
+  "Their week": "השבוע שלהם",
+  "Last time": "בפעם הקודמת",
+  "Start with these": "להתחיל מאלה",
+  "{{name}} wants to talk about": "הנושאים ש-{{name}} רוצה לדבר עליהם",
+  "Theralink suggests": "Theralink מציעה",
+  "What {{name}} said helped": "מה עזר, לפי {{name}}",
+  "Nothing was written down as agreed last time.": "לא נרשם מה סוכם בפעם הקודמת.",
+  "Prepared {{when}}": "הוכן {{when}}",
+  "See everyone": "הצגת כולם"
 }

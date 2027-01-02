@@ -5939,5 +5939,17 @@
   "Add more detail": "Lägg till mer detaljer",
   "What you sent, and how it went.": "Vad du skickade, och hur det gick.",
   "They see it in My therapist. Your notes stay private.": "Planen syns under Min terapeut. Dina anteckningar förblir privata.",
-  "Ask about fees": "Fråga om priser"
+  "Ask about fees": "Fråga om priser",
+  "Nothing here yet.": "Här finns inget än.",
+  "You sent": "Du har skickat",
+  "To talk about": "Att prata om",
+  "Their week": "Veckan",
+  "Last time": "Förra gången",
+  "Start with these": "Börja med dessa",
+  "{{name}} wants to talk about": "{{name}} vill prata om",
+  "Theralink suggests": "Theralink föreslår",
+  "What {{name}} said helped": "Det {{name}} sa hjälpte",
+  "Nothing was written down as agreed last time.": "Inget antecknades om vad ni kom överens om förra gången.",
+  "Prepared {{when}}": "Förberett {{when}}",
+  "See everyone": "Visa alla"
 }

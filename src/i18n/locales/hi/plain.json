@@ -5939,5 +5939,17 @@
   "Add more detail": "और जानकारी जोड़ें",
   "What you sent, and how it went.": "आपने क्या भेजा, और कैसा रहा।",
   "They see it in My therapist. Your notes stay private.": "योजना \"मेरे थेरेपिस्ट\" में दिखती है। आपके नोट निजी रहते हैं।",
-  "Ask about fees": "शुल्क के बारे में पूछें"
+  "Ask about fees": "शुल्क के बारे में पूछें",
+  "Nothing here yet.": "यहाँ अभी कुछ नहीं है।",
+  "You sent": "आपने जो भेजा",
+  "To talk about": "बात करने के लिए",
+  "Their week": "उनका हफ़्ता",
+  "Last time": "पिछली बार",
+  "Start with these": "इनसे शुरू करें",
+  "{{name}} wants to talk about": "{{name}} इन पर बात करना चाहते हैं",
+  "Theralink suggests": "Theralink का सुझाव",
+  "What {{name}} said helped": "{{name}} ने क्या मददगार बताया",
+  "Nothing was written down as agreed last time.": "पिछली बार क्या तय हुआ, यह लिखा नहीं गया था।",
+  "Prepared {{when}}": "तैयार किया गया {{when}}",
+  "See everyone": "सभी को देखें"
 }

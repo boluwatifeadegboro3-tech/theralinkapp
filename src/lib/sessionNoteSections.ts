@@ -63,3 +63,15 @@ export function parseNoteSections(text: string | null | undefined): NoteSection[
   if (current.heading || current.blocks.length) sections.push(current);
   return sections;
 }
+
+/** A note's words by SOAP box. Words that belong to no box go to the first, so nothing is lost. */
+export function splitSoap(text: string): Record<'S' | 'O' | 'A' | 'P', string> {
+  const out = { S: '', O: '', A: '', P: '' };
+  let at: keyof typeof out = 'S';
+  for (const line of text.split('\n')) {
+    const soap = SOAP_RE.exec(line.trim());
+    if (soap) at = soap[1].toUpperCase() as keyof typeof out;
+    else out[at] += `${line}\n`;
+  }
+  return { S: out.S.trimEnd(), O: out.O.trim(), A: out.A.trim(), P: out.P.trim() };
+}

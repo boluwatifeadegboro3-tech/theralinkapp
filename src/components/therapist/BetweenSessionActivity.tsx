@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ClipboardList, CheckCircle2, Clock, AlertCircle, Eye } from 'lucide-react';
+import { ClipboardList, CheckCircle2, ChevronRight, Clock, AlertCircle, Eye } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 import type { Assignment } from './types';
 import { AssignmentOutcome } from './AssignmentOutcome';
 import { AssignmentReviewDialog } from './AssignmentReviewDialog';
 import { format } from '@/lib/dateFormat';
+import { useSay } from '@/i18n/plain';
+import { RowGroup, rowNote, rowTitle } from './PartTabs';
 
 interface BetweenSessionActivityProps {
   assignments: Assignment[];
@@ -110,6 +112,47 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
           onOpenChange={(o) => { if (!o) setReviewing(null); }}
         />
       )}
+    </div>
+  );
+}
+
+/** What the therapist sent this person: what is still waiting, then what is done. Each opens to all of it. */
+export function WhatYouSent({ assignments }: BetweenSessionActivityProps) {
+  const { t } = useTranslation('therapist');
+  const say = useSay();
+  const [reviewing, setReviewing] = useState<{ assignment: Assignment; statusLabel: string } | null>(null);
+  const isLate = (a: Assignment) => a.status !== 'completed' && !!a.due_date && new Date(a.due_date) < new Date();
+  const statusOf = (a: Assignment) => (a.status === 'completed' ? t('betweenSessionActivity.status.done', 'Done')
+    : isLate(a) ? t('betweenSessionActivity.status.overdue', 'Overdue')
+    : a.status === 'in_progress' ? t('betweenSessionActivity.status.started', 'Started')
+    : t('betweenSessionActivity.status.notStarted', 'Not started'));
+  const day = (iso: string) => format(new Date(iso), 'd MMM');
+  const detail = (a: Assignment) => (a.status === 'completed'
+    ? [a.completed_at ? day(a.completed_at) : null, a.client_notes ? `“${a.client_notes}”` : null]
+    : [statusOf(a), a.due_date ? t('assignmentReview.due', 'Due {{date}}', { date: day(a.due_date) }) : null]
+  ).filter(Boolean).join('. ') || t('betweenSessionActivity.sentOn', 'Sent {{date}}', { date: day(a.created_at) });
+  const group = (title: string, items: Assignment[]) => items.length > 0 && (
+    <RowGroup title={title}>
+      {items.map((a) => (
+        <li key={a.id}>
+          <button type="button" onClick={() => setReviewing({ assignment: a, statusLabel: statusOf(a) })}
+            className="flex w-full items-center gap-3.5 px-5 py-4 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-6">
+            <span className="min-w-0 flex-1">
+              <span className={rowTitle}>{a.title}</span>{' '}
+              <span className={`${rowNote} line-clamp-2 ${isLate(a) ? 'text-[#7a3a1e] dark:text-[#e8b79d]' : ''}`}>{detail(a)}</span>
+            </span>
+            <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground rtl:rotate-180" aria-hidden="true" />
+          </button>
+        </li>
+      ))}
+    </RowGroup>
+  );
+  return (
+    <div className="space-y-6">
+      {assignments.length === 0 && <p className="rounded-[22px] border border-card-border bg-card px-5 py-5 text-[16px] text-muted-foreground">{t('betweenSessionActivity.noAssignments')}</p>}
+      {group(say('Waiting'), assignments.filter((a) => a.status !== 'completed'))}
+      {group(say('Done'), assignments.filter((a) => a.status === 'completed'))}
+      {reviewing && <AssignmentReviewDialog assignment={reviewing.assignment} statusLabel={reviewing.statusLabel} open onOpenChange={(o) => { if (!o) setReviewing(null); }} />}
     </div>
   );
 }

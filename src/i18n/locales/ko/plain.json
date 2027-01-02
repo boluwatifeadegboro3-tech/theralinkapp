@@ -5939,5 +5939,17 @@
   "Add more detail": "자세히 쓰기",
   "What you sent, and how it went.": "보낸 것과 그 결과.",
   "They see it in My therapist. Your notes stay private.": "계획은 '내 치료사'에 표시돼요. 내 메모는 비공개로 유지돼요.",
-  "Ask about fees": "요금 문의"
+  "Ask about fees": "요금 문의",
+  "Nothing here yet.": "아직 아무것도 없습니다.",
+  "You sent": "보낸 것",
+  "To talk about": "이야기할 것",
+  "Their week": "이번 주",
+  "Last time": "지난번",
+  "Start with these": "여기서 시작하세요",
+  "{{name}} wants to talk about": "{{name}} 님이 이야기하고 싶은 것",
+  "Theralink suggests": "Theralink의 제안",
+  "What {{name}} said helped": "{{name}} 님이 도움이 되었다고 한 것",
+  "Nothing was written down as agreed last time.": "지난번에 합의한 내용이 기록되지 않았습니다.",
+  "Prepared {{when}}": "{{when}} 준비됨",
+  "See everyone": "모두 보기"
 }

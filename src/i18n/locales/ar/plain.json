@@ -5939,5 +5939,17 @@
   "Add more detail": "إضافة تفاصيل أكثر",
   "What you sent, and how it went.": "ما أرسلته، وكيف سار.",
   "They see it in My therapist. Your notes stay private.": "تظهر الخطة في قسم معالجي. وتبقى ملاحظاتك خاصة.",
-  "Ask about fees": "اسأل عن الرسوم"
+  "Ask about fees": "اسأل عن الرسوم",
+  "Nothing here yet.": "لا يوجد شيء هنا بعد.",
+  "You sent": "ما أرسلته",
+  "To talk about": "للحديث عنه",
+  "Their week": "أسبوعه",
+  "Last time": "المرة السابقة",
+  "Start with these": "ابدأ بهذه",
+  "{{name}} wants to talk about": "يريد {{name}} التحدث عن",
+  "Theralink suggests": "يقترح Theralink",
+  "What {{name}} said helped": "ما قال {{name}} إنه ساعد",
+  "Nothing was written down as agreed last time.": "لم يُدوَّن أي اتفاق في المرة السابقة.",
+  "Prepared {{when}}": "أُعدّ {{when}}",
+  "See everyone": "عرض الجميع"
 }

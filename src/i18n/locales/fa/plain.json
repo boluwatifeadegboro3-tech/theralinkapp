@@ -5939,5 +5939,17 @@
   "Add more detail": "افزودن جزئیات بیشتر",
   "What you sent, and how it went.": "آنچه فرستادید و چطور پیش رفت.",
   "They see it in My therapist. Your notes stay private.": "برنامه در بخش درمانگر من دیده می‌شود. یادداشت‌های شما خصوصی می‌مانند.",
-  "Ask about fees": "درباره هزینه‌ها بپرسید"
+  "Ask about fees": "درباره هزینه‌ها بپرسید",
+  "Nothing here yet.": "هنوز چیزی اینجا نیست.",
+  "You sent": "آنچه فرستادید",
+  "To talk about": "برای گفت‌وگو",
+  "Their week": "هفتهٔ او",
+  "Last time": "دفعهٔ قبل",
+  "Start with these": "با این‌ها شروع کنید",
+  "{{name}} wants to talk about": "{{name}} می‌خواهد دربارهٔ این‌ها حرف بزند",
+  "Theralink suggests": "پیشنهاد Theralink",
+  "What {{name}} said helped": "آنچه {{name}} گفت کمک کرد",
+  "Nothing was written down as agreed last time.": "دفعهٔ قبل چیزی به‌عنوان توافق نوشته نشد.",
+  "Prepared {{when}}": "آماده‌شده {{when}}",
+  "See everyone": "دیدن همه"
 }

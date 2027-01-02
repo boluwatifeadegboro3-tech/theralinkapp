@@ -15,6 +15,12 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '
 import { useToast } from '@/hooks/use-toast';
 import { Copy, ExternalLink } from 'lucide-react';
 import type { Client } from './types';
+import { useSearchParams } from 'react-router-dom';
+import { parseNoteSections } from '@/lib/sessionNoteSections';
+import { SessionNoteBody } from './SessionNoteBody';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 
 export type SavedKind = 'quick' | 'session' | 'homework';
 export type SavedFilter = 'all' | SavedKind;
@@ -31,7 +37,13 @@ export interface SavedItem {
   body?: string;
   /** Extra labelled details (session type, due date, link…). */
   details?: { label: string; value: string; href?: string }[];
+  /** A session note's own parts: what was agreed, and the focus for next time. */
+  note?: { agreed: string[]; focus: string | null };
 }
+
+const lines = (value: unknown): string[] => (Array.isArray(value) ? value.filter((x): x is string => typeof x === 'string' && !!x.trim()) : []);
+/** A note's first words, without the headings around them. */
+const plainPreview = (text: string | null) => parseNoteSections(text).flatMap((s) => s.blocks.flatMap((b) => b.lines)).join(' ').slice(0, 400);
 
 /** Pure helpers so the filtering rules can be tested without the network. */
 export function filterSavedItems(items: SavedItem[], filter: SavedFilter, query: string, nameFor: (id: string) => string): SavedItem[] {
@@ -81,12 +93,16 @@ export function TherapistSavedView({
   onOpenClient: (clientId: string) => void;
 }) {
   const say = useSay();
-  const { t } = useTranslation('therapist');
+  const { t } = useTranslation(['therapist', 'common']);
   const { user } = useAuth();
   const [items, setItems] = useState<SavedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [failed, setFailed] = useState(false);
-  const [filter, setFilter] = useState<SavedFilter>('all');
+  // Opened from one person's page: only theirs, read on their own so an older note is never cut off by other people's.
+  const [params, setParams] = useSearchParams();
+  const onlyClient = params.get('client');
+  const [filter, setFilter] = useState<SavedFilter>(params.get('kind') === 'session' ? 'session' : 'all');
+  const [deleting, setDeleting] = useState<SavedItem | null>(null);
   const [query, setQuery] = useState('');
   const [openItem, setOpenItem] = useState<SavedItem | null>(null);
   const [unfolded, setUnfolded] = useState<string[]>([]);
@@ -104,17 +120,31 @@ export function TherapistSavedView({
   }, [activeClients]);
   const nameFor = useCallback((id: string) => names.get(id) || t('therapistSaved.unknownClient', 'Client'), [names, t]);
 
+  const removeNote = async () => {
+    if (!deleting) return;
+    const { error } = await supabase.from('therapist_session_notes').delete().eq('id', deleting.id.slice(2));
+    setDeleting(null);
+    if (error) { toast({ title: t('sessionNotes.deleteNoteFailed'), variant: 'destructive' }); return; }
+    setItems((all) => all.filter((i) => i.id !== deleting.id));
+    setOpenItem(null);
+    toast({ title: t('sessionNotes.noteDeleted') });
+  };
+
   const load = useCallback(async () => {
     if (!user) return;
     setLoading(true);
     setFailed(false);
     try {
+      const mine = { therapist_id: user.id, ...(onlyClient ? { client_id: onlyClient } : {}) };
       const [quick, session, homework] = await Promise.all([
-        supabase.from('therapist_quick_notes').select('id, client_id, note_content, note_type, created_at').eq('therapist_id', user.id).order('created_at', { ascending: false }).limit(200),
-        supabase.from('therapist_session_notes').select('id, client_id, note_content, content, session_type, session_date, created_at').eq('therapist_id', user.id).order('created_at', { ascending: false }).limit(200),
-        supabase.from('therapist_assignments').select('id, client_id, title, instructions, personal_note, status, created_at, due_date, resource_url, assignment_type, completed_at, client_notes').eq('therapist_id', user.id).order('created_at', { ascending: false }).limit(200),
+        supabase.from('therapist_quick_notes').select('id, client_id, note_content, note_type, created_at').match(mine).order('created_at', { ascending: false }).limit(200),
+        supabase.from('therapist_session_notes').select('id, client_id, note_content, content, session_type, session_date, created_at, key_themes, action_items, next_session_focus').match(mine).order('created_at', { ascending: false }).limit(200),
+        supabase.from('therapist_assignments').select('id, client_id, title, instructions, personal_note, status, created_at, due_date, resource_url, assignment_type, completed_at, client_notes').match(mine).order('created_at', { ascending: false }).limit(200),
       ]);
       if (quick.error || session.error || homework.error) throw quick.error || session.error || homework.error;
+      const typeLabel = (type: string) => ({
+        initial: t('sessionNotes.initial'), 'follow-up': t('sessionNotes.followUp'), crisis: t('sessionNotes.crisis'), 'check-in': t('sessionNotes.checkIn'), review: t('sessionNotes.review'),
+      } as Record<string, string>)[type] ?? type.replace(/[-_]+/g, ' ');
       const next: SavedItem[] = [
         ...(quick.data ?? []).map((r) => ({
           id: `q-${r.id}`, kind: 'quick' as const, clientId: r.client_id,
@@ -123,9 +153,10 @@ export function TherapistSavedView({
         })),
         ...(session.data ?? []).map((r) => ({
           id: `s-${r.id}`, kind: 'session' as const, clientId: r.client_id,
-          title: t('therapistSaved.kinds.sessionNotes', 'Session notes'), preview: (r.note_content || r.content || '').slice(0, 400), body: r.note_content || r.content || '',
+          title: lines(r.key_themes).join(', ') || t('therapistSaved.kinds.sessionNotes', 'Session notes'), preview: plainPreview(r.note_content || r.content) || lines(r.action_items)[0] || r.next_session_focus || '',
+          note: { agreed: lines(r.action_items), focus: r.next_session_focus }, body: r.note_content || r.content || '',
           details: [
-            ...(r.session_type ? [{ label: t('therapistSaved.detail.sessionType', 'Session type'), value: String(r.session_type) }] : []),
+            ...(r.session_type ? [{ label: t('therapistSaved.detail.sessionType', 'Session type'), value: typeLabel(r.session_type) }] : []),
             ...(r.session_date ? [{ label: t('therapistSaved.detail.sessionDate', 'Session date'), value: format(new Date(r.session_date), 'd MMM yyyy') }] : []),
           ],
           date: r.created_at || r.session_date,
@@ -148,7 +179,7 @@ export function TherapistSavedView({
     } finally {
       setLoading(false);
     }
-  }, [user, t]);
+  }, [user, t, onlyClient]);
 
   // eslint-disable-next-line react-hooks/set-state-in-effect -- async fetch-on-mount; the data setState calls run after the awaited Supabase queries resolve
   useEffect(() => { void load(); }, [load]);
@@ -175,7 +206,8 @@ export function TherapistSavedView({
     <div className="mx-auto w-full max-w-3xl space-y-4 px-4 pb-10 pt-4 sm:px-8">
       <PhotoHeader
         image={savedPhoto}
-        title={t('therapistSaved.title', 'Saved')}
+        back={onlyClient ? { fallback: `/therapist?view=workspace&client=${onlyClient}&wtab=clinical`, label: t('common:actions.back') } : undefined}
+        title={(onlyClient && names.get(onlyClient)) || t('therapistSaved.title', 'Saved')}
         subtitle={loading
           ? undefined
           : t('therapistSaved.headerSummary', '{{notes}} notes · {{practices}} practices sent', { notes: noteCount, practices: practiceCount })}
@@ -227,7 +259,7 @@ export function TherapistSavedView({
       ) : (
         groups.map((group) => {
           const heading = group.name ?? say('Other clients');
-          const all = unfolded.includes(group.key);
+          const all = !!onlyClient || unfolded.includes(group.key);
           return (
             <section key={group.key} aria-labelledby={`saved-${group.key}`} className="pt-3">
               <div className="mb-3 flex items-center gap-3 px-1">
@@ -270,6 +302,23 @@ export function TherapistSavedView({
         })
       )}
 
+      {onlyClient && !loading && (
+        <button type="button" onClick={() => setParams({ view: 'saved' })} className="min-h-11 px-1 text-[15px] font-semibold text-forest underline-offset-4 hover:underline dark:text-foreground">{say('See everyone')}</button>
+      )}
+
+      <AlertDialog open={!!deleting} onOpenChange={(o) => { if (!o) setDeleting(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('sessionNotes.deleteConfirmTitle')}</AlertDialogTitle>
+            <AlertDialogDescription>{t('sessionNotes.deleteConfirmDesc')}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t('clients.cancel')}</AlertDialogCancel>
+            <AlertDialogAction onClick={() => void removeNote()} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">{t('sessionNotes.deleteConfirmBtn')}</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
       <Sheet open={!!openItem} onOpenChange={(o) => { if (!o) setOpenItem(null); }}>
         <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto">
           {openItem && (() => {
@@ -303,7 +352,9 @@ export function TherapistSavedView({
                   </dl>
                 )}
                 <div className="rounded-2xl border border-border bg-card p-4">
-                  {openItem.body?.trim()
+                  {openItem.note
+                    ? <SessionNoteBody text={openItem.body ?? ''} agreed={openItem.note.agreed} focus={openItem.note.focus} />
+                    : openItem.body?.trim()
                     ? <p className="whitespace-pre-line text-[15px] leading-7 text-foreground">{openItem.body}</p>
                     : <p className="text-sm text-muted-foreground">{t('therapistSaved.noText', 'No written text was saved with this item.')}</p>}
                 </div>
@@ -318,6 +369,9 @@ export function TherapistSavedView({
                   <Button size="sm" className="rounded-full" onClick={() => { const id = openItem.clientId; setOpenItem(null); onOpenClient(id); }}>
                     {t('therapistSaved.openClient', 'Open in workspace')}
                   </Button>
+                  {openItem.kind === 'session' && (
+                    <Button variant="ghost" size="sm" className="rounded-full text-destructive hover:text-destructive" onClick={() => setDeleting(openItem)}>{t('sessionNotes.deleteNote')}</Button>
+                  )}
                 </div>
               </div>
             );

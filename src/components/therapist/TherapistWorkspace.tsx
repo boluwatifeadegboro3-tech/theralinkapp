@@ -9,13 +9,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger } from '@/components/u
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { SessionNotesEditor } from './SessionNotesEditor';
-import { SessionNotesHistory } from './SessionNotesHistory';
 import { SessionPrepTab } from './SessionPrepTab';
-import { BetweenSessionActivity } from './BetweenSessionActivity';
+import { WhatYouSent } from './BetweenSessionActivity';
 import { WorkspaceClinicalContext } from './WorkspaceClinicalContext';
 import { ClientSharedEntries } from './ClientSharedEntries';
 import { ClientCheckups } from './ClientCheckups';
 import { ClientHelpAndSteps } from './ClientHelpAndSteps';
+import { PartTabs } from './PartTabs';
 import { OpenSafetyFlags } from './OpenSafetyFlags';
 import { WorkspaceEmptyState } from './WorkspaceEmptyState';
 import { SessionAgenda } from '@/components/session/SessionAgenda';
@@ -114,7 +114,7 @@ export function TherapistWorkspace({
   const { t } = useTranslation('therapist');
   const reduceMotion = useReducedMotion();
   const [selectedClientId, setSelectedClientId] = useState<string>(startClient?.client_user_id || '');
-  const [notesRefreshTrigger, setNotesRefreshTrigger] = useState(0);
+  const [sharedPlace, setSharedPlace] = useState<'days' | 'checkups' | 'about' | 'sent'>('days');
   const [selectedTCId, setSelectedTCId] = useState<string>(startClient?.therapistClientId || '');
 
   useEffect(() => {
@@ -203,6 +203,7 @@ export function TherapistWorkspace({
 
   const handleClientChange = (clientUserId: string) => {
     setNoteFrom('');
+    setSharedPlace('days');
     setSelectedClientId(clientUserId);
     const client = activeClients.find(c => c.client_user_id === clientUserId);
     setSelectedTCId(client?.therapistClientId || '');
@@ -446,7 +447,14 @@ export function TherapistWorkspace({
             )}
           </div>
         )}
-        {photoPart && <div className="mt-2"><PartPhoto part={photoPart} name={personName} title={partTitle[photoPart]} headingRef={nameRef} /></div>}
+        {photoPart && <div className="mt-2"><PartPhoto part={photoPart} name={personName} title={partTitle[photoPart]} headingRef={nameRef}>
+          {photoPart === 'clinical' && !isExample && (
+            <button type="button" onClick={() => navigate(`/therapist?view=saved&kind=session&client=${selectedClientId}`, { state: { consoleView: 'saved' } })}
+              className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 text-[16px] font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+              {say('Earlier notes')} <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </button>
+          )}
+        </PartPhoto></div>}
       </header>
 
       {isExample ? (
@@ -502,6 +510,7 @@ export function TherapistWorkspace({
             isLoading={prepClientId === selectedClientId ? prepLoading : false}
             generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
             onWriteNote={() => setActiveTab('clinical')}
+            when={nextLine}
             onAddTopic={selectedTCId ? () => setActiveTab('topics') : undefined}
           />
         </div>
@@ -509,30 +518,33 @@ export function TherapistWorkspace({
 
       {/* What the client chose to share, then what the therapist sent them */}
       {activeTab === 'shared' && selectedClientId && (
-        <div className="space-y-10">
+        <div className="space-y-6">
           {!selectedClient?.is_external && (
             <>
-              <ClientSharedEntries
-                key={`shared-${selectedClientId}`}
-                clientId={selectedClientId}
-                clientName={selectedClient?.profile.nickname || undefined}
-                onAddTopic={selectedTCId ? addTopic : undefined}
-                onWriteNote={(text) => { setNoteFrom(text); setActiveTab('clinical'); }}
-              />
-              <ClientCheckups key={`checkups-${selectedClientId}`} clientId={selectedClientId} />
-              <ClientHelpAndSteps key={`help-${selectedClientId}`} clientId={selectedClientId} />
+              <PartTabs label={partTitle.shared} value={sharedPlace} onChange={(id) => setSharedPlace(id)} tabs={[
+                { id: 'days', label: say('Day by day') },
+                { id: 'checkups', label: say('Check-ups') },
+                { id: 'about', label: say('About {{name}}', { name: personName }) },
+                { id: 'sent', label: say('You sent') },
+              ]} />
+              {/* All four stay in place, so what is new is still marked after looking at another. */}
+              <div hidden={sharedPlace !== 'days'}>
+                <ClientSharedEntries
+                  key={`shared-${selectedClientId}`}
+                  clientId={selectedClientId}
+                  clientName={selectedClient?.profile.nickname || undefined}
+                  onAddTopic={selectedTCId ? addTopic : undefined}
+                  onWriteNote={(text) => { setNoteFrom(text); setActiveTab('clinical'); }}
+                />
+              </div>
+              <div hidden={sharedPlace !== 'checkups'}><ClientCheckups key={`checkups-${selectedClientId}`} clientId={selectedClientId} /></div>
+              <div hidden={sharedPlace !== 'about'}><ClientHelpAndSteps key={`help-${selectedClientId}`} clientId={selectedClientId} /></div>
             </>
           )}
-          <section aria-labelledby="you-shared" className="space-y-3">
-            <div className="flex flex-wrap items-end justify-between gap-3 px-1">
-              <div>
-                <h2 id="you-shared" className="font-display text-[26px] leading-tight text-foreground">{t('workspace.sections.youShared', 'You shared')}</h2>
-                <p className="mt-1 text-[15px] text-muted-foreground">{say('What you sent, and how it went.')}</p>
-              </div>
-              {!selectedClient?.is_external && onAssign && <Button className="h-12 rounded-full px-6 text-[16px]" onClick={() => onAssign(selectedClientId)}>{say('Share something')}</Button>}
-            </div>
-            <BetweenSessionActivity assignments={clientAssignments} compact />
-          </section>
+          <div hidden={!selectedClient?.is_external && sharedPlace !== 'sent'} className="space-y-6">
+            <WhatYouSent assignments={clientAssignments} />
+            {!selectedClient?.is_external && onAssign && <Button className="h-[52px] rounded-full px-7 text-[16px]" onClick={() => onAssign(selectedClientId)}>{say('Share something')}</Button>}
+          </div>
         </div>
       )}
 
@@ -545,7 +557,7 @@ export function TherapistWorkspace({
             clientId={selectedClientId}
             clientName={selectedClient?.profile.nickname || undefined}
             startWith={noteFrom}
-            onSave={() => { setNoteFrom(''); setNotesRefreshTrigger((n) => n + 1); }}
+            onSave={() => { setNoteFrom(''); }}
             onDirtyChange={markDirty}
             canSendPractices={!selectedClient?.is_external}
             onRequestFlagConcern={(draftNote) => {
@@ -554,11 +566,6 @@ export function TherapistWorkspace({
             }}
           />
           {safetyOn && selectedTCId && safetyRow(say('Safety'), [say('Safety conversation'), say('Safety plan'), say('Safeguarding')].join(', '), () => openSafety())}
-          <SessionNotesHistory
-            therapistId={user.id}
-            clientId={selectedClientId}
-            refreshTrigger={notesRefreshTrigger}
-          />
         </div>
       )}
 

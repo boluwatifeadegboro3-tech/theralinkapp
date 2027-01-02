@@ -22,3 +22,5 @@
 - The console's menus only change the address (`goToView`, with `state.consoleView`); the section follows once the address has really changed. Never set the section directly as well: a page with unsaved words (`useUnsavedChangesGuard`) could then not hold the move and ask.
 - Saved lists one group per person (`groupByPerson`), three items each before "Show more"; people whose name is not known share one last group, never a client's.
 - The plan page reads first: each part of the treatment plan opens on its own, and saving or sharing sends only what changed, so an older copy on screen never overwrites another part.
+- Shared has four places (`PartTabs`): Day by day (one box for each date), Check-ups, About the client, You sent. A client without an account only has what was sent.
+- Earlier session notes live only in Saved. "Earlier notes" opens `/therapist?view=saved&kind=session&client=<id>`, which reads that person's alone so old notes are never cut off; agreed steps, focus next time and Delete are there too.

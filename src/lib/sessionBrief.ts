@@ -190,6 +190,8 @@ export interface BriefPoint {
 }
 
 export interface GuideBrief {
+  /** Two or three sentences to take in at a glance. Empty for briefs saved before this was added. */
+  short?: string;
   since: string;
   /** Each day they shared something on. Empty for briefs saved before days were added. */
   days?: { day: string; text: string; felt: string }[];
@@ -204,8 +206,9 @@ export interface GuideBrief {
   recordOnly: boolean;
 }
 
-type GuideKey = 'since' | 'days' | 'points' | 'theirs' | 'focus' | 'fromLast' | 'helped' | 'changed';
+type GuideKey = 'short' | 'since' | 'days' | 'points' | 'theirs' | 'focus' | 'fromLast' | 'helped' | 'changed';
 const GUIDE_HEADINGS: Record<string, GuideKey> = {
+  'in short': 'short',
   'since last session': 'since',
   'their days': 'days',
   'points to talk about': 'points',
@@ -242,7 +245,8 @@ export function parseGuideBrief(raw: string | null | undefined): GuideBrief | nu
   if (!sections.has('points') || !sections.has('since')) return null;
   const isEmpty = (s: string) => GUIDE_EMPTY.some((re) => re.test(s));
 
-  const since = (sections.get('since') ?? []).map((l) => l.replace(/^-\s*/, '')).join(' ').trim();
+  const prose = (key: GuideKey) => { const text = (sections.get(key) ?? []).map((l) => l.replace(/^-\s*/, '')).join(' ').trim(); return isEmpty(text) ? '' : text; };
+  const since = prose('since');
 
   const points: BriefPoint[] = [];
   for (const line of sections.get('points') ?? []) {
@@ -287,7 +291,8 @@ export function parseGuideBrief(raw: string | null | undefined): GuideBrief | nu
   return {
     theirs,
     focus,
-    since: isEmpty(since) ? '' : since,
+    short: prose('short'),
+    since,
     days,
     points: points.filter((p) => p.title && !isEmpty(p.title)).slice(0, 5),
     fromLast,

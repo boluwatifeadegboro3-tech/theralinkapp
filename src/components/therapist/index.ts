@@ -1,5 +1,4 @@
 export { SessionNotesEditor } from './SessionNotesEditor';
-export { SessionNotesHistory } from './SessionNotesHistory';
 
 export { TherapistSubscriptionCard } from './TherapistSubscriptionCard';
 export { TherapistUpgradeModal } from './TherapistUpgradeModal';

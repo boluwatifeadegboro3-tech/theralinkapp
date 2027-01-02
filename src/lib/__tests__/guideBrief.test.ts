@@ -25,6 +25,11 @@ Ask: "What goes through your mind when you wake?"
 - [Easier] Less on edge at work.`;
 
 describe('parseGuideBrief', () => {
+  it('reads the short version on top, and opens a brief saved without one', () => {
+    expect(parseGuideBrief(`1. In short\nA hard week, then steadier.\n${SAMPLE}`)!.short).toBe('A hard week, then steadier.');
+    expect(parseGuideBrief(SAMPLE)!.short).toBe('');
+  });
+
   it('reads each part of the hand-over', () => {
     const b = parseGuideBrief(SAMPLE)!;
     expect(b.since).toMatch(/^Work took over/);

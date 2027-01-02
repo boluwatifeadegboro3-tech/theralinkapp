@@ -5939,5 +5939,17 @@
   "Add more detail": "Προσθέστε περισσότερες λεπτομέρειες",
   "What you sent, and how it went.": "Τι στείλατε και πώς πήγε.",
   "They see it in My therapist. Your notes stay private.": "Το πλάνο φαίνεται στην ενότητα «Ο θεραπευτής μου». Οι σημειώσεις σας μένουν ιδιωτικές.",
-  "Ask about fees": "Ρωτήστε για τις χρεώσεις"
+  "Ask about fees": "Ρωτήστε για τις χρεώσεις",
+  "Nothing here yet.": "Δεν υπάρχει τίποτα εδώ ακόμη.",
+  "You sent": "Όσα στείλατε",
+  "To talk about": "Προς συζήτηση",
+  "Their week": "Η εβδομάδα τους",
+  "Last time": "Την προηγούμενη φορά",
+  "Start with these": "Ξεκινήστε με αυτά",
+  "{{name}} wants to talk about": "Θέλει να μιλήσει για (από {{name}})",
+  "Theralink suggests": "Το Theralink προτείνει",
+  "What {{name}} said helped": "Τι είπε ότι βοήθησε: {{name}}",
+  "Nothing was written down as agreed last time.": "Δεν σημειώθηκε κάποια συμφωνία την προηγούμενη φορά.",
+  "Prepared {{when}}": "Ετοιμάστηκε {{when}}",
+  "See everyone": "Δείτε τους όλους"
 }

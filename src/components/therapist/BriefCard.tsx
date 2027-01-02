@@ -19,7 +19,7 @@ export function BriefCard({ brief, example, name, onOpen }: { brief: string | nu
       <section aria-labelledby="brief-card-title" className="on-photo flex flex-col rounded-[26px] bg-[#1f4636] px-6 py-6 text-white">
         <h2 id="brief-card-title" className="font-sans text-[15px] font-semibold text-white/90">{t('workspace.tabs.brief', 'Before the session')}</h2>
         <p className="mt-2 line-clamp-[8] break-words font-display text-[21px] leading-snug text-white">
-          {guide?.since || (brief ? t('guideBrief.nothingSince', 'Nothing shared since you last met.') : t('sessionPrep.descriptionShort', 'A short read before you meet.'))}
+          {guide?.short || guide?.since || (brief ? t('guideBrief.nothingSince', 'Nothing shared since you last met.') : t('sessionPrep.descriptionShort', 'A short read before you meet.'))}
         </p>
         {inside.length > 0 && <ul className="mt-4 space-y-1 text-[16px] text-white/90">{inside.map((line) => <li key={line}>{line}</li>)}</ul>}
         <div className="min-h-5 flex-1" />

@@ -5939,5 +5939,17 @@
   "Add more detail": "Lisää tarkempia tietoja",
   "What you sent, and how it went.": "Mitä lähetit ja miten se meni.",
   "They see it in My therapist. Your notes stay private.": "Suunnitelma näkyy kohdassa Oma terapeutti. Muistiinpanosi pysyvät yksityisinä.",
-  "Ask about fees": "Kysy hinnoista"
+  "Ask about fees": "Kysy hinnoista",
+  "Nothing here yet.": "Täällä ei ole vielä mitään.",
+  "You sent": "Lähettämäsi",
+  "To talk about": "Puheenaiheet",
+  "Their week": "Viikko",
+  "Last time": "Viime kerralla",
+  "Start with these": "Aloita näistä",
+  "{{name}} wants to talk about": "{{name}} haluaa puhua näistä",
+  "Theralink suggests": "Theralink ehdottaa",
+  "What {{name}} said helped": "Mikä auttoi: {{name}}",
+  "Nothing was written down as agreed last time.": "Viime kerralla ei kirjattu, mitä sovittiin.",
+  "Prepared {{when}}": "Valmisteltu {{when}}",
+  "See everyone": "Näytä kaikki"
 }

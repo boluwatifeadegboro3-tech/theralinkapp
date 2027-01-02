@@ -12,6 +12,7 @@ import type { Week, WeekDay } from './week.ts';
 type Say = (english: string, values?: Values) => string;
 
 export const BRIEF_HEADINGS = [
+  'In short',
   'Since last session',
   'Their days',
   'Points to talk about',
@@ -75,10 +76,13 @@ Rules:
 
 Output exactly these numbered headings, in this order, with lines in exactly these shapes:
 
-1. Since last session
+1. In short
+Two or three short plain sentences, no bullets and no quotation marks, that the therapist can take in just before the door opens: how the time went overall, the one or two things that mattered most, and where the client is now. Do not copy sentences from the next section. If nothing was shared, write only "Nothing shared since you last met."
+
+2. Since last session
 Six to nine plain sentences, no bullets, telling the time since they last met as it happened, in order: the main events, the people in them by name, what was said or done, what the client did, how they took it, any turn it took, and where things stand now. Use the particular details they gave (the time, the place, the message, the meal they skipped) and their own short phrases in quotation marks. The therapist should be able to picture the time, not just know that it was "hard". Use week.days, inTheirWords and momentsUsed. Say plainly if part of the time was quiet. If nothing was shared, write only "Nothing shared since you last met."
 
-2. Their days
+3. Their days
 One line for every day in week.days, oldest first, each shaped exactly:
 - day | what happened | feelings
 Copy the day label exactly as given. In one to four sentences (up to 80 words) say what happened that day: the situation, who was there, what was said or done, how the client took it, what they did next and how it ended. If two entries on one day differ, say how the day changed. If they used an exercise or a Moment, say what they wrote in it and what they said about it afterwards. If they only chose feelings, say just that. Leave out anything they did not say; never fill a gap with a likely detail.
@@ -86,7 +90,7 @@ Feelings are only the words in that day's felt, separated by commas. If there ar
 appSuggested lists steps the app offered after a check-in. The client did not choose them: never write that they planned, agreed to, tried or did one unless they say so themselves.
 If week.days is empty, write "- No days to show."
 
-3. Points to talk about
+4. Points to talk about
 Three to five points, most important first, chosen by you from everything shared: what the client keeps coming back to, what they found hard to say (hardToSay), what has changed, what links up across entries, what was agreed and not done, and what they asked to talk about (clientTopics). Each point is a block of lines shaped exactly:
 - Point: a short title in plain words
 Why: three to five sentences explaining this point: what happened and when, what they said about it, how it connects to other things they shared or to the plan and goals, and, gently, what may be underneath it. Use their own short phrases in quotation marks.
@@ -94,28 +98,28 @@ Said: "a quote from inTheirWords" | source · date
 Ask: "an open question the therapist could say aloud"
 Give one or two Said lines and one or two Ask lines per point. If nothing was shared, write only "- Point: Nothing shared since you last met" followed by "Why: You could ask how the time has been."
 
-4. What they want to talk about
+5. What they want to talk about
 Up to five lines: first everything in clientTopics, then anything they keep coming back to across two or more entries that is not already a topic, shaped exactly:
 - the topic, in their own words or close to them | one to three sentences: where it came up, what they wrote about it, and what they seem to want from talking about it if they said so | where it is from, such as Added to your topics, or Check-in · date
 If there is nothing, write "- They haven't added anything to talk about."
 
-5. Where to focus
+6. Where to focus
 Up to three lines: where you suggest the therapist puts the session's time, each shaped exactly:
 - a short title saying what to work on | two to four sentences: why this, now, from what the client shared, the plan, its goals and what was agreed, and what working on it could look like in the session | Send: id
 Do not repeat a point word for word: a point says what happened, this says what to work on. Offer it as an idea for the therapist to weigh, never an instruction, and never name a diagnosis.
 Send is optional: the id of ONE exercise from exercisesToSend that truly fits, copied exactly. If none clearly fits, if it was already sent (practices), or if the client may be in danger, leave out "| Send:". If there is not enough to go on, write "- Nothing more to suggest this time."
 
-6. From last session
+7. From last session
 One line per thing agreed or planned last time, from carriedFromLastNote, earlierSessions, plan and practices, shaped exactly:
 - [status] what was agreed | what happened since, in one to three sentences, with the day and their words where they gave them, what helped or got in the way, and a possible change if one is clear from what they said
 The status is one of: Done, Partly, Not yet, No word (agreed but never mentioned since). If nothing was agreed, write "- Nothing was recorded as agreed last time."
 
-7. What helped this week
+8. What helped this week
 Up to five lines, only things the client themselves said helped (a person, an activity, an exercise, a Moment, a habit), shaped exactly:
 - what helped | what they said about it, in their own words in quotation marks where possible, and when | source · date
 Never list something as helpful because they used it: they must have said it helped. If there is nothing, write "- They didn't say what helped this time."
 
-8. What's changed
+9. What's changed
 Up to three lines, each shaped exactly:
 - [New] sentence   or   - [Harder] sentence   or   - [Easier] sentence
 Something mentioned for the first time, something that has become harder, or something that has eased, compared with earlier entries and earlier notes. If nothing has clearly changed, write "- Nothing has clearly changed since last time."`;
@@ -150,29 +154,33 @@ export function buildFallbackBrief(d: BriefDataset, say: Say = ENGLISH_VOICE.say
     ...(d.practices.titles ?? d.practices.items).slice(0, 3).map((t) => `- [Partly] ${t} | ${say('From the practices you set.')}`),
   ];
   const helped = days.flatMap((x) => x.after.filter((a) => /felt better|it helped/.test(a)).map((a) => `- ${a} | ${say('They said it helped')} | ${x.label}`)).slice(0, 5);
+  const short = days.length ? say('{{name}} shared something on {{days}}.', { name: d.client.name, days: days.map((x) => x.label).join(', ') }) : since;
   return [
-    '1. Since last session',
+    '1. In short',
+    short,
+    '',
+    '2. Since last session',
     since,
     '',
-    '2. Their days',
+    '3. Their days',
     ...(dayLines.length ? dayLines : ['- No days to show.']),
     '',
-    '3. Points to talk about',
+    '4. Points to talk about',
     ...points,
     '',
-    '4. What they want to talk about',
+    '5. What they want to talk about',
     ...(d.clientTopics.length ? d.clientTopics.slice(0, 5).map((topic) => `- ${topic.replace(/\s*\|\s*/g, ', ')} | ${say('{{name}} added this as something to talk about.', { name: d.client.name })}`) : ["- They haven't added anything to talk about."]),
     '',
-    '5. Where to focus',
+    '6. Where to focus',
     '- Nothing more to suggest this time.',
     '',
-    '6. From last session',
+    '7. From last session',
     ...(agreed.length ? agreed : ['- Nothing was recorded as agreed last time.']),
     '',
-    '7. What helped this week',
+    '8. What helped this week',
     ...(helped.length ? helped : ["- They didn't say what helped this time."]),
     '',
-    "8. What's changed",
+    "9. What's changed",
     '- Nothing has clearly changed since last time.',
     '',
     'Source: saved records only; no AI synthesis.',

@@ -1,6 +1,6 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
+import { BrandLoader } from '@/components/BrandLoader';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { LoadFailed } from '@/components/common/LoadFailed';
@@ -8,30 +8,19 @@ import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 import { format } from '@/lib/dateFormat';
 import { getItemLabel, normaliseLifeExperiences } from '@/lib/lifeExperiences';
 import { useSay } from '@/i18n/plain';
+import { RowGroup, rowNote, rowTitle } from './PartTabs';
 
 interface Step { id: string; action_title: string; completed_at: string; found_helpful: boolean | null }
 interface ClientProfile { life_experiences?: unknown; custom_focus_areas?: string[] | null }
 
-function Fold({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <details className="group">
-      <summary className="flex min-h-[60px] cursor-pointer list-none items-center justify-between gap-3 px-5 text-[16px] font-semibold text-foreground [&::-webkit-details-marker]:hidden">
-        {title}
-        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-      </summary>
-      <div className="px-5 pb-5">{children}</div>
-    </details>
-  );
-}
-
-/** What the client wants help with now, and the steps they finished and whether each helped. Folded; a part with nothing in it is left out. */
+/** About the client: what they want help with now, and the steps they finished and whether each helped. */
 export function ClientHelpAndSteps({ clientId }: { clientId: string }) {
   const say = useSay();
   const { t } = useTranslation(['therapist', 'lifeExperiences']);
   const { user } = useAuth();
   const therapistId = user?.id;
   const [profile, setProfile] = useState<ClientProfile | null>(null);
-  const [steps, setSteps] = useState<Step[]>([]);
+  const [steps, setSteps] = useState<Step[] | null>(null);
   const { failed, setFailed, attempt, retry } = useLoadAttempt();
 
   useEffect(() => {
@@ -50,29 +39,28 @@ export function ClientHelpAndSteps({ clientId }: { clientId: string }) {
   }, [therapistId, clientId, attempt, setFailed]);
 
   if (failed) return <LoadFailed onRetry={retry} />;
+  if (!steps) return <div className="flex justify-center py-5"><BrandLoader /></div>;
   const areas = [
     ...normaliseLifeExperiences(profile?.life_experiences).flatMap((g) => g.items.map((id) => getItemLabel(t, g.group, id))),
     ...(profile?.custom_focus_areas ?? []),
   ];
-  if (areas.length === 0 && steps.length === 0) return null;
+  if (areas.length === 0 && steps.length === 0) return <p className="rounded-[22px] border border-card-border bg-card px-5 py-5 text-[16px] text-muted-foreground">{say('Nothing here yet.')}</p>;
   return (
-    <div className="divide-y divide-border rounded-[20px] border border-card-border bg-card">
+    <div className="space-y-6">
       {areas.length > 0 && (
-        <Fold title={say('What they want help with')}>
-          <ul className="space-y-2 text-[15px] text-foreground">{areas.map((a) => <li key={a}>{a}</li>)}</ul>
-        </Fold>
+        <RowGroup title={say('What they want help with')}>
+          {areas.map((a) => <li key={a} className="px-5 py-4 sm:px-6"><span className={rowTitle}>{a}</span></li>)}
+        </RowGroup>
       )}
       {steps.length > 0 && (
-        <Fold title={say('Steps they finished')}>
-          <ul className="space-y-3">
-            {steps.map((s) => (
-              <li key={s.id} className="flex items-baseline justify-between gap-3 text-[15px]">
-                <span className="min-w-0 text-foreground">{s.action_title}<span className="block text-[13px] text-muted-foreground">{format(new Date(s.completed_at), 'd MMM')}</span></span>
-                {s.found_helpful !== null && <span className="shrink-0 text-muted-foreground">{s.found_helpful ? t('clientDetail.helped') : t('clientDetail.didntHelp')}</span>}
-              </li>
-            ))}
-          </ul>
-        </Fold>
+        <RowGroup title={say('Steps they finished')}>
+          {steps.map((s) => (
+            <li key={s.id} className="px-5 py-4 sm:px-6">
+              <span className={rowTitle}>{s.action_title}</span>
+              <span className={rowNote}>{format(new Date(s.completed_at), 'd MMM')}{s.found_helpful !== null && `. ${s.found_helpful ? t('clientDetail.helped') : t('clientDetail.didntHelp')}`}</span>
+            </li>
+          ))}
+        </RowGroup>
       )}
     </div>
   );
