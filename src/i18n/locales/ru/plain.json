@@ -5939,5 +5939,17 @@
   "Add more detail": "Добавить подробности",
   "What you sent, and how it went.": "Что вы отправили и как всё прошло.",
   "They see it in My therapist. Your notes stay private.": "План виден в разделе «Мой терапевт». Ваши заметки остаются личными.",
-  "Ask about fees": "Уточните стоимость"
+  "Ask about fees": "Уточните стоимость",
+  "Nothing here yet.": "Здесь пока ничего нет.",
+  "You sent": "Вы отправили",
+  "To talk about": "О чём поговорить",
+  "Their week": "Их неделя",
+  "Last time": "В прошлый раз",
+  "Start with these": "Начните с этого",
+  "{{name}} wants to talk about": "{{name}} хочет поговорить о следующем",
+  "Theralink suggests": "Theralink предлагает",
+  "What {{name}} said helped": "Что помогло: {{name}}",
+  "Nothing was written down as agreed last time.": "В прошлый раз договорённости не были записаны.",
+  "Prepared {{when}}": "Подготовлено {{when}}",
+  "See everyone": "Показать всех"
 }

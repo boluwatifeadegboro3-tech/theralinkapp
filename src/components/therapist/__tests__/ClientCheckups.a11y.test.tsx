@@ -49,21 +49,19 @@ describe("ClientCheckups", () => {
 });
 
 describe("ClientHelpAndSteps", () => {
-  it("shows what they want help with and whether each step helped, and nothing when both are empty", async () => {
+  it("shows what they want help with and whether each step helped, and says so when there is nothing", async () => {
     db.rpc = {
       get_client_profile_for_therapist: { data: [{ life_experiences: [], custom_focus_areas: ["Sleeping after late shifts"] }], error: null },
       get_client_action_completions_for_therapist: { data: [{ id: "s", action_title: "Walk before lunch", completed_at: "2026-12-01T10:00:00Z", found_helpful: true }], error: null },
     };
     const { container, unmount } = render(<ClientHelpAndSteps clientId="u1" />);
-    fireEvent.click(await screen.findByText("What they want help with"));
-    fireEvent.click(screen.getByText("Steps they finished"));
+    expect(await screen.findByRole("heading", { name: "What they want help with" })).toBeInTheDocument();
     expect(screen.getByText("Sleeping after late shifts")).toBeInTheDocument();
-    expect(screen.getByText("Helped")).toBeInTheDocument();
+    expect(screen.getByText(/Helped$/)).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     unmount();
     db.rpc = {};
-    const empty = render(<ClientHelpAndSteps clientId="u1" />);
-    await new Promise((r) => setTimeout(r, 20));
-    expect(empty.container.querySelector("details")).toBeNull();
+    render(<ClientHelpAndSteps clientId="u1" />);
+    expect(await screen.findByText("Nothing here yet.")).toBeInTheDocument();
   });
 });

@@ -5939,5 +5939,17 @@
   "Add more detail": "添加更多细节",
   "What you sent, and how it went.": "你发送了什么，效果如何。",
   "They see it in My therapist. Your notes stay private.": "计划会显示在“我的治疗师”中。你的笔记仍然保密。",
-  "Ask about fees": "询问费用"
+  "Ask about fees": "询问费用",
+  "Nothing here yet.": "这里还没有内容。",
+  "You sent": "你发送的",
+  "To talk about": "要谈的",
+  "Their week": "这一周",
+  "Last time": "上次",
+  "Start with these": "从这些开始",
+  "{{name}} wants to talk about": "{{name}} 想谈的",
+  "Theralink suggests": "Theralink 建议",
+  "What {{name}} said helped": "{{name}} 说有帮助的",
+  "Nothing was written down as agreed last time.": "上次没有记录约定的内容。",
+  "Prepared {{when}}": "准备于{{when}}",
+  "See everyone": "查看所有人"
 }

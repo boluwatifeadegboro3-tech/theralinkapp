@@ -5939,5 +5939,17 @@
   "Add more detail": "Mehr Details hinzufügen",
   "What you sent, and how it went.": "Was du geschickt hast und wie es lief.",
   "They see it in My therapist. Your notes stay private.": "Der Plan ist unter „Mein Therapeut“ zu sehen. Deine Notizen bleiben privat.",
-  "Ask about fees": "Nach Gebühren fragen"
+  "Ask about fees": "Nach Gebühren fragen",
+  "Nothing here yet.": "Hier ist noch nichts.",
+  "You sent": "Von Ihnen gesendet",
+  "To talk about": "Zum Besprechen",
+  "Their week": "Die Woche",
+  "Last time": "Letztes Mal",
+  "Start with these": "Damit beginnen",
+  "{{name}} wants to talk about": "{{name}} möchte sprechen über",
+  "Theralink suggests": "Theralink schlägt vor",
+  "What {{name}} said helped": "Was laut {{name}} geholfen hat",
+  "Nothing was written down as agreed last time.": "Vom letzten Mal wurde keine Vereinbarung notiert.",
+  "Prepared {{when}}": "Vorbereitet {{when}}",
+  "See everyone": "Alle anzeigen"
 }

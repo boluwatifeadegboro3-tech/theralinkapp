@@ -5939,5 +5939,17 @@
   "Add more detail": "新增更多細節",
   "What you sent, and how it went.": "你傳送了什麼，效果如何。",
   "They see it in My therapist. Your notes stay private.": "計畫會顯示在「我的治療師」中。你的筆記仍然保密。",
-  "Ask about fees": "詢問費用"
+  "Ask about fees": "詢問費用",
+  "Nothing here yet.": "這裡還沒有內容。",
+  "You sent": "你傳送的",
+  "To talk about": "要談的",
+  "Their week": "這一週",
+  "Last time": "上次",
+  "Start with these": "從這些開始",
+  "{{name}} wants to talk about": "{{name}} 想談的",
+  "Theralink suggests": "Theralink 建議",
+  "What {{name}} said helped": "{{name}} 說有幫助的",
+  "Nothing was written down as agreed last time.": "上次沒有記錄約定的內容。",
+  "Prepared {{when}}": "準備於{{when}}",
+  "See everyone": "查看所有人"
 }

@@ -31,6 +31,7 @@ export const EXAMPLE_HELPS = {
 const from = (kind: string, daysAgo: number) => `${kind}|${daysAgo}`;
 
 export const EXAMPLE_BRIEF: GuideBrief = {
+  short: 'A hard start to the week, then steadier. Three nights went badly after a deadline moved. Then Alex said no to a Saturday shift for the first time, and felt guilty all evening.',
   since: 'A hard start to the week, then steadier. Alex\'s manager moved a deadline forward and sleep fell apart for three nights: awake at three, "writing emails in my head". Alex nearly called their sister, Priya, but did not know how to start; they have not spoken properly since spring. The next evening Alex wrote the worry down and "stopped rehearsing it". Then, asked to work Saturday, Alex said no in person for the first time, with a shaking voice. The manager just said fine, but the guilt lasted all evening. The day after, Alex walked home from work without the phone and said "it gave the day an end".',
   points: [
     {
@@ -173,4 +174,13 @@ export const EXAMPLE_PLAN = {
 export const splitSource = (source: string) => {
   const [kind, days] = source.split('|');
   return { kind, daysAgo: Number(days) };
+};
+
+/** What Alex came for, and the small steps they finished. */
+export const EXAMPLE_ABOUT = {
+  helpWith: ['Work is stressing me', 'Sleep has stopped working', 'I find it hard to say no'],
+  steps: [
+    { text: 'Walk home from work without the phone', daysAgo: 2 },
+    { text: 'Write tomorrow\'s worries down before nine', daysAgo: 4 },
+  ],
 };

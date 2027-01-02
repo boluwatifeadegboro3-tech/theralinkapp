@@ -5939,5 +5939,17 @@
   "Add more detail": "くわしく書く",
   "What you sent, and how it went.": "送ったものと、その結果。",
   "They see it in My therapist. Your notes stay private.": "計画は「担当セラピスト」に表示されます。あなたのメモは非公開のままです。",
-  "Ask about fees": "料金について問い合わせる"
+  "Ask about fees": "料金について問い合わせる",
+  "Nothing here yet.": "まだ何もありません。",
+  "You sent": "あなたが送ったもの",
+  "To talk about": "話したいこと",
+  "Their week": "この一週間",
+  "Last time": "前回",
+  "Start with these": "まずはここから",
+  "{{name}} wants to talk about": "{{name}}さんが話したいこと",
+  "Theralink suggests": "Theralinkの提案",
+  "What {{name}} said helped": "{{name}}さんが役に立ったと話したこと",
+  "Nothing was written down as agreed last time.": "前回決めたことは記録されていません。",
+  "Prepared {{when}}": "{{when}}に準備",
+  "See everyone": "全員を見る"
 }

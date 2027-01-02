@@ -5939,5 +5939,17 @@
   "Add more detail": "Додати подробиці",
   "What you sent, and how it went.": "Що ви надіслали і як усе пройшло.",
   "They see it in My therapist. Your notes stay private.": "План видно в розділі «Мій терапевт». Ваші нотатки залишаються приватними.",
-  "Ask about fees": "Запитайте про вартість"
+  "Ask about fees": "Запитайте про вартість",
+  "Nothing here yet.": "Тут поки нічого немає.",
+  "You sent": "Ви надіслали",
+  "To talk about": "Про що поговорити",
+  "Their week": "Їхній тиждень",
+  "Last time": "Минулого разу",
+  "Start with these": "Почніть із цього",
+  "{{name}} wants to talk about": "{{name}} хоче поговорити про таке",
+  "Theralink suggests": "Theralink пропонує",
+  "What {{name}} said helped": "Що допомогло: {{name}}",
+  "Nothing was written down as agreed last time.": "Минулого разу домовленості не записали.",
+  "Prepared {{when}}": "Підготовлено {{when}}",
+  "See everyone": "Показати всіх"
 }

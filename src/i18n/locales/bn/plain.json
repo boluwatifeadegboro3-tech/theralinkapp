@@ -5939,5 +5939,17 @@
   "Add more detail": "আরও বিস্তারিত যোগ করুন",
   "What you sent, and how it went.": "আপনি যা পাঠিয়েছেন, আর তা কেমন গেছে।",
   "They see it in My therapist. Your notes stay private.": "পরিকল্পনাটি \"আমার থেরাপিস্ট\"-এ দেখা যায়। আপনার নোট ব্যক্তিগত থাকে।",
-  "Ask about fees": "ফি সম্পর্কে জিজ্ঞাসা করুন"
+  "Ask about fees": "ফি সম্পর্কে জিজ্ঞাসা করুন",
+  "Nothing here yet.": "এখানে এখনও কিছু নেই।",
+  "You sent": "আপনি যা পাঠিয়েছেন",
+  "To talk about": "আলোচনার বিষয়",
+  "Their week": "তাঁদের সপ্তাহ",
+  "Last time": "গতবার",
+  "Start with these": "এগুলো দিয়ে শুরু করুন",
+  "{{name}} wants to talk about": "{{name}} যা নিয়ে কথা বলতে চান",
+  "Theralink suggests": "Theralink-এর পরামর্শ",
+  "What {{name}} said helped": "{{name}} যা কাজে লেগেছে বলেছেন",
+  "Nothing was written down as agreed last time.": "গতবার কী ঠিক হয়েছিল তা লেখা হয়নি।",
+  "Prepared {{when}}": "তৈরি হয়েছে {{when}}",
+  "See everyone": "সবাইকে দেখুন"
 }

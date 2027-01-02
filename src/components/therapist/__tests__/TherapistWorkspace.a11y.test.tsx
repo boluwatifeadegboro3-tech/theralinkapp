@@ -15,9 +15,8 @@ vi.mock("@/components/communication", () => ({
 }));
 vi.mock("../TreatmentPlanEditor", () => ({ TreatmentPlanEditor: () => <div data-testid="treatment-plan" /> }));
 vi.mock("../SessionNotesEditor", () => ({ SessionNotesEditor: ({ onDirtyChange }: { onDirtyChange?: (d: boolean) => void }) => <button data-testid="notes-editor" onClick={() => onDirtyChange?.(true)}>Type a note</button> }));
-vi.mock("../SessionNotesHistory", () => ({ SessionNotesHistory: () => <div data-testid="notes-history" /> }));
 vi.mock("../SessionPrepTab", () => ({ SessionPrepTab: () => <div data-testid="prep-tab" /> }));
-vi.mock("../BetweenSessionActivity", () => ({ BetweenSessionActivity: () => <div data-testid="between-session" /> }));
+vi.mock("../BetweenSessionActivity", () => ({ WhatYouSent: () => <div data-testid="between-session" /> }));
 vi.mock("@/components/session/SessionAgenda", () => ({ SessionAgenda: () => <div data-testid="agenda" /> }));
 vi.mock("@/components/coping/CopingPlanEditor", () => ({ CopingPlanEditor: () => <div data-testid="coping-plan" /> }));
 vi.mock("../WorkspaceClinicalContext", () => ({ WorkspaceClinicalContext: () => <div data-testid="clinical-context" /> }));
@@ -148,8 +147,11 @@ describe("TherapistWorkspace accessibility", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Topics" })).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     fireEvent.click(await screen.findByRole("button", { name: /^Shared/ }));
-    expect(await screen.findByRole("heading", { name: "You shared" })).toBeInTheDocument();
-    expect(await screen.findByText(/Dreading Monday/)).toBeInTheDocument();
+    const sent = await screen.findByRole("button", { name: "You sent" });
+    expect(await screen.findByText(/Dreading Monday/)).toBeVisible();
+    fireEvent.click(sent);
+    expect(screen.getByTestId("between-session")).toBeVisible();
+    expect(screen.getByText(/Dreading Monday/)).not.toBeVisible();
   });
 
   it("asks before leaving a note that is not saved", async () => {

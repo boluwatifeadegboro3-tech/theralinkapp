@@ -38,6 +38,8 @@ interface SessionPrepTabProps {
   generatedAt?: Date | null;
   onWriteNote?: () => void;
   onAddTopic?: () => void;
+  /** When they meet next, if it is known. */
+  when?: string | null;
 }
 
 interface PrepSection {
@@ -151,6 +153,7 @@ export function SessionPrepTab({
   generatedAt,
   onWriteNote,
   onAddTopic,
+  when,
 }: SessionPrepTabProps) {
   const say = useSay();
   const { t } = useTranslation('therapist');
@@ -189,6 +192,7 @@ export function SessionPrepTab({
         rtl: document.documentElement.dir === 'rtl',
         file: `theralink-brief-${format(generatedAt ?? new Date(), 'yyyy-MM-dd')}.pdf`,
         parts: [
+          { heading: say('In short'), lines: list([b.short]) },
           { heading: say('How their time has been'), lines: list([b.since]) },
           { heading: say('Day by day'), lines: list((b.days ?? []).map((d) => `${d.day}: ${d.text}${d.felt ? ` (${d.felt})` : ''}`)) },
           { heading: say('What to talk about'), lines: b.points.flatMap((p, i) => list([`${i + 1}. ${p.title}`, p.why, ...p.said.map((q) => `“${q.text}” ${q.source}`), ...p.ask.map((q) => `${t('guideBrief.youCouldAsk', 'You could ask')}: “${q}”`)])) },
@@ -236,6 +240,7 @@ export function SessionPrepTab({
     }
   }, [sessionPrep, user, selectedClientId, t, toast]);
 
+  const quiet = 'min-h-11 px-1 text-[15px] font-semibold text-forest underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60 dark:text-foreground';
 
   return (
     <section aria-labelledby="ai-brief-title" className="space-y-5">
@@ -244,7 +249,7 @@ export function SessionPrepTab({
         <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(18,38,31,.25),rgba(18,38,31,.6)_45%,rgba(18,38,31,.92))]" />
         <div className="min-w-0">
           <h3 id="ai-brief-title" className="font-display text-[32px] leading-tight text-white sm:text-[36px]">{t('sessionPrep.titleBeforeSession', 'Before the session')}</h3>
-          <p className="mt-1 max-w-xl text-[16px] text-white">{selectedClient ? clientName : t('sessionPrep.descriptionShort', 'A short read before you meet.')}</p>
+          <p className="mt-1 max-w-xl text-[16px] text-white">{selectedClient ? clientName : t('sessionPrep.descriptionShort', 'A short read before you meet.')}{selectedClient && when && <span className="block text-[15px] text-white/90">{when}</span>}{guide && !isLoading && generatedAt && <span className="block text-[15px] text-white/90">{say('Prepared {{when}}', { when: formatDistanceToNow(generatedAt, { addSuffix: true }) })}</span>}</p>
         </div>
         <button
           type="button"
@@ -292,12 +297,13 @@ export function SessionPrepTab({
 
           {!isLoading && sessionPrep && (
             <div className="space-y-4">
-              {/* Header strip with client name + meta + action buttons */}
+              {/* Briefs saved in an older shape keep their own strip; the current one has these at its foot. */}
+              {!guide &&
               <div className="rounded-xl border border-border/60 bg-card px-4 py-3 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h4 className="font-semibold text-sm">{brief || guide ? clientName : `${t('sessionPrep.summaryTitle')}. ${clientName}`}</h4>
-                  {!brief && !guide && <Badge variant="secondary" className="text-[10px]">{say('AI')}</Badge>}
-                  {generatedAt && !brief && !guide && (
+                  <h4 className="font-semibold text-sm">{brief ? clientName : `${t('sessionPrep.summaryTitle')}. ${clientName}`}</h4>
+                  {!brief && <Badge variant="secondary" className="text-[10px]">{say('AI')}</Badge>}
+                  {generatedAt && !brief && (
                     <Badge variant="outline" className="text-[10px] gap-1 text-muted-foreground">
                       <Clock className="h-2.5 w-2.5" />
                       {t('sessionPrep.cached')}
@@ -331,7 +337,7 @@ export function SessionPrepTab({
                     {t('sessionPrep.saveToNotes')}
                   </Button>
                 </div>
-              </div>
+              </div>}
 
               {selectedClient?.client_user_id && !guide?.days?.length && <BriefWeek key={selectedClient.client_user_id} clientId={selectedClient.client_user_id} />}
               {guide ? (
@@ -343,7 +349,7 @@ export function SessionPrepTab({
                   safety={selectedClient?.client_user_id && !selectedClient.is_external ? (
                     <OpenSafetyFlags
                       clientUserId={selectedClient.client_user_id}
-                      whenNone={<p className="rounded-[18px] bg-sage-pale px-5 py-4 text-[16px] leading-relaxed text-foreground">{say('No open safety flags. This is not an all clear: ask as you normally would.')}</p>}
+                      whenNone={<p className="rounded-[18px] bg-sage-pale px-5 py-3.5 text-[15.5px] leading-relaxed text-foreground">{say('No open safety flags. This is not an all clear: ask as you normally would.')}</p>}
                     />
                   ) : undefined}
                 >
@@ -351,6 +357,10 @@ export function SessionPrepTab({
                     {onWriteNote && <Button className="h-[52px] rounded-full px-7 text-[16px]" onClick={onWriteNote}>{say('Write a note')}</Button>}
                     {onAddTopic && <Button variant="outline" className="h-[52px] rounded-full px-7 text-[16px]" onClick={onAddTopic}>{say('Add a topic')}</Button>}
                     <Button variant="outline" className="h-[52px] rounded-full px-7 text-[16px]" disabled={printing} onClick={() => void saveFile(guide)}>{printing ? say('Saving…') : say('Save as PDF')}</Button>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-x-5">
+                    <button type="button" onClick={() => void handleCopy()} className={quiet}>{copied ? t('sessionPrep.copied') : t('sessionPrep.copyBtn')}</button>
+                    <button type="button" onClick={() => void handleSaveToNotes()} disabled={savingToNotes} className={quiet}>{t('sessionPrep.saveToNotes')}</button>
                   </div>
                 </GuideBriefView>
               ) : brief ? (

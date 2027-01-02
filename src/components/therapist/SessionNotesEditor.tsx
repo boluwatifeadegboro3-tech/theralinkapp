@@ -24,6 +24,8 @@ import { format } from '@/lib/dateFormat';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/hooks/use-toast';
 import { PracticeSuggestions } from './PracticeSuggestions';
+import { PartTabs } from './PartTabs';
+import { splitSoap } from '@/lib/sessionNoteSections';
 import { useSay } from '@/i18n/plain';
 
 interface SessionNotesEditorProps {
@@ -82,12 +84,12 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
   const [sessionType, setSessionType] = useState('follow-up');
   const [sessionDate, setSessionDate] = useState<Date>(new Date());
   const [datePickerOpen, setDatePickerOpen] = useState(false);
-  const [noteMode, setNoteMode] = useState<'free' | 'soap'>('free');
-  // Kind of session, date, SOAP boxes and themes: there when wanted, never in the way.
+  const [noteMode, setNoteMode] = useState<'free' | 'soap'>('soap');
+  // Kind of session, date and themes: there when wanted, never in the way.
   const [moreDetail, setMoreDetail] = useState(false);
-  const [noteContent, setNoteContent] = useState(startWith && `${startWith}\n\n`);
+  const [noteContent, setNoteContent] = useState('');
   // SOAP fields
-  const [soapS, setSoapS] = useState('');
+  const [soapS, setSoapS] = useState(startWith && `${startWith}\n\n`);
   const [soapO, setSoapO] = useState('');
   const [soapA, setSoapA] = useState('');
   const [soapP, setSoapP] = useState('');
@@ -110,6 +112,20 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
     if (soapA.trim()) parts.push(`A (Assessment):\n${soapA.trim()}`);
     if (soapP.trim()) parts.push(`P (Plan):\n${soapP.trim()}`);
     return parts.join('\n\n');
+  };
+
+  // Only what is on screen is saved, so the words move with the choice.
+  const changeMode = (mode: 'free' | 'soap') => {
+    if (mode === noteMode) return;
+    if (mode === 'free') {
+      setNoteContent(soapO.trim() || soapA.trim() || soapP.trim() ? buildNoteContent() : soapS);
+      setSoapS(''); setSoapO(''); setSoapA(''); setSoapP('');
+    } else {
+      const soap = splitSoap(noteContent);
+      setSoapS(soap.S); setSoapO(soap.O); setSoapA(soap.A); setSoapP(soap.P);
+      setNoteContent('');
+    }
+    setNoteMode(mode);
   };
 
   // Matches handleSave's own validation below: a session note is "there"
@@ -158,7 +174,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
             sessionType,
             themes,
             language: i18n.language,
-            previousNotes: noteContent || undefined,
+            previousNotes: buildNoteContent() || undefined,
             format: noteMode === 'soap' ? 'soap' : 'free',
           }),
         }
@@ -180,6 +196,7 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
         toast({ title: t('sessionNotes.soapDraftReady') });
       } else if (data.draft) {
         setNoteContent(data.draft);
+        setNoteMode('free');
         toast({ title: t('sessionNotes.aiDraftReady') });
       }
     } catch (error: any) {
@@ -287,6 +304,11 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
           </button>
         </div>
 
+        <div className="mt-5">
+          <PartTabs label={t('sessionNotes.content')} value={noteMode} onChange={changeMode}
+            tabs={[{ id: 'soap', label: 'SOAP' }, { id: 'free', label: t('sessionNotes.freeText', 'Free text') }]} />
+        </div>
+
         {noteMode === 'free' ? (
           <div className="mt-5">
             <label htmlFor="note-talked" className={label}>{say('What you talked about')}</label>
@@ -354,19 +376,6 @@ export const SessionNotesEditor = ({ therapistId, clientId, clientName, onSave, 
                 </PopoverContent>
               </Popover>
             </div>
-          </div>
-          <div className="grid grid-cols-2 rounded-full bg-muted p-1" role="group" aria-label={t('sessionNotes.content')}>
-            {(['free', 'soap'] as const).map((mode) => (
-              <button
-                key={mode}
-                type="button"
-                aria-pressed={noteMode === mode}
-                onClick={() => setNoteMode(mode)}
-                className={`min-h-11 rounded-full text-[15px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${noteMode === mode ? 'bg-card text-forest shadow-sm dark:text-foreground' : 'text-muted-foreground'}`}
-              >
-                {mode === 'soap' ? 'SOAP' : t('sessionNotes.freeText', 'Free text')}
-              </button>
-            ))}
           </div>
           <div role="group" aria-labelledby="note-themes-label">
             <p id="note-themes-label" className={label}>{t('sessionNotes.themesShort', 'Themes')}</p>

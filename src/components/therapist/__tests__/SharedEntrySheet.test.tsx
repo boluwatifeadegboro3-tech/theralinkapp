@@ -84,9 +84,9 @@ describe('Shared entry detail', () => {
     const onSeen = vi.fn();
     const { container } = setup(CHECKIN, onSeen);
     const checkin = await screen.findByRole('button', { name: /Rough Sunday again/ });
-    await screen.findByText('New');
-    expect(within(checkin).getByText('New')).toBeInTheDocument();
-    expect(within(screen.getByRole('button', { name: /I messed up the report/ })).queryByText('New')).toBeNull();
+    await screen.findByText('New.');
+    expect(within(checkin).getByText('New.')).toBeInTheDocument();
+    expect(within(screen.getByRole('button', { name: /I messed up the report/ })).queryByText('New.')).toBeNull();
     expect(rpc).toHaveBeenCalledWith('mark_client_shared_seen', { p_client_id: 'u1' });
     expect(onSeen).toHaveBeenCalledTimes(1);
     expect(await axe(container)).toHaveNoViolations();
