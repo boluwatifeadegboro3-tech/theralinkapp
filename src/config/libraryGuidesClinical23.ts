@@ -6,159 +6,6 @@ import type { GuideRewrite } from './libraryGuideRewrites';
  * sections are replaced.
  */
 export const REMAINING_REWRITES_5: Record<string, GuideRewrite> = {
-  'worry-vs-problem-solving': {
-    summary: 'Worry and problem-solving can feel similar, but they work very differently. Problem-solving leads to action; worry goes round in circles. Learning to tell them apart helps you act on what you can change and let go of what you cannot.',
-    sections: [
-      {
-        heading: 'Two kinds of thinking',
-        body: `Problem-solving focuses on a real, current problem and looks for practical steps. It ends with a plan or a decision.
-
-Worry focuses on "what if" possibilities, often far in the future or unlikely. It tends to jump from one fear to another, without reaching a conclusion, and leaves you feeling more anxious.
-
-Many people believe worry helps them prepare or prevents bad things happening. Research suggests it mostly increases anxiety and rarely improves outcomes.`,
-      },
-      {
-        heading: 'Practical versus hypothetical worries',
-        body: `CBT distinguishes between:
-- Practical worries: about a real situation you can do something about now, such as an unpaid bill or a deadline
-- Hypothetical worries: about situations that might happen, often outside your control, such as "What if I get ill?" or "What if my partner leaves?"
-
-Practical worries respond well to problem-solving. Hypothetical worries respond better to letting go and returning to the present.`,
-      },
-      {
-        heading: 'The worry tree',
-        body: `The worry tree is a simple tool:
-1. Notice the worry.
-2. Ask: "What exactly am I worried about?"
-3. Ask: "Can I do something about this?"
-4. If yes: make a plan. What, when and how? Do it now or schedule it.
-5. If no: let the worry go, and refocus on something in the present.
-
-The "worry tree" exercise in the Toolkit guides you through this.`,
-      },
-      {
-        heading: 'Structured problem-solving',
-        body: `For practical problems, try:
-1. Define the problem clearly and specifically.
-2. Brainstorm all possible solutions, without judging them.
-3. Consider the pros and cons of each.
-4. Choose one and plan the steps.
-5. Try it.
-6. Review: did it help? If not, try another option.
-
-Problem-solving therapy uses these steps and has good evidence for depression and stress.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Write worries down. Seeing them on paper helps sort practical from hypothetical.
-
-Schedule worry time. Set aside 15 minutes a day to worry or problem-solve. Postpone worries outside that time.
-
-Take one action. For practical problems, choose one small step today.
-
-Refocus. For hypothetical worries, bring attention back to what is in front of you.
-
-Accept uncertainty. Some things cannot be known in advance. The Library read on living with uncertainty may help.`,
-      },
-      {
-        heading: 'An example',
-        body: `Tom, 45, spent evenings worrying about money, his job and his health, jumping between fears. He felt exhausted but never seemed to decide anything.
-
-He started writing worries down and sorting them. "I have not booked the boiler service" was practical, so he booked it. "What if I lose my job next year?" was hypothetical; he noted it and refocused on the evening with his family. Seeing the difference helped him act more and worry less.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If worry is constant, hard to control, and affecting your life, you may have generalised anxiety disorder, which responds well to CBT. Talk to your GP or a therapist.`,
-      },
-    ],
-    extraReferences: [
-      'Borkovec, T. D., Ray, W. J. & Stöber, J. (1998). Worry: a cognitive phenomenon intimately linked to affective, physiological, and interpersonal behavioral processes. Cognitive Therapy and Research, 22(6), 561 to 576.',
-      'Butler, G. & Hope, T. (2007). Manage Your Mind (2nd ed.). Oxford University Press.',
-      'Cuijpers, P. et al. (2018). Problem-solving therapy for adult depression: an updated meta-analysis. European Psychiatry, 48, 27 to 37.',
-    ],
-  },
-  'thinking-traps': {
-    summary: 'Thinking traps are common patterns that make situations seem worse than they are. Everyone falls into them sometimes. Learning to spot them, and to find more balanced thoughts, is one of the most useful skills in cognitive behavioural therapy.',
-    sections: [
-      {
-        heading: 'What thinking traps are',
-        body: `Our minds take shortcuts to make sense of the world quickly. Sometimes these shortcuts lead to distorted conclusions, especially when we are stressed, anxious or low. Psychologists call these cognitive distortions or thinking traps.
-
-Thinking traps are not signs of being irrational or broken. They are normal human patterns that become more frequent when we are struggling.`,
-      },
-      {
-        heading: 'Common thinking traps',
-        body: `All-or-nothing thinking: seeing things in black and white. "If it is not perfect, it is a failure."
-
-Catastrophising: expecting the worst. "This headache must be something serious."
-
-Mind reading: assuming you know what others think. "They think I am boring."
-
-Fortune telling: predicting the future negatively. "I will definitely mess this up."
-
-Overgeneralising: one event becomes a pattern. "I always get things wrong."
-
-Mental filter: focusing only on the negative and ignoring the positive.
-
-Discounting the positive: "That does not count; anyone could have done it."
-
-Should statements: rigid rules. "I should be coping better."
-
-Labelling: "I am an idiot," rather than "I made a mistake."
-
-Personalising: blaming yourself for things outside your control.
-
-Emotional reasoning: "I feel anxious, so something must be wrong."`,
-      },
-      {
-        heading: 'How to catch them',
-        body: `When you notice a strong feeling, pause and ask:
-- What went through my mind just then?
-- Is this thought a fact or an interpretation?
-- Which thinking trap might this be?
-
-Writing thoughts down helps. The "cognitive distortions" exercise in the Toolkit guides you through spotting them.`,
-      },
-      {
-        heading: 'Finding a more balanced thought',
-        body: `Once you have spotted a thinking trap, try asking:
-- What is the evidence for and against this thought?
-- What would I say to a friend who had this thought?
-- Is there another way to see this?
-- What is the most likely outcome, not the worst?
-- Will this matter in a week, a month, a year?
-
-The aim is not forced positivity, but a fairer, more balanced view.`,
-      },
-      {
-        heading: 'An example',
-        body: `Kezia, 27, gave a presentation at work. One colleague looked at their phone during it. Kezia thought, "Everyone thought it was terrible. I am useless at this." She felt anxious for the rest of the day.
-
-Later, she wrote down the thought and spotted mind reading, overgeneralising and labelling. She looked at the evidence: several colleagues had asked questions and her manager said it went well. Her balanced thought was: "One person looked at their phone. Most people seemed engaged. It went reasonably well, and I can keep improving." She felt calmer.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'Practice makes it easier',
-        body: `At first, catching thinking traps can feel slow and effortful. With practice, many people find they start to notice them automatically, and the traps lose some of their power. Research on CBT shows this skill can reduce anxiety and depression and help prevent relapse.`,
-      },
-      {
-        heading: 'In everyday life',
-        body: `Pick one or two thinking traps you recognise in yourself. This week, try to catch them in action and name them: "There is my catastrophising again."`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If negative thoughts are constant, very distressing, or linked to depression or anxiety, CBT with a therapist can help. If you have thoughts of ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Beck, A. T. (1976). Cognitive Therapy and the Emotional Disorders. International Universities Press.',
-      'Burns, D. D. (1980). Feeling Good: The New Mood Therapy. William Morrow.',
-      'Hofmann, S. G. et al. (2012). The efficacy of cognitive behavioral therapy: a review of meta-analyses. Cognitive Therapy and Research, 36(5), 427 to 440.',
-    ],
-  },
   'imposter-feelings': {
     summary: 'Imposter feelings are the sense that you are not as capable as others think, and that you will be found out. They are very common, even among highly successful people. Understanding them can help you own your achievements.',
     sections: [
@@ -497,77 +344,6 @@ This is a composite example.`,
       'Mani, A. et al. (2013). Poverty impedes cognitive function. Science, 341(6149), 976 to 980.',
     ],
   },
-  'living-with-uncertainty': {
-    summary: 'Life is full of uncertainty: about health, relationships, work and the future. Trying to eliminate uncertainty often increases anxiety. Learning to tolerate not knowing can bring more calm and freedom.',
-    sections: [
-      {
-        heading: 'Why uncertainty is hard',
-        body: `Humans like to feel safe and in control, and uncertainty can feel threatening. Some people find uncertainty especially difficult. Psychologists call this "intolerance of uncertainty": a tendency to find not knowing very distressing, and to believe uncertainty is bad and must be avoided.
-
-Intolerance of uncertainty is strongly linked with worry, generalised anxiety, OCD and health anxiety.`,
-      },
-      {
-        heading: 'How we try to get rid of uncertainty',
-        body: `Common ways people try to reduce uncertainty include:
-- Worrying, to prepare for every possibility
-- Seeking reassurance from others
-- Checking repeatedly
-- Researching endlessly online
-- Avoiding new situations
-- Over-planning
-- Procrastinating on decisions
-
-These can bring short-term relief, but they usually keep anxiety going, because they teach the brain that uncertainty is dangerous and must be fixed.`,
-      },
-      {
-        heading: 'Building tolerance',
-        body: `Research suggests that gradually practising tolerating uncertainty, rather than trying to eliminate it, reduces worry and anxiety over time. This involves noticing the urge to seek certainty, and choosing to sit with not knowing.
-
-Small experiments can help:
-- Trying a new restaurant without reading reviews
-- Sending an email without rereading it many times
-- Making a small decision quickly
-- Delaying reassurance seeking
-
-Notice what happens. Usually, the outcome is fine, and the discomfort fades.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Notice certainty-seeking. When do you check, research or seek reassurance?
-
-Name the uncertainty. "I do not know how this will turn out, and that is uncomfortable."
-
-Use the worry tree. Separate what you can act on from what you cannot. The "worry tree" exercise in the Toolkit can help.
-
-Focus on the present. What can you do right now?
-
-Remember past uncertainty. You have coped with not knowing before.
-
-Accept "maybe". Many things in life are "maybe". Practising saying "Maybe, maybe not" can help.`,
-      },
-      {
-        heading: 'An example',
-        body: `Elena, 41, was waiting for test results after a medical scan. She spent hours each day searching symptoms online, calling her GP surgery, and asking her husband for reassurance. Each time, she felt better briefly, then worse.
-
-Her therapist suggested noticing the urge to search, naming it, and choosing an activity instead. Elena found this very hard at first, but over a few days, the urges lessened. When the results came, she realised she had coped with the waiting better than she expected.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'Uncertainty in big life events',
-        body: `Major life events, such as illness, job loss, relationship changes, or world events, can bring intense uncertainty. During these times, it helps to focus on what is within your control, keep some routine, stay connected with others, and limit news or research to set times.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If uncertainty causes constant worry, reassurance seeking or checking that affects your life, CBT can help. Talk to your GP or a therapist.`,
-      },
-    ],
-    extraReferences: [
-      'Dugas, M. J. & Robichaud, M. (2007). Cognitive-Behavioral Treatment for Generalized Anxiety Disorder. Routledge.',
-      'Carleton, R. N. (2016). Into the unknown: a review and synthesis of contemporary models involving uncertainty. Journal of Anxiety Disorders, 39, 30 to 43.',
-      'Robichaud, M., Koerner, N. & Dugas, M. J. (2019). Cognitive Behavioral Treatment for Generalized Anxiety Disorder (2nd ed.). Routledge.',
-    ],
-  },
   'defusion-values': {
     summary: 'Acceptance and Commitment Therapy (ACT) helps people stop struggling with difficult thoughts and feelings, and focus instead on living by their values. Two key skills are defusion, stepping back from thoughts, and clarifying what matters to you.',
     sections: [
@@ -637,12 +413,6 @@ This is a composite example.`,
 
 /** Extra depth, inserted before each rewrite's support section. */
 const MORE_5: Record<string, { heading: string; body: string }[]> = {
-  'worry-vs-problem-solving': [
-    {
-      heading: 'Why worry feels useful',
-      body: `People often hold beliefs about worry, such as "Worrying shows I care", "Worrying helps me prepare", or "If I stop worrying, something bad will happen." These beliefs keep worry going. Noticing them, and testing whether worry actually helps, can loosen its hold. Many people find that problem-solving and acceptance prepare them far better than worry ever did.`,
-    },
-  ],
   'imposter-feelings': [
     {
       heading: 'Imposter feelings in new roles',
@@ -673,22 +443,10 @@ const MORE_5: Record<string, { heading: string; body: string }[]> = {
       body: `Money is often a taboo subject, which can make people feel alone. Talking to a partner, friend or family member about money worries can reduce shame and open up practical help. If money is causing conflict in a relationship, it can help to sit down together, look at the numbers, and make a shared plan.`,
     },
   ],
-  'living-with-uncertainty': [
-    {
-      heading: 'Uncertainty and decisions',
-      body: `When decisions feel hard, people often wait for certainty that never comes. It can help to accept that most decisions involve some uncertainty, gather reasonable information, set a deadline, and then choose. You can adjust later if needed. Learning to act without perfect certainty is a skill that grows with practice.`,
-    },
-  ],
   'defusion-values': [
     {
       heading: 'Values and goals',
       body: `Goals can be achieved and ticked off; values guide you continuously. For example, "running a marathon" is a goal; "taking care of my health" is a value. Goals are useful, but connecting them to values gives them meaning, and values remain even when goals change or are not met.`,
-    },
-  ],
-  'thinking-traps': [
-    {
-      heading: 'Thinking traps and emotions',
-      body: `Thinking traps often come with strong emotions: catastrophising with anxiety, labelling with shame, personalising with guilt, should statements with frustration. Noticing the emotion can be a clue to look for the thought behind it. Changing the thought does not always change the feeling straight away, but over time it often softens it.`,
     },
   ],
 };

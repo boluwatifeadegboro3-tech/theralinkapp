@@ -1,3 +1,4 @@
+import { MERGED_READS } from '../retired';
 import { describe, it, expect } from 'vitest';
 import fs from 'fs';
 import path from 'path';
@@ -24,7 +25,8 @@ describe('public Library reads', () => {
   });
 
   it('gives every Wellbeing Map topic its own public read with a short description', () => {
-    const topics = HUMAN_WELLBEING_MAP.reduce((n, a) => n + a.topics.length, 0);
+    const merged = Object.keys(MERGED_READS).filter((id) => HUMAN_WELLBEING_MAP.some((a) => id.startsWith(`wellbeing-${a.id}-`))).length;
+    const topics = HUMAN_WELLBEING_MAP.reduce((n, a) => n + a.topics.length, 0) - merged;
     expect(WELLBEING_TOPIC_GUIDES).toHaveLength(topics);
     for (const g of WELLBEING_TOPIC_GUIDES) {
       expect(PUBLIC_GUIDE_ROUTES).toContain(`/library/${g.id}`);
@@ -86,14 +88,14 @@ describe('search extras on every read', () => {
   it('shows the review date and marks up common questions', () => {
     const g = PUBLIC_GUIDES.find((x) => x.id === 'how-to-stop-overthinking')!;
     const html = renderGuideHtml(indexHtml, g);
-    expect(html).toContain(`datetime="${LIBRARY_LAST_REVIEWED}"`);
-    expect(html).toContain('"dateModified":"' + LIBRARY_LAST_REVIEWED + '"');
+    expect(html).toContain(`datetime="${g.updated}"`);
+    expect(html).toContain('"dateModified":"' + g.updated + '"');
     expect(html).toContain('"@type":"FAQPage"');
     expect(html).toMatch(/<h2[^>]*>Common questions<\/h2>/);
   });
 
   it('every search-phrase read answers common questions and ends with human help', () => {
-    expect(SEARCH_PHRASE_GUIDES.length).toBeGreaterThanOrEqual(50);
+    expect(SEARCH_PHRASE_GUIDES.length).toBeGreaterThanOrEqual(45);
     for (const g of SEARCH_PHRASE_GUIDES) {
       expect(g.faq?.length, g.id).toBeGreaterThanOrEqual(2);
       expect(g.summary.length, g.id).toBeLessThanOrEqual(160);

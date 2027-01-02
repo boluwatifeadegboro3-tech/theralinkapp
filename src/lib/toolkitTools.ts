@@ -57,7 +57,7 @@ export const TOOLKIT_TOOL_IDS = [
   'shame-ease', 'tearful-settle', 'dread-step', 'guilt-check',
   'heartbreak-ease', 'message-ex-pause', 'ex-on-my-mind', 'jealousy-settle', 'homesick-comfort', 'exam-nerves-steady', 'after-argument-cool',
   'pressure-fear-of-failure', 'pressure-saying-no', 'pressure-rest-guilt', 'pressure-feeling-stuck', 'pressure-starting-again', 'pressure-not-enough',
-  'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-overthinking-exhaustion', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
+  'pressure-disappointing-people', 'pressure-all-or-nothing', 'pressure-too-hard-on-yourself', 'pressure-control-everything', 'pressure-asking-for-help', 'pressure-life-figured-out',
   // assessments
   'phq9', 'gad7', 'dass21', 'assessment-history',
   // written exercise library (src/config/exerciseLibrary)
@@ -111,7 +111,6 @@ const TOOLKIT_TOOL_EXTERNAL_PATHS: Partial<Record<ToolkitToolId, string>> = {
   'pressure-disappointing-people': '/moments/disappointing-people',
   'pressure-all-or-nothing': '/moments/all-or-nothing',
   'pressure-too-hard-on-yourself': '/moments/too-hard-on-yourself',
-  'pressure-overthinking-exhaustion': '/moments/overthinking-exhaustion',
   'pressure-control-everything': '/moments/control-everything',
   'pressure-asking-for-help': '/moments/asking-for-help',
   'pressure-life-figured-out': '/moments/life-figured-out',

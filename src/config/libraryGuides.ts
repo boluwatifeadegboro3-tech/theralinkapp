@@ -31,6 +31,7 @@ import { REMAINING_REWRITES_4 } from './libraryGuidesClinical22';
 import { REMAINING_REWRITES_5 } from './libraryGuidesClinical23';
 import { REMAINING_REWRITES_6 } from './libraryGuidesClinical24';
 import { SLEEP_READS } from './sleepReads';
+import { WORRY_READS } from './worryReads';
 import { GUIDE_DEPTH_1 } from './libraryDepth1';
 import { GUIDE_DEPTH_2 } from './libraryDepth2';
 import { GUIDE_DEPTH_3 } from './libraryDepth3';
@@ -405,25 +406,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'future-anxiety',
-    category: 'pressure-and-overload',
-    subtopic: 'Fear of failure and the future',
-    title: 'Worrying about the future',
-    summary: 'Thinking ahead can help. Endless what ifs about a future you cannot control mostly wear you out.',
-    minutes: 4,
-    sections: [
-      { heading: 'Problem or worry?', body: 'Ask whether there is something you can do about this now. If there is, plan one step. If not, it is a worry to set down for now.' },
-      { heading: 'Give worry a time', body: 'Set aside fifteen minutes a day for worries. When one appears at other times, note it and save it for then.' },
-      { heading: 'Come back to today', body: 'The future is built from ordinary days. Ask what would make today a little steadier.' },
-      { heading: 'Wasting your potential', body: 'Fear of wasting potential treats life like a test. Potential is not used up by resting or taking a slower path.' },
-    ],
-    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
-    talkPrompt: 'I keep worrying about my future. Can you help me feel steadier about it?',
-    references: [
-      'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
-    ],
-  },
-  {
     id: 'feeling-behind',
     category: 'pressure-and-overload',
     subtopic: 'Comparison and feeling behind',
@@ -537,44 +519,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     references: [
       'Gilbert, P. (2009). The Compassionate Mind. Constable.',
       'Neff, K. D. (2003). Self-compassion. Self and Identity, 2(2), 85 to 101.',
-    ],
-  },
-  {
-    id: 'anxiety-body',
-    category: 'anxiety',
-    title: 'Why anxiety lives in the body',
-    summary: 'What the stress response is doing, and why slow breathing out calms it.',
-    minutes: 5,
-    sections: [
-      { heading: 'The alarm system', body: 'When the brain reads a situation as a threat, the sympathetic nervous system prepares you to act. Heart rate rises, breathing gets shallow and fast, and muscles tense. This is useful in real danger, but it can also fire in response to worries, memories or uncertainty.' },
-      { heading: 'Why it feels so physical', body: 'Stress hormones such as adrenaline act within seconds. That is why anxiety often shows up as a racing heart, a tight chest, a churning stomach or shaky hands before you can name a thought.' },
-      { heading: 'How the body switches back', body: 'The parasympathetic system works like a brake. A longer out-breath than in-breath, cold water on the face, and relaxing the jaw and shoulders all send a signal of safety. Research on paced breathing at around six breaths a minute shows a measurable shift in heart rate variability, a marker of this calming system.' },
-      { heading: 'What this means day to day', body: 'You do not have to argue with anxious thoughts first. Settling the body often makes the thoughts easier to look at afterwards.' },
-    ],
-    tryIt: { label: 'Try slow breathing', to: '/emergency-calm?start=breathing' },
-    references: [
-      'McEwen, B. S. (1998). Protective and damaging effects of stress mediators. New England Journal of Medicine, 338(3), 171 to 179.',
-      'Zaccaro, A. et al. (2018). How breath-control can change your life: a systematic review on psycho-physiological correlates of slow breathing. Frontiers in Human Neuroscience, 12, 353.',
-      'Laborde, S. et al. (2017). Heart rate variability and cardiac vagal tone in psychophysiological research. Frontiers in Psychology, 8, 213.',
-    ],
-  },
-  {
-    id: 'thinking-traps',
-    category: 'thinking',
-    title: 'Thinking traps and how to step out of them',
-    summary: 'Common patterns like catastrophising and mind reading, and a simple way to test them.',
-    minutes: 6,
-    sections: [
-      { heading: 'Thoughts are not facts', body: 'Cognitive therapy starts from a simple idea: how we interpret an event shapes how we feel about it. When we are stressed or low, interpretations tend to slide into predictable patterns.' },
-      { heading: 'Common traps', body: 'Catastrophising: jumping to the worst outcome. Mind reading: assuming you know what others think. All or nothing: seeing things as total success or total failure. Should statements: harsh rules about how you must be. Emotional reasoning: "I feel it, so it must be true."' },
-      { heading: 'Testing a thought', body: 'Write the thought down. Ask what supports it and what does not. Ask what you would say to a friend thinking the same thing. Then write a more balanced version that is still honest.' },
-      { heading: 'Why it helps', body: 'Large reviews find cognitive behavioural therapy effective for anxiety and depression. The skill improves with practice, so short, regular attempts matter more than getting it perfect.' },
-    ],
-    tryIt: { label: 'Open Thought Challenger', to: '/tools?tool=thought-challenge' },
-    references: [
-      'Beck, A. T. (1979). Cognitive Therapy and the Emotional Disorders. Penguin.',
-      'Burns, D. D. (1980). Feeling Good: The New Mood Therapy. William Morrow.',
-      'Hofmann, S. G. et al. (2012). The efficacy of cognitive behavioral therapy: a review of meta-analyses. Cognitive Therapy and Research, 36(5), 427 to 440.',
     ],
   },
   {
@@ -1052,25 +996,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'worry-vs-problem-solving',
-    category: 'thinking',
-    title: 'Worrying versus solving a problem',
-    summary: 'How to tell a worry you can act on from one you cannot, and what to do with each.',
-    minutes: 4,
-    sections: [
-      { heading: 'Worry feels useful', body: 'Worry can feel like preparing, but it often goes round in circles without reaching a decision. A useful question is: "Is there something I can do about this now?"' },
-      { heading: 'Practical worries', body: 'If there is something you can do, turn it into a plan. Write down the problem, list a few options, pick one, and decide when you will do the first step.' },
-      { heading: 'Hypothetical worries', body: 'If it is a "what if" you cannot act on yet, solving it is not possible. Notice the worry, name it, and gently bring your attention back to what you are doing. Some people find it helps to save worries for a set worry time later.' },
-      { heading: 'Why this helps', body: 'CBT for generalised anxiety teaches this sorting skill, and studies find that learning to tolerate uncertainty reduces worry over time.' },
-    ],
-    tryIt: { label: 'Open the worry tree', to: '/tools?tool=worry-tree' },
-    references: [
-      'Butler, G. & Hope, T. (2007). Manage Your Mind (2nd ed.). Oxford University Press.',
-      'Dugas, M. J. & Robichaud, M. (2007). Cognitive-Behavioral Treatment for Generalized Anxiety Disorder. Routledge.',
-      'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
-    ],
-  },
-  {
     id: 'urges-and-cravings',
     category: 'emotions',
     title: 'Riding out an urge without acting on it',
@@ -1128,6 +1053,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   ...SLEEP_READS,
+  ...WORRY_READS,
   ...DEEP_GUIDES,
   ...CLINICAL_GUIDES,
   ...WELLBEING_MAP_GUIDES,
@@ -1261,24 +1187,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'living-with-uncertainty',
-    category: 'acceptance',
-    title: 'Living with uncertainty',
-    summary: 'Why not knowing feels so hard, and how to make room for it instead of fighting it.',
-    minutes: 4,
-    sections: [
-      { heading: 'Not knowing is uncomfortable', body: 'Waiting for results, decisions or news can feel harder than the bad outcome itself. Some people find uncertainty especially hard to bear, which fuels worry.' },
-      { heading: 'Searching for certainty', body: 'Checking, asking for reassurance and planning for every possibility are attempts to remove uncertainty. They rarely succeed, because most of life cannot be known in advance.' },
-      { heading: 'Practise small doses', body: 'Try small experiments with not knowing: send a message without rereading it, try a new place without researching it first. Notice that you cope with the uncertainty that follows.' },
-      { heading: 'Focus on what you can do now', body: 'Ask: what is in my control today? Do that one thing, then bring your attention back to the present moment. You can care about the future without needing to know it.' },
-    ],
-    tryIt: { label: 'Use the worry tree', to: '/tools?tool=worry-tree' },
-    references: [
-      'Dugas, M. J. & Robichaud, M. (2007). Cognitive-Behavioral Treatment for Generalized Anxiety Disorder: From Science to Practice. Routledge.',
-      'Carleton, R. N. (2016). Into the unknown: a review and synthesis of contemporary models involving uncertainty. Journal of Anxiety Disorders, 39, 30 to 43.',
-    ],
-  },
-  {
     id: 'comparison-online',
     category: 'self-esteem',
     alsoIn: [{ category: 'pressure-and-overload', subtopic: 'Comparison and feeling behind' }],
@@ -1407,7 +1315,7 @@ for (const guide of LIBRARY_GUIDES) {
 }
 
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide)) continue;
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide) || WORRY_READS.includes(guide)) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(
@@ -1460,7 +1368,7 @@ for (const guide of LIBRARY_GUIDES) {
 // TIPP's guide links to the standalone /tools/tipp route rather than
 // AllToolsHub's ?tool= query form, so it doesn't match the pattern above.
 // Several reads point at these, so the one that explains each is named here.
-for (const [tool, read] of [['park-the-worry', 'overthinking-exhaustion'], ['fear-first-ladder', 'avoidance-and-exposure'], ['mood-rumination-switch', 'overthinking-exhaustion'], ['panic-card', 'panic-attacks']]) {
+for (const [tool, read] of [['park-the-worry', 'how-to-stop-overthinking'], ['worry-tree', 'how-to-stop-worrying'], ['anxiety-cycle', 'anxiety-body'], ['thought-challenge', 'thinking-traps'], ['test-a-worry', 'thinking-traps'], ['fear-first-ladder', 'avoidance-and-exposure'], ['mood-rumination-switch', 'how-to-stop-overthinking'], ['panic-card', 'panic-attacks']]) {
   TOOL_ID_TO_GUIDE.set(tool, LIBRARY_GUIDES.find((g) => g.id === read)!);
 }
 TOOL_ID_TO_GUIDE.set('tipp', LIBRARY_GUIDES.find((g) => g.id === 'big-emotions')!);

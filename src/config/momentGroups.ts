@@ -28,8 +28,8 @@ export const MOMENT_GROUPS: Group[] = [
     items: [
       m('overthinking', "I'm overthinking", '/moments/overthinking'),
       m('worst-best-likely', 'Worst, best, most likely', '/moments/worst-best-likely', true),
-      m('overthinking-exhaustion', 'Worn out from overthinking', '/moments/overthinking-exhaustion'),
       m('dreading', "I'm dreading something", '/moments/dreading'),
+      m('waiting-for-news', "I'm waiting for news", '/moments/waiting-for-news'),
       m('all-or-nothing', 'All-or-nothing thinking', '/moments/all-or-nothing'),
       m('control-everything', 'I need to control everything', '/moments/control-everything'),
     ],

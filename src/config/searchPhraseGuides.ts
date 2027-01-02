@@ -13,24 +13,6 @@ const HELP = 'If you are in danger now, or think you might act on thoughts of ha
 
 const FIRST_SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
   {
-    id: 'how-to-stop-overthinking',
-    category: 'thinking',
-    title: 'How to stop overthinking',
-    summary: 'Why your mind keeps replaying and rehearsing, and practical ways to step out of the loop tonight, without trying to force thoughts away.',
-    minutes: 7,
-    references: ['Watkins, E. R. (2016). Rumination-Focused Cognitive-Behavioral Therapy for Depression. Guilford Press.', 'Wells, A. (2009). Metacognitive Therapy for Anxiety and Depression. Guilford Press.'],
-    tryIt: { label: 'Try the Worry tree', to: '/toolkit' },
-    sections: [
-      { heading: 'What overthinking usually looks like', body: 'Overthinking often shows up as replaying a conversation, rehearsing something that has not happened yet, or asking "why" and "what if" over and over. It can feel productive, as though one more lap of thinking will finally settle it. Usually it does not. You end up tired, tense and no closer to an answer. Many people notice it most at night, after a mistake, or before something that matters to them.' },
-      { heading: 'Why the mind does it', body: 'Repetitive thinking is an attempt to feel safe or in control. When something feels uncertain or important, the brain keeps scanning for a solution or a danger. The problem is that most overthinking is about things you cannot settle by thinking: what someone else meant, what the future holds, or whether you are good enough. Thinking about those topics can bring brief relief, which teaches the mind to keep doing it.' },
-      { heading: 'Problem-solving or a loop?', body: 'A helpful question is: "Is there one action I can take on this in the next day?" If yes, write that action down and when you will do it. That is problem-solving. If no, you are probably in a loop, and more thinking will not help. Naming it gently, for example "this is the replaying again", can create a little distance between you and the thought.' },
-      { heading: 'Things that may help', body: '- Move your attention outward for two minutes: name five things you can see and three you can hear.\n- Set a short worry time each day, about 15 minutes. When a worry comes outside it, note it down for later.\n- Write the thought on paper. Thoughts often feel smaller and clearer outside your head.\n- Change your body state: a slow walk, washing your face with cool water, or longer out-breaths than in-breaths.\n- Do something with your hands that needs some focus, like cooking, tidying or a puzzle.' },
-      { heading: 'If it happens at night', body: 'Keep a notepad by your bed. Write the thought down and add "I will look at this tomorrow at 10am". If you are still awake after about 20 minutes, get up and do something calm in low light until you feel sleepy. Trying hard to stop thinking in bed usually keeps the mind more alert.' },
-      { heading: 'A small step for today', body: 'Pick one thought that keeps coming back. Ask: "Can I act on this today?" If you can, write the smallest first step. If you cannot, say to yourself, "I do not have to solve this right now," and give your attention to the next ordinary thing you are doing.' },
-      { heading: 'When to look for more support', body: `If overthinking takes up hours of your day, stops you sleeping most nights, or comes with low mood or panic, talking to a GP, doctor or therapist may help. Approaches such as cognitive behavioural therapy can be tailored to repetitive thinking. ${HELP}` },
-    ],
-  },
-  {
     id: 'what-to-do-during-sensory-overload',
     category: 'anxiety',
     title: 'What to do during sensory overload',
@@ -218,11 +200,6 @@ const FIRST_SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
 
 /** Common questions for the first reads, answered on the page and marked up for search. */
 const FIRST_FAQ: Record<string, { q: string; a: string }[]> = {
-  'how-to-stop-overthinking': [
-    { q: 'Why do I overthink everything?', a: 'Overthinking is the mind trying to feel safe or in control when something feels uncertain or important. Stress and tiredness make it stronger.' },
-    { q: 'How do I stop overthinking at night?', a: 'Write the thought down with a time to look at it tomorrow, then return to something calm. If you cannot settle, get up for a while.' },
-    { q: 'Is overthinking a sign of anxiety?', a: 'It is common in anxiety and low mood. If it takes up hours of your day, talk to a doctor or therapist.' },
-  ],
   'what-to-do-during-sensory-overload': [
     { q: 'What does sensory overload feel like?', a: 'Sounds, lights, smells or touch feel too intense, and you may feel panicky, irritable, frozen or desperate to escape.' },
     { q: 'How do I calm sensory overload quickly?', a: 'Reduce the input first: leave, cover your ears, dim lights or close your eyes. Then let your body settle somewhere quieter.' },

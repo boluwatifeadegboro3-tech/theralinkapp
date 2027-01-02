@@ -175,26 +175,6 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
       ],
     finishLabel: "I said something kind", doneText: "Being kind to yourself is what helps you keep going.",
   },
-  "overthinking-exhaustion": {
-    meta: { title: "Worn out from overthinking", description: "When overthinking has worn you out: check if it can be solved today, give it a set time, park the thoughts and give your mind a rest." },
-    momentId: "overthinking-exhaustion", route: '/moments/overthinking-exhaustion', resumeTitle: "Worn out from overthinking", toolType: "overthinking_rest",
-    headingPlain: "When overthinking", headingEmphasis: "wears you out",
-    subtitle: "Your mind is trying to solve something. It can have a rest and come back to it later.",
-    howItWorks: "Giving a worry a set time tells your mind it will be dealt with. Noticing the room gives the thinking part of the brain a break, and writing thoughts down lets you put them down.",
-    steps: [
-      {
-        icon: ListChecks, label: "Is this solvable now?", body: "Can you do anything about it today?", kind: 'choice', field: 'solvable',
-        options: ['Yes, there is one thing I can do', 'No, it can wait'],
-        optionTags: ['For one thing you can do', 'For things that can wait'],
-        optionKeywords: [['can do', 'call', 'email', 'send', 'fix', 'sort'], ['wait', 'later', 'tomorrow', 'nothing', 'cannot', "can't"]],
-      },
-      { icon: PenLine, label: "Your one action", body: "Write it and when. Then your mind can stop holding it.", kind: 'write', field: 'action', placeholder: "I will… at…", onlyFor: [0] },
-      { icon: AlarmClock, label: "Give it a time", body: "Pick a time later today or tomorrow to think about it properly, for fifteen minutes. Until then, it is not your job.", kind: 'write', field: 'time', placeholder: "I will think about it at…", onlyFor: [1] },
-      { icon: Eye, label: "Five things", body: "Name five things you can see, four you can hear and three you can feel." },
-      { icon: PenLine, label: "Park it", body: "Write the thoughts down so your mind can let go.", kind: 'write', field: "parked", placeholder: "The thoughts I am putting down for now\u2026" },
-      ],
-    finishLabel: "I have put it down", doneText: "Thoughts will come back, and that is okay. You can put them down again.",
-  },
   "control-everything": {
     meta: { title: "Trying to control everything", description: "When you feel you must control everything: settle your body, sort what is yours to control and choose one thing to let be." },
     momentId: "control-everything", route: '/moments/control-everything', resumeTitle: "Trying to control everything", toolType: "control_circle",

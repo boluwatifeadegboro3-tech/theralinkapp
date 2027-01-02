@@ -141,7 +141,6 @@ export const TOOL_WHEN_TO_USE: Record<string, string> = {
   'pressure-disappointing-people': "You are worried about letting someone down or what they will think.",
   'pressure-all-or-nothing': "You think that if you can't do it perfectly, there is no point doing it at all.",
   'pressure-too-hard-on-yourself': "Your inner voice is harsh, critical or unforgiving.",
-  'pressure-overthinking-exhaustion': "Your mind won't stop going over things and you feel drained.",
   'pressure-control-everything': "You feel you must control everything, or things will go wrong.",
   'pressure-asking-for-help': "You need help but feel you should manage on your own.",
   'pressure-life-figured-out': "You feel behind and like you should have your life sorted by now.",

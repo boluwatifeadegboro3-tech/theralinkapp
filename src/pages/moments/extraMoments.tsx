@@ -1,6 +1,7 @@
-import { CalendarClock, CalendarDays, Camera, Hand, Heart, ListChecks, MessageCircle, MessageSquare, PenLine, Scale, Sprout, Stethoscope, Sun, Users, Waves, Wrench } from 'lucide-react';
+import { CalendarClock, CalendarDays, Camera, CircleHelp, Hand, Heart, ListChecks, MessageCircle, MessageSquare, PenLine, Scale, Sprout, Stethoscope, Sun, Users, Waves, Wrench } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSay } from '@/i18n/plain';
 
 /** Feeling ashamed or embarrassed — soften the body, then speak to yourself like a friend. */
 export function AshamedMoment() {
@@ -64,6 +65,7 @@ export function TearfulMoment() {
 
 /** Dreading something coming up — shrink the future to the next step. */
 export function DreadingMoment() {
+  const say = useSay();
   usePageMeta({ title: 'Dreading something', description: 'For dread about something coming up: settle your body, separate what you know from what you fear, and choose one small step to prepare.' });
   return (
     <GuidedStepsMoment
@@ -73,7 +75,7 @@ export function DreadingMoment() {
       toolType="dreading_one_step"
       headingPlain="When you're dreading"
       headingEmphasis="what's ahead"
-      subtitle="Dread lives in the future. These steps bring you back to today and one thing you can actually do."
+      subtitle="These steps bring you back to today, and to one thing that you can do."
       howItWorks="Your mind rehearses the worst version of an event to protect you. Grounding and planning one concrete step turn that rehearsal into preparation."
       steps={[
         {
@@ -83,15 +85,15 @@ export function DreadingMoment() {
           optionKeywords: [['conversation', 'talk', 'tell', 'call', 'confront', 'meeting with'], ['event', 'appointment', 'party', 'wedding', 'doctor', 'dentist', 'interview', 'trip'], ['work', 'deadline', 'project', 'essay', 'assignment', 'exam', 'report'], ['not sure', "can't name", 'no idea', 'everything', 'something']],
         },
         { icon: Sun, label: 'Feel today', body: 'Press your feet into the floor. Name three things you can see. It is not happening yet.' },
-        { icon: Scale, label: 'Know versus fear', body: 'What do you know will happen? What are you only guessing?', doneLabel: 'Done', waitForTap: true },
+        { icon: Scale, label: 'What do you know for certain?', body: 'Only what someone has told you, or what is in writing. "It is at ten, with two people."', kind: 'write', field: 'known', placeholder: 'I know that…' },
+        { icon: CircleHelp, label: 'What are you guessing?', body: 'Everything else. Guesses can be wrong, and you do not have to prepare for all of them.', kind: 'write', field: 'guessed', placeholder: 'I am guessing that…' },
         { icon: MessageSquare, label: 'Your first sentence', body: 'Write the first thing you will say. Starting is the hardest part, so have it ready.', kind: 'write', field: 'opening', placeholder: 'I wanted to talk about…', onlyFor: [0] },
         { icon: ListChecks, label: 'Sort the practical things', body: 'Check the time, the place and what you need to bring. Decide when you will leave.', onlyFor: [1], doneLabel: 'Done', waitForTap: true },
         { icon: ListChecks, label: 'Make it tiny', body: 'Write a ten-minute first step, like opening the file and writing the headings.', kind: 'write', field: 'tiny', placeholder: 'For ten minutes I will…', onlyFor: [2] },
         { icon: PenLine, label: 'Name it', body: 'Have a guess at what it is. A few words is enough.', kind: 'write', field: 'named', placeholder: 'I think it is…', onlyFor: [3] },
-        { icon: Sun, label: 'Picture it going okay', body: 'Not perfect, just okay. What would that look like?', doneLabel: 'Done', waitForTap: true },
+        { icon: PenLine, label: 'When it is over', body: 'What will you do in the first hour afterwards? Plan something small and good.', kind: 'write', field: 'after', placeholder: 'Afterwards I will…' },
       ]}
-      finishLabel="I have my next step"
-      doneText="Hold just the next step. Come back whenever the dread returns."
+      endNote={() => say('Hold on to the next step only. If you dread most days, or dread being with someone because they frighten you, please tell a person who can help.')}
     />
   );
 }

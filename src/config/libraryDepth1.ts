@@ -42,43 +42,6 @@ Write the answer to one of these down. Making the next step concrete is often en
     ],
   },
 
-  'living-with-uncertainty': {
-    sections: [
-      {
-        heading: 'Intolerance of uncertainty',
-        body: `Psychologists use the term intolerance of uncertainty for finding "not knowing" especially hard to bear. Research by Michel Dugas and colleagues found it sits underneath a lot of persistent worry: people who find uncertainty intolerable tend to worry more, check more and seek more reassurance.
-
-It shows up in everyday ways:
-- Needing to know exactly how a plan will go before agreeing to it
-- Re-reading messages to work out what someone meant
-- Avoiding decisions until you can be sure
-- Doing things yourself because others might not do them "right"
-- Asking several people the same question
-
-These habits feel protective. Over time they make uncertainty feel more dangerous, because you never get to learn that you can cope with it.`,
-      },
-      {
-        heading: 'Small experiments with not knowing',
-        body: `Tolerance for uncertainty grows through practice, in small, safe steps. Some ideas:
-- Order something new from a menu without reading reviews.
-- Send a message and do not check for a reply for an hour.
-- Go for a walk without planning the route.
-- Make a small decision quickly and stick with it.
-
-After each one, notice what happened. Was it as bad as you expected? How did you cope? These experiments are part of cognitive behavioural treatment for generalised anxiety, and they work by giving your brain new evidence.`,
-      },
-      {
-        heading: 'Helping someone who struggles with uncertainty',
-        body: `If someone you care about keeps asking for reassurance, it is natural to keep answering. Answering brings relief for a moment, then the doubt returns.
-
-You can help by responding warmly while gently not giving the same reassurance again: "I can see you're worried. I've answered that, and I think you can sit with not knowing for a bit. Shall we do something together?" This is kinder in the long run, because it helps the worry lose its grip.`,
-      },
-    ],
-    extraReferences: [
-      'Dugas, M. J. & Robichaud, M. (2007). Cognitive-Behavioral Treatment for Generalized Anxiety Disorder. Routledge.',
-    ],
-  },
-
   'exam-and-deadline-anxiety': {
     sections: [
       {
@@ -265,45 +228,6 @@ The neutral zone is often the hardest. People can feel lost, unmotivated or anxi
     ],
     extraReferences: [
       'Bridges, W. (2004). Transitions: Making Sense of Life\'s Changes (2nd ed.). Da Capo Press.',
-    ],
-  },
-
-  'worry-vs-problem-solving': {
-    sections: [
-      {
-        heading: 'Why worry keeps going',
-        body: `Worry often feels useful. People say it helps them prepare, stops them being caught off guard, or shows they care. Researchers call these positive beliefs about worry, and they help keep it going.
-
-In practice, worry rarely leads to solutions. It tends to circle the same questions without reaching an answer. Research by Thomas Borkovec found that worry is mostly verbal thinking, which keeps us in our heads and can stop us fully processing the feelings underneath. That is one reason it can feel endless.`,
-      },
-      {
-        heading: 'Worry time',
-        body: `Another way is to set aside a short, fixed time each day to worry, for example fifteen minutes in the early evening. Studies of it have had mixed results, but many people find this helps.
-
-How it works:
-- When a worry comes during the day, write it down and tell yourself you will think about it at worry time.
-- Return to what you were doing.
-- At worry time, look at your list. Some worries will no longer matter.
-- For the rest, sort them: can you act on this? If so, plan one step. If not, practise letting it go.
-- When the time is up, stop, even if you have not finished.
-
-Over a few weeks, many people find worry takes up much less of the day.`,
-      },
-      {
-        heading: 'An example of problem-solving',
-        body: `Problem: "I can't keep up with my bills."
-
-- Define it: two bills are overdue and I'm short £200 this month.
-- List options: call the companies to ask for a payment plan, look for free debt advice, cut back on a subscription, ask family for a short-term loan.
-- Weigh them up: a payment plan and free advice seem most realistic.
-- Choose and plan: I'll call the energy company on Monday morning and book a debt advice appointment.
-- Review: on Friday, check what happened and what to do next.
-
-Breaking a problem down like this turns a looping worry into a set of steps.`,
-      },
-    ],
-    extraReferences: [
-      'Borkovec, T. D., Alcaine, O. M. & Behar, E. (2004). Avoidance theory of worry and generalized anxiety disorder. In Heimberg, R. G. et al. (Eds.), Generalized Anxiety Disorder: Advances in Research and Practice. Guilford Press.',
     ],
   },
 
@@ -570,35 +494,6 @@ Try writing about the relationship for twenty minutes, once or twice, with the a
     ],
     extraReferences: [
       'Kross, E. et al. (2011). Social rejection shares somatosensory representations with physical pain. Proceedings of the National Academy of Sciences, 108(15), 6270 to 6275.',
-    ],
-  },
-
-  'anxiety-body': {
-    sections: [
-      {
-        heading: 'Common body signs, explained',
-        body: `Each body sign of anxiety has a purpose in the alarm system:
-- A racing heart pumps blood to the muscles, ready for action.
-- Fast breathing brings in more oxygen, which can cause tingling and light-headedness if it goes on.
-- Tense muscles prepare you to move quickly, which can cause aches and headaches.
-- A churning stomach happens because digestion slows when the body is on alert.
-- Sweating cools the body in case you need to run.
-- Feeling unreal or spaced out can happen when the brain narrows attention to a threat.
-
-Understanding why each sign happens can make them less frightening. They are uncomfortable, but they are your body trying to protect you.`,
-      },
-      {
-        heading: 'Why calming the body works',
-        body: `The nervous system has a calming branch, sometimes called the rest-and-digest system. Slow breathing, especially with a longer out-breath than in-breath, activates it and helps slow the heart.
-
-Other ways to switch on the calming system include gentle muscle relaxation, warmth, a slow walk, and spending time with people who make you feel safe. Regular exercise also helps, because it trains your body to recover from a raised heart rate.`,
-      },
-      {
-        heading: 'Getting used to the sensations',
-        body: `Sometimes people become frightened of the body sensations themselves. A racing heart becomes a sign of danger, which makes anxiety rise further. Cognitive behavioural therapy sometimes uses gentle exercises, such as running on the spot to raise the heart rate, to help people learn that the sensations are safe.
-
-If you have a heart or breathing condition, or are unsure whether symptoms are anxiety, check with your doctor first.`,
-      },
     ],
   },
 

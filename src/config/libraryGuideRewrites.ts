@@ -17,56 +17,6 @@ export interface GuideRewrite {
 }
 
 export const GUIDE_REWRITES: Record<string, GuideRewrite> = {
-  'anxiety-body': {
-    summary: 'Anxiety often arrives in the body before it arrives as a thought. Understanding the alarm system makes it less frightening, and gives you ways to switch it back down.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `Anxiety is your body's threat system switching on. When your brain decides something might be dangerous, it releases adrenaline and cortisol within seconds. Your heart beats faster, your breathing quickens, your muscles tense and your digestion slows.
-
-This is the same system that would help you run from danger. The difficulty is that it also fires for things that are not physically dangerous: an email from your manager, a worry about money, a memory, or simply not knowing what will happen next.
-
-Common body signs include:
-- A racing or pounding heart
-- A tight chest or shallow breathing
-- A churning stomach, nausea or needing the toilet
-- Shaky hands, tense shoulders or a clenched jaw
-- Feeling hot, sweaty, dizzy or light-headed`,
-      },
-      {
-        heading: 'Why it feels so strong',
-        body: `The alarm is built to be fast rather than accurate. It is better, from your body's point of view, to react to ten false alarms than to miss one real danger. So the feelings can be intense even when the situation is manageable.
-
-Noticing the sensations can then make them grow. A fast heartbeat can lead to the thought "something is wrong with me", which sends another signal of threat, which makes the heart beat faster. Knowing that these feelings are the stress response, and that they pass, can interrupt that loop.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `You do not have to win an argument with anxious thoughts first. Settling the body often makes the thoughts easier to look at afterwards.
-
-- Breathe out for longer than you breathe in. Try in for four and out for six, for two or three minutes. Do not hold your breath, and return to normal breathing if you feel dizzy.
-- Drop your shoulders and unclench your jaw. Tension feeds back to the brain as a sign of danger.
-- Put your feet flat on the floor and notice the contact. Name five things you can see.
-- Rinse your hands or face with cool (not icy) water. This can slow the heart for some people.
-- Move. A brisk walk uses up some of the adrenaline your body has released.
-- Say to yourself, "This is my alarm system. It is uncomfortable, and it will pass."`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `Anxiety usually rises, peaks and falls over several minutes, even if you do nothing. The aim of these techniques is to help you ride the wave, not to make it vanish instantly. If one approach does not help today, try another, or simply let the feelings be there while you do something ordinary.
-
-Over time, avoiding the things that make you anxious tends to keep the alarm sensitive. Gently and gradually facing them, with support if you need it, teaches the alarm that it can stand down.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `Talk to your GP or a therapist if anxiety is stopping you from doing things you need or want to do, lasts most days for several weeks, or comes with panic attacks. Cognitive behavioural therapy (CBT) is well supported by research for anxiety, and many areas offer it free.
-
-Some physical symptoms need checking by a doctor, especially chest pain, fainting, or breathlessness that is new or severe. If you have chest pain or pressure, cannot catch your breath, or feel faint, call emergency services. If you feel unsafe, use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'National Institute for Health and Care Excellence (2011, updated 2020). Generalised anxiety disorder and panic disorder in adults: management (CG113).',
-    ],
-  },
 
   'panic-attacks': {
     summary: 'A panic attack feels like an emergency, but it is the body\'s alarm going off at full volume. Knowing how it works, and how it ends, takes away much of its power.',
@@ -156,54 +106,6 @@ If you are having thoughts of ending your life, or feel you cannot keep yourself
     ],
   },
 
-  'worry-vs-problem-solving': {
-    summary: 'Worry feels like thinking a problem through, but it rarely gets you anywhere. Learning to tell the difference lets you act on what you can and set down what you cannot.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `Worry is a chain of "what if?" thoughts about things that might go wrong. It often feels useful, as if going over a problem will help you prepare. But worry tends to jump from one possibility to the next without landing on anything you can actually do.
-
-Problem-solving is different. It focuses on a real, current problem, looks at options, and ends with a decision about a next step.`,
-      },
-      {
-        heading: 'Why worry keeps going',
-        body: `Many people hold quiet beliefs that worry helps, such as "if I worry, I won't be caught out" or "worrying shows I care". When the feared thing does not happen, it can seem as though worrying worked, which strengthens the habit.
-
-Worry also lets the mind stay with the idea of a problem rather than the uncomfortable feelings underneath. That brings short-term relief, but keeps anxiety high over time.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `When you notice yourself worrying, ask: "Is this a problem I can do something about right now?"
-
-If yes, switch to problem-solving:
-1. Write the problem down in one sentence.
-2. List every possible option, even unlikely ones.
-3. Pick one that seems good enough, not perfect.
-4. Decide the first small step and when you will take it.
-5. Do it, then look at how it went.
-
-If no, because it is a "what if" or something outside your control:
-- Notice it and name it: "This is a hypothetical worry."
-- Set aside fifteen minutes later in the day as worry time, and postpone it until then.
-- Bring your attention back to what you are doing, using your senses.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `Postponing worry feels strange at first, and the thoughts will keep returning. That is expected. Each time you gently move your attention back, you are practising a skill. Many people find that by the time worry time comes, the worry feels less urgent or has gone.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If worry takes up a lot of your day, is hard to control, and has lasted for six months or more, it may be generalised anxiety, which responds well to CBT. Your GP can tell you about free talking therapy in your area.
-
-If worrying has made you feel hopeless or unsafe, use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
-      'D\'Zurilla, T. J. and Nezu, A. M. (2010). Problem-solving therapy. In K. S. Dobson (Ed.), Handbook of Cognitive-Behavioral Therapies (3rd ed.). Guilford Press.',
-    ],
-  },
-
   'burnout-rest': {
     summary: 'Burnout is more than being tired. It comes from long-term stress without enough recovery, and getting better needs real rest, not just a weekend off.',
     sections: [
@@ -289,55 +191,6 @@ If you feel overwhelmed to the point of feeling unsafe, use Get help now.`,
     ],
     extraReferences: [
       'Health and Safety Executive. Management Standards for work-related stress. https://www.hse.gov.uk/stress/standards/',
-    ],
-  },
-
-  'thinking-traps': {
-    summary: 'When you feel bad, your mind tends to fall into the same few patterns. Spotting them, and testing them gently, can take the sting out of a thought.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `Thoughts arrive automatically and often feel like facts. When you are anxious, low or stressed, they tend to follow predictable patterns that make things look worse than they are. Psychologists call these thinking traps or cognitive distortions.
-
-Common ones include:
-- Catastrophising: jumping to the worst possible outcome. "If I mess this up, I'll lose my job."
-- Mind reading: assuming you know what others think. "They think I'm useless."
-- All-or-nothing thinking: seeing things as total success or total failure.
-- Overgeneralising: one bad event becomes "always" or "never".
-- Should statements: rigid rules about how you or others must behave.
-- Discounting the positive: "That went well, but it doesn't count."`,
-      },
-      {
-        heading: 'Why it happens',
-        body: `These patterns are shortcuts. When your brain senses threat, it favours speed over accuracy and leans towards the negative, because missing a danger used to be more costly than worrying too much. Mood makes this stronger: when you feel low, memories and interpretations that match the low mood come to mind more easily.
-
-The traps are not a sign of weakness or of being irrational. Everyone falls into them. The difference is whether you notice and question them, or treat them as the truth.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `When you notice a strong feeling, try this:
-1. Write down the thought, exactly as it sounds in your head.
-2. Rate how much you believe it, from 0 to 100.
-3. Name the trap, if there is one. Just naming it creates some distance.
-4. Ask: what is the evidence for this thought, and what is the evidence against it?
-5. Ask: what would I say to a friend who had this thought?
-6. Write a more balanced version that takes all the evidence into account. It does not need to be positive, just fair.
-7. Rate your belief in the original thought again.
-
-Even a small drop, from 90 to 70, is meaningful. The aim is not to force yourself to feel good, but to see the situation more accurately.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `Some thoughts feel true no matter how much evidence you gather, especially when they are about your worth. If arguing with a thought just makes you go round in circles, try stepping back from it instead: "I'm having the thought that I'm useless." This does not try to prove the thought wrong; it just reminds you that it is a thought, not a fact.
-
-Like any skill, this gets easier with practice. Writing it down works better than doing it in your head, particularly at first.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If negative thoughts are constant, hard to step back from, and affecting your mood or daily life for more than a couple of weeks, talk to your GP or a therapist. Cognitive behavioural therapy is built on these ideas and has strong evidence for anxiety and depression.
-
-If your thoughts are telling you that you would be better off not here, or you have thoughts of harming yourself, please use Get help now.`,
-      },
     ],
   },
 
@@ -2797,44 +2650,6 @@ If you have thoughts of harming yourself, please use Get help now.`,
     ],
   },
 
-  'overthinking-exhaustion': {
-    summary: 'Overthinking can be as tiring as physical work. Giving your attention somewhere to rest, and setting limits on going over things, helps your mind recover.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `Overthinking means going over the same thoughts again and again: replaying conversations, analysing decisions, imagining what might happen, or trying to work out why something went wrong. It can feel like trying to solve a problem, but it rarely leads anywhere.
-
-Over time, it can leave you mentally exhausted, irritable, unable to concentrate, and struggling to sleep.`,
-      },
-      {
-        heading: 'Why it is so tiring',
-        body: `Repetitive thinking, sometimes called rumination when it is about the past and worry when it is about the future, keeps your mind and body in a state of alert. It uses attention and energy without giving the satisfaction of a decision or a solution.
-
-Overthinking is linked to anxiety and low mood, and it tends to increase when you are tired, stressed or alone.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `- Notice when you are overthinking, and name it: "I'm going round in circles."
-- Ask: is this helping me solve something, or am I just going over it?
-- If there is a real problem, write down one next step and when you will do it.
-- If there is not, set aside a short "thinking time" later in the day, and postpone the thought until then.
-- Rest your attention on one ordinary thing: a familiar object, the view from a window, or a quiet sound.
-- Do something absorbing with your hands or body, such as cooking, gardening, a puzzle, or a walk.
-- Short exercise: for two minutes, describe what you can see around you in detail, out loud or in your head.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `The thoughts will probably keep coming back at first. That is expected. Each time you notice and gently redirect your attention, you are practising a skill. Over time, it becomes easier to step out of the loop sooner.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If overthinking takes up a lot of your day, affects your sleep or is linked to anxiety or low mood, talk to your GP or a therapist. CBT and approaches focused on rumination can help.
-
-If your thoughts turn to harming yourself, please use Get help now.`,
-      },
-    ],
-  },
-
   'saying-yes-meaning-no': {
     summary: 'Saying yes when you mean no often avoids discomfort in the moment but leads to resentment and exhaustion. A kind no is still kind.',
     sections: [
@@ -3268,44 +3083,6 @@ Past criticism, comparison and perfectionism can all knock confidence. But it ca
         body: `If low confidence is linked to social anxiety, low self-esteem or low mood, and is stopping you from living the life you want, a therapist can help.
 
 If you feel hopeless or unsafe, please use Get help now.`,
-      },
-    ],
-  },
-
-  'future-anxiety': {
-    summary: 'Worrying about the future can steal the present. Separating real problems from "what ifs", and giving worry a set time, helps you live more in today.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `Many people worry a lot about the future: money, health, work, relationships, the world, or simply what might go wrong. Worry can feel like preparing, but it often leaves you tense and tired without changing anything.
-
-It can show up as "what if" thoughts, difficulty enjoying the present, trouble sleeping, or constantly planning for every possibility.`,
-      },
-      {
-        heading: 'Why it happens',
-        body: `The mind is designed to look ahead for danger. When life feels uncertain, it tends to work harder, imagining possible problems to feel prepared. Unfortunately, it often treats unlikely possibilities as if they were certain.
-
-Uncertainty is uncomfortable for most people, and worry can feel like a way of reducing it. But no amount of worrying can make the future certain.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `- Ask: is this a problem I can act on now, or a "what if"?
-- If it is a real problem, choose one small step and when you will take it.
-- If it is a "what if", notice it, name it, and postpone it to a set worry time later in the day.
-- During worry time, write worries down, then close the notebook when time is up.
-- Come back to today: notice what you can see, hear and feel, or focus on what you are doing now.
-- Limit news and social media if they feed your worries.
-- Remind yourself of times you coped with uncertainty before.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `Worry is a strong habit, so it may keep coming back. Each time you notice and gently redirect your attention, you weaken it a little. If worry about the future is linked to a specific decision, talking it through with someone can help.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If worry takes up much of your day, is hard to control and has lasted for months, it may be generalised anxiety, which responds well to CBT. Talk to your GP.
-
-If you feel hopeless about the future or have thoughts of harming yourself, please use Get help now.`,
       },
     ],
   },

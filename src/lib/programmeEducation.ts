@@ -4,10 +4,10 @@ import { expandMatchedCurriculum } from '@/lib/programmeCurriculum';
 
 /** Explicit editorial matches only: never attach a guessed topic to a lesson. */
 const MODULE_READINGS: Record<string, string> = {
-  'Noticing the loop': 'overthinking-exhaustion',
-  'Naming the worry': 'future-anxiety',
-  'Problem or what-if?': 'future-anxiety',
-  'A worry window': 'future-anxiety',
+  'Noticing the loop': 'how-to-stop-overthinking',
+  'Naming the worry': 'how-to-stop-worrying',
+  'Problem or what-if?': 'how-to-stop-worrying',
+  'A worry window': 'how-to-stop-worrying',
   'Back to the body': 'anxiety-body',
   'Kinder thoughts': 'too-hard-on-yourself',
   'Your calm plan': 'wellbeing-hope-rebuilding',
@@ -36,7 +36,7 @@ const MODULE_READINGS: Record<string, string> = {
   'A kind no': 'healthy-boundaries',
   'Week 2 review': 'wellbeing-boundaries',
   'Your stress system': 'anxiety-body',
-  'Taming overthinking': 'overthinking-exhaustion',
+  'Taming overthinking': 'how-to-stop-overthinking',
   'Rest without earning it': 'rest-without-guilt',
   'Coming back to now': 'wellbeing-emotional-regulation',
   'Week 3 review': 'wellbeing-thought-patterns',

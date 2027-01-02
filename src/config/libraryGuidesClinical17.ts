@@ -297,70 +297,6 @@ This is a composite example.`,
       'Festinger, L. (1954). A theory of social comparison processes. Human Relations, 7(2), 117 to 140.',
     ],
   },
-  'future-anxiety': {
-    summary: 'Worrying about the future can feel like trying to prepare for every possible problem. Some planning helps, but endless what-ifs drain energy and rarely make things safer. There are ways to plan well and worry less.',
-    sections: [
-      {
-        heading: 'What future worry is like',
-        body: `Future anxiety often shows up as "what if" thoughts: What if I lose my job? What if I get ill? What if I end up alone? What if something happens to my family? What if the world gets worse?
-
-These thoughts can feel urgent and convincing, and can come with physical symptoms such as tension, restlessness, poor sleep and a knot in the stomach.`,
-      },
-      {
-        heading: 'Why we worry about the future',
-        body: `Worry is the mind's attempt to prepare for threats and avoid bad outcomes. In small doses, this can help us plan. But the mind can get stuck, trying to solve problems that have not happened and may never happen.
-
-People who find uncertainty especially hard to tolerate are more prone to worry. Research suggests that intolerance of uncertainty is a key factor in generalised anxiety. The mind keeps searching for certainty that is not available.`,
-      },
-      {
-        heading: 'Worry versus problem-solving',
-        body: `It can help to distinguish between:
-- Practical worries about real, current problems you can act on, such as a bill that needs paying
-- Hypothetical worries about things that might happen, often far in the future, that you cannot solve now
-
-For practical worries, problem-solving helps. For hypothetical worries, the aim is to notice them and let them pass rather than trying to solve them. The "worry tree" exercise in the Toolkit can help you sort them.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Schedule worry time. Set aside 15 to 20 minutes each day to write down worries. When worries come up at other times, note them and save them for worry time. The "Worry Time" practice in the Toolkit guides you.
-
-Take one practical step. If a worry is about something you can influence, choose one small action.
-
-Notice and name. "I am having the thought that something bad will happen." This creates distance from the worry.
-
-Come back to the present. Grounding exercises, such as noticing what you can see, hear and feel, bring attention back to now.
-
-Make room for uncertainty. Practise small experiments with uncertainty, such as not checking the weather or not seeking reassurance.
-
-Limit news and doom-scrolling, especially before bed.`,
-      },
-      {
-        heading: 'Worry about big world events',
-        body: `Many people worry about climate change, conflict, economic uncertainty or other global problems. These concerns are understandable and often reflect care for the world. It can help to focus on what you can influence, such as local action, community involvement, or choices in your own life, and to take breaks from the news. Connecting with others who share your concerns can reduce feelings of helplessness.`,
-      },
-      {
-        heading: 'An example',
-        body: `Nadia, 29, spent hours each night worrying about her job, her health and her parents getting older. She would lie awake imagining worst-case scenarios.
-
-She started worry time, writing down worries each evening for 15 minutes. She sorted them into ones she could act on and ones she could not. For the practical ones, she chose one step. For the others, she practised noticing and letting them pass. Over a few weeks, she slept better and felt less consumed by the future.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'In everyday life',
-        body: `When a what-if thought comes up, try asking: "Is this something I can do anything about today?" If yes, take one step. If no, gently bring your attention back to the present.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If worry is constant, hard to control, and affecting your sleep, work or relationships, it may be generalised anxiety disorder, which is very treatable. Talk to your GP or a therapist about CBT.`,
-      },
-    ],
-    extraReferences: [
-      'Dugas, M. J. & Robichaud, M. (2007). Cognitive-Behavioral Treatment for Generalized Anxiety Disorder. Routledge.',
-      'Borkovec, T. D. et al. (1983). Stimulus control applications to the treatment of worry. Behaviour Research and Therapy, 21(3), 247 to 251.',
-      'National Institute for Health and Care Excellence (2011, updated 2020). Generalised anxiety disorder and panic disorder in adults: management (CG113).',
-    ],
-  },
   'trying-to-control-everything': {
     summary: 'Trying to control everything can feel like the only way to stay safe. But the more we try to control what we cannot, the more anxious and exhausted we become. Learning to let go of some control can bring relief.',
     sections: [
@@ -497,18 +433,6 @@ Seeing your life as your own route, rather than a race, can ease the pressure.`,
     {
       heading: 'Making peace with your pace',
       body: `Some people naturally move more slowly, carefully or deeply through life. This can bring its own strengths: thoughtfulness, depth, and decisions made with care. Making peace with your own pace, rather than forcing someone else's, can bring a sense of relief.`,
-    },
-  ],
-  'future-anxiety': [
-    {
-      heading: 'What worry promises',
-      body: `Worry often feels useful. It can seem to promise that if you think through every possibility, you will be prepared, avoid disaster, or not be caught off guard. In reality, most of what we worry about never happens, and when difficult things do happen, worrying in advance rarely makes them easier to cope with.
-
-Noticing what worry promises, and whether it delivers, can help loosen its hold.`,
-    },
-    {
-      heading: 'Building confidence in coping',
-      body: `Much of future anxiety comes from doubting our ability to cope. It can help to remember difficult times you have already got through, and what helped. You may not know what the future holds, but you have evidence that you can handle hard things, especially with support.`,
     },
   ],
   'trying-to-control-everything': [

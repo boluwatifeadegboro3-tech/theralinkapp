@@ -38,6 +38,7 @@ export const THERALINK_DESTINATIONS: TheralinkDestination[] = [
   { key: "anger", label: "Anger moment", purpose: "anger, irritation, wanting to lash out", route: "/moments/anger", kind: "moment", durationMin: 3 },
   { key: "grief", label: "Grief moment", purpose: "loss, missing someone", route: "/moments/grief", kind: "moment", durationMin: 5 },
   { key: "cant_sleep", label: "Cannot sleep", purpose: "awake at night, mind will not settle", route: "/moments/cant-sleep", kind: "moment", durationMin: 5 },
+  { key: "waiting_for_news", label: "Waiting for news", purpose: "waiting for results, a decision or a reply", route: "/moments/waiting-for-news", kind: "moment", durationMin: 5 },
   { key: "bad_dream", label: "After a bad dream", purpose: "just woken by a nightmare, frightened at night", route: "/moments/bad-dream", kind: "moment", durationMin: 4 },
 
   // Toolkit tools (structured exercises)

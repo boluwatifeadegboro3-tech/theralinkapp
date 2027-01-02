@@ -38,6 +38,6 @@ test('a saved step opens the older ladder itself', async ({ page }) => {
 
 test('the address of a merged read opens the read it joined', async ({ page }) => {
   await open(page, '/library/rumination');
-  await expect(page.getByRole('heading', { level: 1, name: 'Overthinking and going over things' })).toBeVisible({ timeout: 20000 });
-  await expect(page).toHaveURL(/\/library\/overthinking-exhaustion$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'How to stop overthinking' })).toBeVisible({ timeout: 20000 });
+  await expect(page).toHaveURL(/\/library\/how-to-stop-overthinking$/);
 });

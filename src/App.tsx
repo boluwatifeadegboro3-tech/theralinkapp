@@ -55,6 +55,7 @@ const MomentFarAway = lazyWithRetry(() => import("./pages/moments/FarAway"));
 const MomentAnger = lazyWithRetry(() => import("./pages/moments/Anger"));
 const MomentGrief = lazyWithRetry(() => import("./pages/moments/Grief"));
 const MomentCantSleep = lazyWithRetry(() => import("./pages/moments/CantSleep"));
+const MomentWaitingForNews = lazyWithRetry(() => import("./pages/moments/WaitingForNews"));
 const MomentBadDream = lazyWithRetry(() => import("./pages/moments/BadDream"));
 const MomentNumb = lazyWithRetry(() => import("./pages/moments/Numb"));
 const MomentAnxious = lazyWithRetry(() => import("./pages/moments/Anxious"));
@@ -379,6 +380,7 @@ const router = createBrowserRouter(
         { path: "/moments/grief", element: <MomentGrief /> },
         { path: "/moments/cant-sleep", element: <MomentCantSleep /> },
         { path: "/moments/bad-dream", element: <MomentBadDream /> },
+        { path: "/moments/waiting-for-news", element: <MomentWaitingForNews /> },
         { path: "/moments/numb", element: <MomentNumb /> },
         { path: "/moments/anxious", element: <MomentAnxious /> },
         { path: "/moments/overthinking", element: <MomentOverthinking /> },
@@ -407,7 +409,7 @@ const router = createBrowserRouter(
         { path: "/moments/disappointing-people", element: <MomentPressure id="disappointing-people" /> },
         { path: "/moments/all-or-nothing", element: <MomentPressure id="all-or-nothing" /> },
         { path: "/moments/too-hard-on-yourself", element: <MomentPressure id="too-hard-on-yourself" /> },
-        { path: "/moments/overthinking-exhaustion", element: <MomentPressure id="overthinking-exhaustion" /> },
+        { path: "/moments/overthinking-exhaustion", element: <MovedTo path="/moments/overthinking" /> },
         { path: "/moments/control-everything", element: <MomentPressure id="control-everything" /> },
         { path: "/moments/asking-for-help", element: <MomentPressure id="asking-for-help" /> },
         { path: "/moments/life-figured-out", element: <MomentPressure id="life-figured-out" /> },

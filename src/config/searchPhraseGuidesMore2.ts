@@ -8,29 +8,6 @@ import { SEARCH_HELP } from './searchPhraseGuidesMore1';
 
 export const SEARCH_PHRASE_GUIDES_2: LibraryGuide[] = [
   {
-    id: 'sunday-dread-before-work',
-    category: 'work-and-money',
-    title: 'Sunday dread before work',
-    summary: 'Why Sunday evenings can feel heavy, and practical ways to take the edge off the week ahead without losing the whole weekend to it.',
-    minutes: 5,
-    references: ['Health and Safety Executive. Work-related stress. https://www.hse.gov.uk', 'Sonnentag, S. (2012). Psychological detachment from work during leisure time. Current Directions in Psychological Science, 21(2), 114–118.'],
-    tryIt: { label: 'Try the "Dreading something" Moment', to: '/moments/dreading' },
-    sections: [
-      { heading: 'Why it hits on Sunday', body: 'As the weekend ends, your mind starts preparing for the week: the inbox, the meeting, the person you find hard. That preparing often turns into dread, especially if work has been stressful or unclear.' },
-      { heading: 'Find what you are actually dreading', body: 'Write down the specific things: "Monday 10am meeting", "the report I have not started". Dread is usually vaguer and bigger than the actual list.' },
-      { heading: 'Close the loop on Friday', body: '- Before leaving work on Friday, write the first three things you will do on Monday.\n- Note anything unfinished, so your mind does not have to hold it all weekend.\n- If something is worrying you, book ten minutes on Monday to deal with it.' },
-      { heading: 'Give Sunday evening a shape', body: '- Plan something you enjoy for Sunday evening: a call, a film, cooking.\n- Do the practical prep (clothes, lunch, bag) early, then stop.\n- Avoid checking work email on Sunday unless you must.' },
-      { heading: 'Listen to the pattern', body: 'If the dread is every week and strong, it may be telling you something about the job itself: workload, a manager, or a poor fit. That is worth taking seriously, not just managing.' },
-      { heading: 'A small step for today', body: 'Write the three Monday tasks now, then do something you enjoy for the rest of the evening.' },
-      { heading: 'When to look for more support', body: `If dread about work is affecting sleep, mood or health most weeks, talk to a GP, doctor, or an employee assistance programme. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'Why do I feel anxious on Sunday nights?', a: 'Your mind starts preparing for the week, and unfinished or stressful parts of work come to the surface. Writing down Monday\'s first tasks on Friday can help.' },
-      { q: 'Is Sunday dread normal?', a: 'It is very common. If it is strong every week, it may be a sign that something about work needs to change.' },
-      { q: 'How do I stop thinking about work at the weekend?', a: 'Close the week on paper on Friday, keep work email off, and plan things you enjoy. Mental switching off is a skill that improves with practice.' },
-    ],
-  },
-  {
     id: 'how-to-handle-exam-stress',
     category: 'pressure-and-overload',
     title: 'How to handle exam stress',
