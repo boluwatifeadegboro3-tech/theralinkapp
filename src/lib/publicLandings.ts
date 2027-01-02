@@ -6,7 +6,7 @@ import { SEARCH_PHRASE_GUIDES } from '../config/searchPhraseGuides';
 import { WORRY_READS } from '../config/worryReads';
 import { LOW_MOOD_READS } from '../config/lowMoodReads';
 import { HUMAN_WELLBEING_MAP, WELLBEING_TOPIC_GUIDES } from '../config/humanWellbeingMap';
-import { PUBLIC_SHARE_META, SITE_ORIGIN, renderRouteHtml } from './shareMeta';
+import { PUBLIC_SHARE_META, SITE_ORIGIN, hintBelowPageWords, renderRouteHtml } from './shareMeta';
 
 export const LANDING_ROUTES = ['/mental-health', '/get-help'] as const;
 
@@ -46,5 +46,5 @@ export function renderLandingHtml(indexHtml: string, route: (typeof LANDING_ROUT
   let html = renderRouteHtml(indexHtml, route, PUBLIC_SHARE_META[route]);
   const body = route === '/mental-health' ? mentalHealthBody() : getHelpBody();
   html = html.replace(/<div id="root"([^>]*)><\/div>/, `<div id="root"$1>${body}</div>`);
-  return html.replace('</head>', `<script type="application/ld+json">${landingJsonLd(route)}</script>\n</head>`);
+  return hintBelowPageWords(html).replace('</head>', `<script type="application/ld+json">${landingJsonLd(route)}</script>\n</head>`);
 }
