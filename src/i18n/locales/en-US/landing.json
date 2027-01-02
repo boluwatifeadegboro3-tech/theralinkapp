@@ -155,33 +155,6 @@
     "q6": {
       "question": "Is Theralink a crisis service?",
       "answer": "No. Theralink supports clients between sessions but is not a replacement for therapy or emergency care. If you or a client is in crisis, please use <help>local emergency resources</help>."
-    },
-    "client": {
-      "subheading": "Everything you might be wondering before you start.",
-      "q1": {
-        "question": "Do I need to already be in therapy to use Theralink?",
-        "answer": "No. Theralink works whether or not you're currently seeing a therapist. It's a private space to check in with yourself and get support between life's harder moments."
-      },
-      "q2": {
-        "question": "Is it really free?",
-        "answer": "Yes. Everything in Theralink is free, including up to 100 replies a day from Thera, our AI companion. A therapist may charge for their sessions."
-      },
-      "q3": {
-        "question": "Is my information private?",
-        "answer": "Your check-ins and journal entries are encrypted and private by default. You choose what, if anything, to share with a connected therapist. Read our full <privacy>privacy policy</privacy> for details."
-      },
-      "q4": {
-        "question": "Can I connect with my own therapist?",
-        "answer": "If your therapist uses Theralink, you can connect your accounts so they can see what you choose to share. If not, you can still use Theralink entirely on your own."
-      },
-      "q5": {
-        "question": "What if I need to talk to someone right now?",
-        "answer": "Theralink isn't a crisis service. If you or someone else is in immediate danger, please use <help>local emergency resources</help>. Theralink can help you find them for your country."
-      },
-      "q6": {
-        "question": "Can I delete my data?",
-        "answer": "Yes, at any time from Settings. Read our full <privacy>privacy policy</privacy> for details on how your data is stored and retained."
-      }
     }
   },
   "footer": {
@@ -404,46 +377,20 @@
     "week4Quote": "You slept better on the two nights you wrote things down."
   },
   "therapistLanding": {
-    "pc1Title": "Walk in already knowing",
-    "pc1Body": "Their week, summarised for you. No catch-up needed.",
-    "pc2Title": "Set it once",
-    "pc2Body": "Send a practice. Theralink reminds them, not you.",
-    "f1Title": "One place, not five",
-    "f1Body": "Notes, sessions, messages.",
-    "f2Title": "Be found",
-    "f2Body": "People looking for help can find you.",
-    "f3Title": "Reminders sent for you",
-    "f3Body": "Fewer missed sessions.",
-    "f4Title": "Secure by default",
-    "f4Body": "Encrypted. GDPR-aligned.",
-    "s1Title": "Create your profile",
-    "s1Body": "About 5 minutes.",
-    "s2Title": "Invite your clients",
-    "s2Body": "Send one link. Free for them.",
-    "s3Title": "Walk in prepared",
-    "s3Body": "They check in. You read the summary.",
     "p1": "Encrypted. Never used to train AI.",
     "p2": "AI summarises. It never diagnoses or decides.",
-    "p3": "You see only what clients choose to share.",
     "title1": "Know how their week went,",
     "title2": "before they sit down.",
-    "subtitle": "Your clients check in between sessions. You get a two-minute summary. Nothing extra for you to fill in.",
     "create": "Create free account",
-    "trust1": "Private and secure",
-    "trust2": "Free to start",
-    "trust3": "Worldwide",
-    "get1": "Less admin,",
-    "get2": "not more.",
-    "how1": "Ready in",
-    "how2": "minutes.",
     "trustTitle1": "Your judgement.",
     "trustTitle2": "Our safeguards.",
-    "trustLink": "Trust Centre",
+    "trustLink": "Trust Center",
     "selfTitle": "Need support yourself?",
     "selfBody": "Theralink is for everyone.",
     "orgsBody": "Group practices and clinics.",
     "endTitle1": "Spend your time on therapy,",
     "endTitle2": "not paperwork.",
-    "endNote": "Free to start · No card"
+    "endNote": "Free to start · No card",
+    "licenceCheck": "We check your license before you see clients."
   }
 }

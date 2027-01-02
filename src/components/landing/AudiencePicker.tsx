@@ -6,7 +6,7 @@ type Audience = 'therapist' | 'client';
 
 // Dark enough behind the words that all three can be read over a pale sky.
 const PILL = 'inline-flex min-h-11 max-w-full shrink-0 items-center justify-center rounded-full border px-3 py-1.5 text-center text-[13px] font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white min-[400px]:px-4 min-[400px]:text-[14px]';
-const CHOSEN = 'border-white bg-white text-forest';
+const CHOSEN = 'border-white bg-white text-[#1f4736]';
 const OTHER = 'border-white/60 bg-[rgba(18,38,29,.66)] text-white hover:bg-[rgba(18,38,29,.8)]';
 
 /** "Choose one to start" on both landing pages: for me, a therapist, or an organisation. */

@@ -56,13 +56,3 @@ export const faqItems: FAQItem[] = [
   { questionKey: "faq.q5.question", answerKey: "faq.q5.answer" },
   { questionKey: "faq.q6.question", answerKey: "faq.q6.answer" },
 ];
-
-// Keys map to src/i18n/locales/en/landing.json -> faq.client.q1..q6
-export const clientFaqItems: FAQItem[] = [
-  { questionKey: "faq.client.q1.question", answerKey: "faq.client.q1.answer" },
-  { questionKey: "faq.client.q2.question", answerKey: "faq.client.q2.answer" },
-  { questionKey: "faq.client.q3.question", answerKey: "faq.client.q3.answer" },
-  { questionKey: "faq.client.q4.question", answerKey: "faq.client.q4.answer" },
-  { questionKey: "faq.client.q5.question", answerKey: "faq.client.q5.answer" },
-  { questionKey: "faq.client.q6.question", answerKey: "faq.client.q6.answer" },
-];
