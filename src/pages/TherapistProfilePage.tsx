@@ -137,11 +137,12 @@ export default function TherapistProfilePage() {
   ];
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
-  // The one saved fee clients pay. Until the database has this function, the older profile price is shown.
+  // Missing fees are unknown; amount 0 is an explicit free-session choice.
   const [publicFee, setPublicFee] = useState<{ amount: number; currency: string } | null | undefined>(undefined);
   useEffect(() => {
     if (!id) return;
     let active = true;
+    setPublicFee(undefined);
     (supabase as any).rpc('get_public_session_fee', { p_therapist_id: id }).then(({ data, error }: any) => {
       if (!active) return;
       const row = Array.isArray(data) ? data[0] : data;
@@ -149,9 +150,7 @@ export default function TherapistProfilePage() {
     });
     return () => { active = false; };
   }, [id]);
-  const listedFee = publicFee !== undefined ? publicFee : therapist && (therapist.therapist_hourly_rate || therapist.session_fee_min)
-    ? { amount: Number(therapist.therapist_hourly_rate || therapist.session_fee_min), currency: therapist.therapist_currency || 'gbp' }
-    : null;
+  const listedFee = publicFee ?? null;
   const approxFee = useApproxLocalPrice(listedFee);
   const [connectionStatus, setConnectionStatus] = useState<string | null>(null);
   const [pendingRequestId, setPendingRequestId] = useState<string | null>(null);
@@ -405,7 +404,8 @@ export default function TherapistProfilePage() {
       : t.max_client_age ? tr('profilePage.clientAgeMaxOnly', { max: t.max_client_age }) : null;
 
   const facts: { value: string; label: string }[] = [];
-  if (listedFee) facts.push({ value: formatSessionFee(listedFee), label: t.session_length_minutes ? tr('profilePage.minutesValue', { minutes: t.session_length_minutes }) : tr('profilePage.perSession') });
+  if (listedFee?.amount) facts.push({ value: formatSessionFee(listedFee), label: t.session_length_minutes ? tr('profilePage.minutesValue', { minutes: t.session_length_minutes }) : tr('profilePage.perSession') });
+  else facts.push({ value: publicFee === undefined ? say("We couldn't load your fee.") : listedFee?.amount === 0 ? say('Sessions are now free to book') : say('Ask about fees'), label: tr('profilePage.perSession') });
   if (t.public_years_experience) facts.push({ value: tr('therapistProfileView.yearsShort', { count: t.public_years_experience }), label: tr('profilePage.experience') });
   if (t.accreditation_body) facts.push({ value: t.accreditation_body, label: say('registered') });
 

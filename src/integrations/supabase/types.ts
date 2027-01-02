@@ -6382,6 +6382,44 @@ export type Database = {
           },
         ]
       }
+      therapist_free_session_choices: {
+        Row: {
+          offers_free_sessions: boolean
+          therapist_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          offers_free_sessions?: boolean
+          therapist_id: string
+        }
+        Update: {
+          offers_free_sessions?: boolean
+          therapist_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "therapist_free_session_choices_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: true
+            referencedRelation: "client_profiles_safe"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_free_session_choices_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "therapist_free_session_choices_therapist_id_fkey"
+            columns: ["therapist_id"]
+            isOneToOne: true
+            referencedRelation: "therapist_profiles_public"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       therapist_invite_tokens: {
         Row: {
           created_at: string
@@ -9599,6 +9637,7 @@ export type Database = {
         Returns: boolean
       }
       is_founder: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_my_active_therapist: { Args: { _therapist: string }; Returns: boolean }
       is_org_admin: {
         Args: { check_org_id: string; check_user_id: string }
         Returns: boolean
@@ -9806,6 +9845,10 @@ export type Database = {
       set_own_discoverability: {
         Args: { _discoverable: boolean }
         Returns: boolean
+      }
+      set_session_fee_choice: {
+        Args: { p_amount: number; p_currency?: string }
+        Returns: undefined
       }
       share_my_earlier_entries: {
         Args: Record<PropertyKey, never>

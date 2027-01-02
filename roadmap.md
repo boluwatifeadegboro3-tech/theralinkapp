@@ -1,5 +1,10 @@
 # Roadmap
 
+## Current request (Jan 2): explicit free-session choice
+- [x] Show Ask about fees when no fee or explicit free choice exists
+- [x] Save free-session choice explicitly and block unknown-fee booking on all request and scheduling paths
+- [x] Verify fee rules, billing controls, translations and visitor display; unknown requests/offers/video bookings rejected in rolled-back live checks
+
 ## Current request (Dec 29, 03:46): check-in and focus
 - [x] Use Claude Opus 5.6 for check-in and focus generation (real synthetic model check passed)
 - [x] Check-in: complete concern coverage, no premature timer fallback (browser-checked)

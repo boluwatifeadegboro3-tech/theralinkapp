@@ -98,10 +98,7 @@ function RequestDialog({
       });
       return;
     }
-    // Fire-and-forget therapist + admin notification (uses service role inside)
-    supabase.functions.invoke('notify-therapist-session-request', {
-      body: { requestId: newId },
-    }).catch(() => {});
+    // The database tells the therapist itself when the request is saved.
     toast({
       title: t('findSupportPage.requestSent'),
       description: t('findSupportPage.willReplyByEmail', { name: therapist.nickname || t('findSupportPage.theTherapist') }),

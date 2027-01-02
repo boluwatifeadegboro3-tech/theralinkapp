@@ -8,6 +8,8 @@ import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { ChevronDown } from 'lucide-react';
 import { tooSoonToRefund } from '@/lib/openTimes';
+import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
+import { sessionBookingAllowed } from '@/lib/sessionFee';
 import { useSay } from '@/i18n/plain';
 
 interface SlotProposal {
@@ -32,6 +34,15 @@ export function SessionSlotPicker({ therapistClientId }: SessionSlotPickerProps)
   const say = useSay();
   const { user, userRole } = useAuth();
   // Admin accounts book without paying; the booking rules enforce the same on the server.
+  const [therapistId, setTherapistId] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    setTherapistId(null);
+    void supabase.from('therapist_clients').select('therapist_user_id').eq('id', therapistClientId).maybeSingle().then(({ data, error }) => { if (active && !error) setTherapistId(data?.therapist_user_id ?? null); });
+    return () => { active = false; };
+  }, [therapistClientId]);
+  const saved = useSavedSessionFee(therapistId);
+  const canBook = !!therapistId && !saved.loading && !saved.failed && sessionBookingAllowed(saved.fee);
   const needsPayment = (p: SlotProposal) => !!p.session_fee && userRole !== 'admin';
   const { t } = useTranslation('therapist');
   const [proposals, setProposals] = useState<SlotProposal[]>([]);
@@ -190,11 +201,11 @@ export function SessionSlotPicker({ therapistClientId }: SessionSlotPickerProps)
             <ul className="mt-2 divide-y divide-border">
               {slots.map(([index, time]) => {
                 const when = format(new Date(time as string), 'EEE d MMM, HH:mm');
-                const act = pays ? say('Pay & book') : t('scheduling.acceptSlot');
+                const act = !canBook ? say('Ask about fees') : pays ? say('Pay & book') : t('scheduling.acceptSlot');
                 return (
                   <li key={index} className="flex items-center justify-between gap-3 py-3">
                     <span className="min-w-0 text-[16px] font-semibold text-foreground">{when}</span>
-                    <Button className="h-11 shrink-0 rounded-full px-5" aria-label={`${act}: ${when}`} disabled={actioning === proposal.id} onClick={() => handleAccept(proposal, index)}>{act}</Button>
+                    <Button className="h-11 shrink-0 rounded-full px-5" aria-label={`${act}: ${when}`} disabled={!canBook || actioning === proposal.id} onClick={() => handleAccept(proposal, index)}>{act}</Button>
                   </li>
                 );
               })}
