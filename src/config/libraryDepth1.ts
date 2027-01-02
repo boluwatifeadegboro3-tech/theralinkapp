@@ -42,61 +42,7 @@ Write the answer to one of these down. Making the next step concrete is often en
     ],
   },
 
-  'exam-and-deadline-anxiety': {
-    sections: [
-      {
-        heading: 'Helpful and unhelpful nerves',
-        body: `Some nerves before an exam or deadline are useful. Moderate arousal sharpens attention and helps you prepare. Problems start when anxiety is strong enough to take over: when you cannot revise because you are too worried, or your mind goes blank in the exam.
 
-Research on test anxiety separates two parts: worry, the thoughts about failing and what it will mean, and emotionality, the racing heart, nausea and tension. Worry is the part most linked with lower performance, because it uses up the working memory you need for the task. That is why calming the body helps, but so does answering the thoughts.`,
-      },
-      {
-        heading: 'Study methods that lower anxiety',
-        body: `Feeling unprepared fuels anxiety, and some study methods give a much stronger sense of being ready than others. A large review by John Dunlosky and colleagues found two methods stand out:
-- Practice testing: past papers, flashcards and writing out what you remember from memory.
-- Spaced practice: shorter sessions spread over days, rather than one long cram.
-
-Re-reading and highlighting feel productive but help much less. Testing yourself can feel harder, and that difficulty is what builds memory. It also gives you real evidence of what you know, which is calming.`,
-      },
-      {
-        heading: 'Supporting a student',
-        body: `If you are a parent, partner or friend of someone with exam anxiety, what helps most is steady, calm support rather than pressure. Ask how they are, not only how revision is going. Help with practical things like meals and a quiet space. Remind them that a result is information, not a verdict on who they are.
-
-Avoid comparisons with siblings or friends, and avoid catastrophising about what a poor result would mean. If anxiety is severe, encourage them to speak to their school, college or university wellbeing service.`,
-      },
-    ],
-  },
-
-  'switching-off-after-work': {
-    sections: [
-      {
-        heading: 'Four kinds of recovery',
-        body: `Research by Sabine Sonnentag and Charlotte Fritz describes four experiences that help people recover after work:
-- Detachment: not thinking about work, mentally as well as physically.
-- Relaxation: low-effort activities that calm the body, such as a bath, music or a slow walk.
-- Mastery: something absorbing and a little challenging that is not work, like learning a language, cooking or a sport.
-- Control: choosing how you spend your own time.
-
-People who get more of these tend to have lower burnout, better sleep and more energy the next day. Most people need a mix: not only rest, but something that gives a sense of achievement outside work.`,
-      },
-      {
-        heading: 'When you work from home',
-        body: `Working from home can blur the line between work and rest. Without a commute, there is no natural moment where work ends.
-
-It helps to create one:
-- Keep work in one place, and put it away at the end of the day if you can.
-- Change clothes or go for a short walk to mark the end.
-- Turn off work notifications on your phone outside working hours.
-- Write tomorrow's top three tasks before you stop, so your mind does not have to hold them.`,
-      },
-      {
-        heading: 'When thoughts about work keep coming',
-        body: `Even with good routines, work thoughts can intrude in the evening or at night. Trying to push them away often makes them louder.
-
-Try writing them down instead: a short list of what is on your mind and what you will do about it tomorrow. If a thought comes back, remind yourself it is on the list. If worry about work is keeping you awake most nights, it may be a sign that demands are too high, and worth talking to your manager or GP about.`,
-      },
-    ],
-  },
 
   'loneliness-connection': {
     sections: [
@@ -133,39 +79,6 @@ It is normal for early contacts to feel awkward. That does not mean they are not
     ],
   },
 
-  'work-stress': {
-    sections: [
-      {
-        heading: 'Demands, control and support',
-        body: `One of the best-tested ideas in work psychology, first described by Robert Karasek, is that stress is highest when demands are high and control is low. Later research added support: good backing from managers and colleagues protects people even when work is demanding.
-
-This gives three places to look:
-- Demands: Is the workload realistic? Are deadlines clear?
-- Control: Do you have any say in how and when you work?
-- Support: Is there someone to ask for help, and do they respond?
-
-Even a small change in one of these can make a real difference. Asking for a clearer priority, a little flexibility, or a regular check-in can reduce strain more than working harder.`,
-      },
-      {
-        heading: 'Burnout',
-        body: `When work stress goes on for a long time without enough recovery, it can lead to burnout. The World Health Organization describes burnout as resulting from chronic workplace stress that has not been successfully managed, with three main features:
-- Exhaustion: feeling drained, with no energy left.
-- Distance from work: feeling cynical, detached or negative about your job.
-- Reduced effectiveness: feeling you can no longer do your job well.
-
-Burnout is not a personal failing. It is a sign that demands and resources have been out of balance for too long. Recovery usually needs changes at work as well as rest.`,
-      },
-      {
-        heading: 'Keeping a record',
-        body: `If you are struggling with workload, unclear expectations or a difficult manager, keeping a simple record helps. Note what was asked of you, when, and what happened. This makes conversations with managers or HR clearer, and protects you if things escalate.
-
-If you are being bullied, harassed or discriminated against, a record is especially important. You do not have to manage that on your own: speak to HR, a union representative or an employment advice service.`,
-      },
-    ],
-    extraReferences: [
-      'World Health Organization (2019). Burn-out an "occupational phenomenon": International Classification of Diseases.',
-    ],
-  },
 
   'comparing-bodies': {
     sections: [

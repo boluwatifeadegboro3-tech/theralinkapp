@@ -1,6 +1,7 @@
 import type { LibraryGuide, LibraryGuideCategory } from './libraryGuides';
 import { MERGED_READS } from '../lib/retired';
 import { LOW_MOOD_READS } from './lowMoodReads';
+import { STRESS_READS } from './stressReads';
 import TOPIC_DETAILS from './wellbeingTopicDetails.json';
 
 type TopicDetail = { references?: string[]; summary: string; sections: { heading: string; body: string }[] };
@@ -1013,8 +1014,11 @@ const AREA_SUBTOPIC: Record<string, string> = {
   'digital-life': 'Comparison and feeling behind',
 };
 
+/** Areas and topics whose full read lives in a set of its own. */
+const HAS_OWN_READ = new Set([...LOW_MOOD_READS, ...STRESS_READS].map((guide) => guide.id));
+
 /** One overview for each area, except where a fuller read took its place. */
-export const WELLBEING_MAP_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.filter(area => !MERGED_READS[`wellbeing-${area.id}`]).map(area => ({
+export const WELLBEING_MAP_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.filter(area => !MERGED_READS[`wellbeing-${area.id}`] && !HAS_OWN_READ.has(`wellbeing-${area.id}`)).map(area => ({
  id: `wellbeing-${area.id}`, category: area.category, title: area.title, summary: area.topics.map(topic => topic.title).join(' · '),
  minutes: Math.ceil((area.topics.reduce((count, topic) => count + topic.body.split(/\s+/).length, 0) + area.support.split(/\s+/).length) / 180),
  sections: [...area.topics.map(topic => ({ heading: topic.title, body: topic.body })), { heading: 'Choosing the right support', body: area.support }],
@@ -1041,8 +1045,6 @@ function snippet(body: string, max = 158): string {
  * (/library/wellbeing-<area>-<topic>), so each specific experience can be found
  * by search on its own. Not listed in Library browsing; area reads remain the hub.
  */
-/** Topics whose full read lives in a set of its own. */
-const HAS_OWN_READ = new Set(LOW_MOOD_READS.map((guide) => guide.id));
 
 export const WELLBEING_TOPIC_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.flatMap(area =>
   area.topics.filter(topic => !MERGED_READS[`wellbeing-${area.id}-${slug(topic.title)}`] && !HAS_OWN_READ.has(`wellbeing-${area.id}-${slug(topic.title)}`)).map(topic => {

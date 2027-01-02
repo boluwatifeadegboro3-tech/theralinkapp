@@ -7,6 +7,13 @@ import { expect, type Page } from '@playwright/test';
 export async function skipToReflection(page: Page) {
   const question = page.getByText('How are you now?');
   const onwards = page.getByRole('button', { name: /skip this step|leave it here and stop/i });
+  // "Everything is too much" asks what kind first, then steadies the feet.
+  const justEverything = page.getByRole('button', { name: "I don't know, just everything" });
+  await expect(question.or(onwards.first()).or(justEverything).first()).toBeVisible({ timeout: 15000 });
+  if (await justEverything.isVisible()) {
+    await justEverything.click();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+  }
   for (let i = 0; i < 12; i++) {
     await expect(question.or(onwards.first()).first()).toBeVisible({ timeout: 15000 });
     if (await question.isVisible()) return;

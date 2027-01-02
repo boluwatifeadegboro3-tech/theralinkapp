@@ -29,6 +29,7 @@ import { variantFor, versionsFor } from '@/lib/momentVariants';
 import { useMomentVersions } from '@/hooks/useMomentVersions';
 import { matchOwnWords, orderStepsForChoice, OWN_SEPARATOR, stepsForAnswers } from '@/lib/momentChoice';
 import { useOwnWordsMeaning } from '@/hooks/useOwnWordsMeaning';
+import { CopyWords } from './CopyWords';
 
 export interface GuidedStep {
   icon: ElementType;
@@ -71,6 +72,10 @@ export interface GuidedStep {
    * done at their own pace, like naming things around them). */
   waitForTap?: boolean;
   durationSeconds?: number;
+  /** A rest the person may take with the phone away: real time counts, even with the screen off. */
+  keepsTime?: boolean;
+  /** Words ready to copy and send. */
+  copyText?: string;
 }
 
 export interface GuidedStepsMomentProps {
@@ -141,6 +146,7 @@ export function GuidedStepsMoment({
         body: say(varied.body),
         placeholder: varied.placeholder && say(varied.placeholder),
         doneLabel: varied.doneLabel && say(varied.doneLabel),
+        copyText: varied.copyText && say(varied.copyText),
         options: varied.options?.map((option) => say(option)),
         optionTags: varied.optionTags?.map((tag) => say(tag)),
         // Counted on the English: Japanese, Chinese and Thai have no spaces to count.
@@ -277,6 +283,7 @@ export function GuidedStepsMoment({
   useLayoutEffect(() => { advanceRef.current = advance; });
   const practiceDuration = momentPracticeDuration(current?.kind, current?.durationSeconds);
   const duration = practiceDuration || (!current?.kind && !current?.waitForTap ? Math.max(12, Math.ceil((current?.readingWords ?? 0) / 2.5)) : 0);
+  const keepsTime = !!current?.keepsTime;
   const pausedRef = useRef(paused);
   useLayoutEffect(() => { pausedRef.current = paused; }, [paused]);
   const listeningRef = useRef(listening);
@@ -295,13 +302,17 @@ export function GuidedStepsMoment({
     if (done || !duration) return;
     // Count only time spent on the visible exercise; backgrounding cannot finish it.
     let elapsed = 0;
+    let last = Date.now();
     // Each new step restarts its own countdown (the interval below is the external system).
     // eslint-disable-next-line react-hooks/set-state-in-effect -- resetting the timer state as the countdown starts
     setPaused(false);
     setRemaining(duration);
     const timer = window.setInterval(() => {
-      if (document.visibilityState === 'hidden' || !practiceVisibleRef.current || pausedRef.current || (!practiceDuration && listeningRef.current)) return;
-      elapsed += 1;
+      const now = Date.now();
+      const passed = keepsTime ? Math.max(1, Math.round((now - last) / 1000)) : 1;
+      last = now;
+      if (keepsTime ? pausedRef.current : document.visibilityState === 'hidden' || !practiceVisibleRef.current || pausedRef.current || (!practiceDuration && listeningRef.current)) return;
+      elapsed += passed;
       setRemaining(Math.max(0, duration - elapsed));
       if (elapsed >= duration) {
         window.clearInterval(timer);
@@ -309,7 +320,7 @@ export function GuidedStepsMoment({
       }
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [stage, done, duration, practiceDuration]);
+  }, [stage, done, duration, practiceDuration, keepsTime]);
 
   const fieldValue = current?.field ? answers[current.field] ?? '' : '';
   // Practices they actually did (not the question or writing steps), to remember what helped.
@@ -378,6 +389,8 @@ export function GuidedStepsMoment({
                     <h2 className="font-display text-[23px] leading-tight text-foreground">{current.label}</h2>
                   </div>
                   <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{current.body}</p>
+
+                  {current.copyText && <CopyWords text={current.copyText} />}
 
                   {current.kind === 'breath' && (
                     <div className="mt-6 flex flex-col items-center">
@@ -478,8 +491,8 @@ export function GuidedStepsMoment({
                         <circle cx="60" cy="60" r="54" fill="none" strokeWidth="7" strokeLinecap="round" className="stroke-forest transition-[stroke-dashoffset] duration-1000 ease-linear" strokeDasharray={2 * Math.PI * 54} strokeDashoffset={2 * Math.PI * 54 * (1 - remaining / duration)} />
                       </svg>
                       <span role="timer" className="flex flex-col items-center">
-                        <span className="font-display text-[32px] leading-none tabular-nums text-foreground">{paused ? <Play className="h-7 w-7" aria-hidden="true" /> : remaining}</span>
-                        <span className="mt-1 text-[12px] text-muted-foreground">{paused ? t('newMoments.paused2', 'Paused') : t('newMoments.seconds', 'seconds')}</span>
+                        <span className="font-display text-[32px] leading-none tabular-nums text-foreground">{paused ? <Play className="h-7 w-7" aria-hidden="true" /> : remaining > 120 ? `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, '0')}` : remaining}</span>
+                        <span className="mt-1 text-[12px] text-muted-foreground">{paused ? t('newMoments.paused2', 'Paused') : remaining > 120 ? say('minutes') : t('newMoments.seconds', 'seconds')}</span>
                       </span>
                     </button>
                   )}

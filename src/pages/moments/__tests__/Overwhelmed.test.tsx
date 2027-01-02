@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor } from '@/test/test-utils';
 import '@/i18n';
+import { axe } from 'jest-axe';
 
 const { saveTool, from, toast } = vi.hoisted(() => ({ saveTool: vi.fn(), from: vi.fn(), toast: vi.fn() }));
 vi.mock('@/lib/toolEntry', () => ({ saveToolEntry: saveTool }));
@@ -18,6 +19,8 @@ import Overwhelmed from '@/pages/moments/Overwhelmed';
 
 const write = async () => {
   render(<Overwhelmed />, { initialEntries: ['/moments/overwhelmed'] });
+  fireEvent.click(await screen.findByRole('button', { name: 'Too many things to do' }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
   fireEvent.change(await screen.findByLabelText('The loudest thing'), { target: { value: 'The report due tomorrow' } });
   fireEvent.click(screen.getByRole('button', { name: 'Help me pick one' }));
 };
@@ -40,5 +43,36 @@ describe('Overwhelmed', () => {
     await write();
     expect(await screen.findByRole('heading', { name: 'The report due tomorrow' }, { timeout: 4000 })).toBeInTheDocument();
     expect(toast).toHaveBeenCalledWith(expect.objectContaining({ title: "We couldn't save this, but you can carry on." }));
+  });
+
+  it('lets the rest wait until tomorrow, and keeps what was chosen', async () => {
+    saveTool.mockResolvedValue({ data: [{ id: 'row1' }], error: null });
+    const { container } = render(<Overwhelmed />, { initialEntries: ['/moments/overwhelmed'] });
+    fireEvent.click(await screen.findByRole('button', { name: "I don't know, just everything" }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
+    fireEvent.change(await screen.findByLabelText('The loudest thing'), { target: { value: 'The report' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Add another…' }));
+    fireEvent.change(screen.getByLabelText('Also on my mind'), { target: { value: 'The laundry' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Help me pick one' }));
+    fireEvent.click(await screen.findByRole('button', { name: "I'll start there" }, { timeout: 4000 }));
+    await screen.findByRole('heading', { name: 'What can wait until tomorrow?' });
+    fireEvent.click(screen.getByRole('button', { name: 'The laundry' }));
+    expect(await axe(container)).toHaveNoViolations();
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    await waitFor(() => expect(from).toHaveBeenCalledWith('update', { entry_data: expect.objectContaining({ can_wait: 'The laundry' }) }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Drink a glass of water' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Finish this Moment' }));
+    expect(await screen.findByText(/Everything is still there/)).toBeInTheDocument();
+  });
+
+  it('gives someone everybody needs a list of names and words to send, not a task list', async () => {
+    render(<Overwhelmed />, { initialEntries: ['/moments/overwhelmed'] });
+    fireEvent.click(await screen.findByRole('button', { name: 'Too many people need me' }));
+    expect(await screen.findByRole('heading', { name: 'Put both feet on the floor' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Skip this step' }));
+    expect(await screen.findByRole('heading', { name: 'Who needs what?' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Skip this step' }));
+    expect(await screen.findByText("I've seen this. I'll get back to you tomorrow.")).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Copy these words' })).toBeInTheDocument();
   });
 });

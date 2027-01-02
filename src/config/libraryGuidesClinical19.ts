@@ -318,70 +318,6 @@ This is a composite example.`,
       'Covington, M. V. (1992). Making the Grade: A Self-Worth Perspective on Motivation and School Reform. Cambridge University Press.',
     ],
   },
-  'too-much-to-do': {
-    summary: 'When everything feels like too much, even small tasks can seem impossible. Overwhelm is a signal, not a failing. Calming your body, getting things out of your head and focusing on one step at a time can help.',
-    sections: [
-      {
-        heading: 'What overwhelm feels like',
-        body: `Overwhelm can feel like being flooded: too many tasks, too many demands, too little time. You might feel frozen, scattered, irritable or tearful. Your mind may jump between tasks without finishing any. Physically, you might feel tense, tired or on edge.
-
-Overwhelm is common during busy periods, life changes, caring for others, or when stress has built up over time.`,
-      },
-      {
-        heading: 'Why it happens',
-        body: `When demands exceed our sense of what we can cope with, the body's stress response activates. This narrows attention and makes planning and decision-making harder, which can make overwhelm worse.
-
-Overwhelm can also come from trying to hold everything in your head, unclear priorities, perfectionism, or difficulty saying no.`,
-      },
-      {
-        heading: 'First, calm your body',
-        body: `When you feel overwhelmed, it helps to settle your nervous system before planning:
-- Take a few slow breaths, breathing out for longer than you breathe in
-- Get up and move, even for a minute
-- Have a drink of water
-- Step outside if you can
-
-A calmer body makes clearer thinking possible.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Brain dump. Write down everything on your mind, without organising it. Getting it out of your head reduces the load.
-
-Sort the list. What must be done today? What can wait? What can someone else do? What can be dropped?
-
-Pick one thing. Choose a single task and break it into the smallest first step. The "task de-escalator" exercise in the Toolkit can help.
-
-Set a timer. Work for 15 or 25 minutes, then take a short break.
-
-Lower the bar. Ask: "What is the good enough version of this?"
-
-Ask for help. Delegate, share or ask for deadlines to be moved.
-
-Look after basics. Eat, rest and sleep as well as you can, even when busy.`,
-      },
-      {
-        heading: 'An example',
-        body: `Fiona, 41, was juggling a demanding job, two children and caring for her father after his fall. One evening, she sat in her car outside her house, unable to go in, feeling completely overwhelmed.
-
-She took a few slow breaths, then wrote down everything on her mind. Seeing it on paper helped. She sorted it, asked her sister to take over one hospital visit, told her manager she needed an extension, and chose one small task for the evening. It did not fix everything, but she felt more able to cope.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'When overwhelm keeps coming back',
-        body: `If you often feel overwhelmed, it may be a sign that your load is too heavy, not that you are failing to manage it. It may be worth looking at what can change: workload, commitments, support, or expectations. Sometimes the answer is less, not better organisation.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If overwhelm is constant, or comes with panic, low mood, exhaustion or difficulty functioning, talk to your GP or a therapist. If you are a carer, carers' organisations can offer support. If you feel unable to cope and are thinking about ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Lazarus, R. S. & Folkman, S. (1984). Stress, Appraisal, and Coping. Springer.',
-      'Arnsten, A. F. T. (2009). Stress signalling pathways that impair prefrontal cortex structure and function. Nature Reviews Neuroscience, 10(6), 410 to 422.',
-      'Allen, D. (2015). Getting Things Done (revised ed.). Penguin.',
-    ],
-  },
   'people-pleasing': {
     summary: 'People pleasing means putting others\' needs and approval ahead of your own, often at a cost to your wellbeing. It usually begins as a way to stay safe or accepted. Learning to balance others\' needs with your own is possible.',
     sections: [
@@ -447,149 +383,6 @@ This is a composite example.`,
       'Bowlby, J. (1988). A Secure Base: Parent-Child Attachment and Healthy Human Development. Basic Books.',
     ],
   },
-  'burnout-and-exhaustion': {
-    summary: 'Burnout is more than being tired. It is a state of deep physical and emotional exhaustion that builds when stress goes on too long without enough recovery. It is common, it is not a weakness, and recovery is possible.',
-    sections: [
-      {
-        heading: 'What burnout is',
-        body: `The World Health Organization describes burnout as a result of chronic workplace stress that has not been successfully managed. It has three main features:
-- Exhaustion: feeling drained, depleted and unable to recover
-- Detachment or cynicism: feeling distant, negative or numb about work or responsibilities
-- Reduced effectiveness: feeling less capable, productive or confident
-
-Although the definition focuses on work, many people experience burnout from caring, parenting, study or long-term pressure.`,
-      },
-      {
-        heading: 'Signs of burnout',
-        body: `Burnout can show up as:
-- Constant tiredness, even after rest
-- Difficulty concentrating or remembering
-- Feeling irritable, tearful or numb
-- Losing interest in things you used to care about
-- Headaches, stomach problems or getting ill more often
-- Trouble sleeping
-- Dreading work or responsibilities
-- Withdrawing from people
-
-It usually builds gradually, so people often do not notice until they are very depleted.`,
-      },
-      {
-        heading: 'What causes it',
-        body: `Burnout is usually caused by a combination of high demands and low resources. Common factors include heavy workloads, long hours, lack of control, unclear expectations, lack of support or recognition, values conflicts, and little time to recover.
-
-Personal factors, such as perfectionism, difficulty saying no, and caring deeply, can increase risk. But burnout is mainly about the situation, not personal weakness.`,
-      },
-      {
-        heading: 'Things that help recovery',
-        body: `Rest properly. Burnout needs more than a weekend off. Look for ways to reduce demands and build in real recovery time.
-
-Reduce load. Talk to your manager, delegate, say no, or take time off if possible.
-
-Reconnect with what restores you: time outdoors, people you love, creativity, movement.
-
-Set boundaries. Protect your time outside work or caring.
-
-Look after your body. Regular sleep, food and gentle activity help.
-
-Get support. Talk to people you trust, your GP, or occupational health.
-
-The "energy audit" exercise in the Toolkit helps you see what drains and restores you.`,
-      },
-      {
-        heading: 'An example',
-        body: `Lucas, 39, a nurse, had worked long shifts through a very difficult year. He began to feel numb at work, dreaded every shift, and snapped at his family. He could not sleep, even when exhausted.
-
-His GP signed him off work for a few weeks and referred him for counselling. He rested, spent time outdoors, and slowly reconnected with friends. When he returned, he worked reduced hours for a while and talked with his manager about support. Recovery took months, but he gradually felt more like himself.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'Burnout and depression',
-        body: `Burnout and depression share many symptoms, such as exhaustion and low mood. Burnout is usually linked to a specific area of life, while depression tends to affect everything. They can overlap, and long-term burnout can lead to depression. If you are unsure, talk to your GP.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If you notice signs of burnout, talk to your GP, occupational health or a therapist. If burnout comes with hopelessness or thoughts of ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'World Health Organization (2019). Burn-out an "occupational phenomenon": International Classification of Diseases.',
-      'Maslach, C. & Leiter, M. P. (2016). Understanding the burnout experience: recent research and its implications for psychiatry. World Psychiatry, 15(2), 103 to 111.',
-      'Salvagioni, D. A. J. et al. (2017). Physical, psychological and occupational consequences of job burnout: a systematic review of prospective studies. PLOS ONE, 12(10), e0185781.',
-    ],
-  },
-  'burnout-rest': {
-    summary: 'Recovering from burnout takes more than sleep. Different kinds of rest restore different parts of you. Understanding what you have been running low on helps you choose the rest that will actually refill you.',
-    sections: [
-      {
-        heading: 'Why ordinary rest may not be enough',
-        body: `When you are burnt out, a lie-in or a weekend away might help a little, but the tiredness often returns quickly. This is because burnout affects more than the body. It drains emotional, mental and social energy too, and recovery needs to address all of these.
-
-Research on recovery from work suggests that genuine rest involves psychological detachment, relaxation, a sense of control over your time, and experiences that refresh you.`,
-      },
-      {
-        heading: 'Different kinds of rest',
-        body: `Physical rest: sleep, naps, gentle movement, stretching and relaxing your body.
-
-Mental rest: breaks from thinking, planning and problem-solving, such as looking out of a window, walking without your phone, or doing something absorbing with your hands.
-
-Emotional rest: time with people where you do not have to perform or look after anyone, and space to express how you really feel.
-
-Social rest: time alone if you are with people all day, or time with people who energise you if you have been isolated.
-
-Sensory rest: breaks from screens, noise, bright lights and notifications.
-
-Creative rest: time in nature, music, art or anything that inspires wonder.
-
-Meaning rest: reconnecting with what matters to you.`,
-      },
-      {
-        heading: 'Working out what you need',
-        body: `Ask yourself:
-- What drains me most?
-- What kind of tiredness do I feel: physical, mental, emotional, social?
-- What used to restore me?
-- When did I last feel truly rested, and what was I doing?
-
-The "energy audit" exercise in the Toolkit helps you map what drains and restores you.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `Plan rest like an appointment. Put it in your calendar.
-
-Start small. A ten-minute walk, a screen-free lunch, or an early night can make a difference.
-
-Mix kinds of rest. Combine physical rest with mental and emotional rest.
-
-Protect rest from work. Turn off notifications and set boundaries around your time.
-
-Let rest be imperfect. You do not have to rest the right way.
-
-Notice resistance. If rest brings guilt or restlessness, that is common. Keep practising.`,
-      },
-      {
-        heading: 'An example',
-        body: `Asha, 35, a teacher, felt exhausted despite sleeping ten hours at weekends. She realised that her days were full of noise, people and decisions, and her evenings were spent scrolling.
-
-She began taking a quiet walk after school, without her phone, and spent one evening a week doing pottery, which she had loved as a teenager. She also met a close friend for coffee each weekend. Gradually, she felt more restored, and her sleep became more refreshing.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'Rest is not enough on its own',
-        body: `Rest helps recovery, but if the causes of burnout stay the same, it is likely to return. Alongside rest, look at what can change in your workload, boundaries, support and expectations.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If you feel exhausted despite rest, or notice signs of depression, talk to your GP. They can check for physical causes of tiredness and help with burnout or depression. If you have thoughts of ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221.',
-      'Kaplan, S. (1995). The restorative benefits of nature: toward an integrative framework. Journal of Environmental Psychology, 15(3), 169 to 182.',
-      'Dalton-Smith, S. (2017). Sacred Rest. FaithWords.',
-    ],
-  },
 };
 
 /** Extra depth, inserted before each rewrite's support section. */
@@ -646,16 +439,6 @@ Compassion-focused therapy suggests that the critic is often trying to protect u
       body: `Many people admired for their achievements describe failure as an essential part of their journey: rejected manuscripts, failed businesses, lost matches. What often sets them apart is not avoiding failure but continuing after it. You do not have to welcome failure, but you can learn to see it as survivable and useful.`,
     },
   ],
-  'too-much-to-do': [
-    {
-      heading: 'Overwhelm and perfectionism',
-      body: `Perfectionism can make overwhelm worse. If every task must be done perfectly, everything takes longer and feels bigger. Asking "What would good enough look like?" can shrink tasks to a manageable size. Not everything deserves your best effort; save that for what matters most.`,
-    },
-    {
-      heading: 'Overwhelm and ADHD',
-      body: `People with ADHD often experience overwhelm more intensely, because planning, prioritising and starting tasks can be harder. Strategies such as external lists, timers, body doubling (working alongside someone) and breaking tasks into tiny steps can help. If overwhelm has been a lifelong pattern, it may be worth reading about ADHD.`,
-    },
-  ],
   'people-pleasing': [
     {
       heading: 'Signs you might be people pleasing',
@@ -664,26 +447,6 @@ Compassion-focused therapy suggests that the critic is often trying to protect u
     {
       heading: 'What changes when you stop',
       body: `As you begin to express your needs and limits, some relationships may shift. A few people may push back, especially those who benefited from your always saying yes. But many relationships become closer and more honest. You may also find more energy, clarity and self-respect.`,
-    },
-  ],
-  'burnout-and-exhaustion': [
-    {
-      heading: 'Burnout in carers and parents',
-      body: `Carers and parents can experience burnout too, often without recognition. Caring for a child with additional needs, a partner with illness, or an older relative can involve constant demands with little rest. Carer burnout is common and serious. Respite care, carers' support groups, practical help and sharing responsibilities can all help.`,
-    },
-    {
-      heading: 'Returning after burnout',
-      body: `If you have taken time off for burnout, returning gradually can help, for example with reduced hours or adjusted duties at first. It is worth thinking about what contributed to burnout and what needs to change to prevent it happening again, such as workload, boundaries, support or how you respond to pressure.`,
-    },
-  ],
-  'burnout-rest': [
-    {
-      heading: 'Rest and the nervous system',
-      body: `Long-term stress keeps the nervous system on high alert. Rest that helps the body shift into a calmer state, such as slow breathing, gentle movement, time in nature, warm baths and safe connection with others, can be especially restorative. Activities that keep you stimulated, such as scrolling or news, may feel like rest but often are not.`,
-    },
-    {
-      heading: 'Small daily recovery',
-      body: `Recovery does not only happen on holidays. Small moments of rest throughout the day, such as stepping away from your desk, a short walk, a cup of tea without your phone, or a few slow breaths, help prevent stress from building. These micro-breaks add up over time.`,
     },
   ],
 };

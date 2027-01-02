@@ -8,29 +8,6 @@ import { SEARCH_HELP } from './searchPhraseGuidesMore1';
 
 export const SEARCH_PHRASE_GUIDES_2: LibraryGuide[] = [
   {
-    id: 'how-to-handle-exam-stress',
-    category: 'pressure-and-overload',
-    title: 'How to handle exam stress',
-    summary: 'A practical plan for revision weeks and exam days, for when the pressure is making it harder to study, sleep or think clearly.',
-    minutes: 6,
-    references: ['Young Minds. Exam stress. https://www.youngminds.org.uk', 'Dunlosky, J., et al. (2013). Improving students\' learning with effective learning techniques. Psychological Science in the Public Interest, 14(1), 4–58.'],
-    tryIt: { label: 'Try the "Exam nerves" Moment', to: '/moments/exam-nerves' },
-    sections: [
-      { heading: 'Some stress helps, too much does not', body: 'A bit of pressure can sharpen focus. When it tips into panic, memory and sleep both suffer. The aim is not to feel nothing, but to bring it back to a level you can work with.' },
-      { heading: 'Plan revision you can actually do', body: '- List topics and mark each red, amber or green.\n- Work in 25 to 40 minute blocks with short breaks.\n- Test yourself instead of rereading: past papers, flashcards, explaining it out loud.\n- Spread topics across days rather than cramming one.' },
-      { heading: 'Protect sleep', body: 'Sleep is when the brain stores what you learned. An all-nighter usually costs more marks than it gains. Keep a regular bedtime, and stop revising an hour before.' },
-      { heading: 'On the day', body: '- Eat something, even if small.\n- Avoid the crowd comparing revision before you go in.\n- In the exam, read all questions first and start with one you can do.\n- If your mind goes blank, move on and come back. Memory often returns.' },
-      { heading: 'Keep it in proportion', body: 'One exam does not decide your life, even when it feels that way. There are resits, other routes and other chances.' },
-      { heading: 'A small step for today', body: 'Make a red-amber-green list of topics for one subject, and do one 25-minute block on a red topic.' },
-      { heading: 'When to look for more support', body: `If exam stress is causing panic attacks, stopping you eating or sleeping, or making you feel hopeless, talk to a teacher, tutor, student wellbeing service, GP or doctor. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'How do I calm down before an exam?', a: 'Eat something, avoid last-minute revision chatter, and in the exam start with a question you can do. If your mind goes blank, move on and come back.' },
-      { q: 'What is the best way to revise when stressed?', a: 'Short blocks with breaks, testing yourself rather than rereading, and protecting sleep. A clear red-amber-green plan reduces the feeling of chaos.' },
-      { q: 'Is it bad to stay up all night revising?', a: 'Usually yes. Sleep helps your brain store what you learned, and tiredness makes recall harder in the exam.' },
-    ],
-  },
-  {
     id: 'how-to-stop-feeling-jealous',
     category: 'emotions',
     title: 'How to stop feeling jealous',

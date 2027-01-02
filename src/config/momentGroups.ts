@@ -52,6 +52,7 @@ export const MOMENT_GROUPS: Group[] = [
     id: 'hurt', title: "I'm angry or hurt by someone",
     items: [
       m('angry', "I'm so angry", '/moments/anger'),
+      m('about-to-snap', "I'm about to snap", '/moments/about-to-snap', true),
       m('heartbreak', 'After a breakup', '/moments/heartbreak'),
       m('message-my-ex', 'I want to message my ex', '/moments/message-my-ex', true),
       m('thinking-about-them', "I can't stop thinking about them", '/moments/thinking-about-them', true),
@@ -67,6 +68,7 @@ export const MOMENT_GROUPS: Group[] = [
       m('fear-of-failure', 'Scared of failing', '/moments/fear-of-failure'),
       m('self-doubt', 'Doubting myself', '/moments/self-doubt'),
       m('exam-nerves', 'Exam or test nerves', '/moments/exam-nerves'),
+      m('switch-off-work', "I can't switch off from work", '/moments/switch-off-work', true),
       m('not-enough', "I'm not doing enough", '/moments/not-enough'),
       m('too-hard-on-yourself', "I'm being too hard on myself", '/moments/too-hard-on-yourself'),
       m('rest-guilt', 'I feel guilty for resting', '/moments/rest-guilt'),
