@@ -369,6 +369,7 @@ const LEADS_TOPIC: Record<string, string[]> = { 'fears-panic': ['panic-record'],
 
 /** Exercises shown in a second topic as well, because people look for them there. */
 export const ALSO_IN_TOPIC: Record<string, string[]> = {
+  'low-mood': ['relapse-prevention'],
   'sleep-difficulties': ['trauma-nightmare-rescript', 'evening-of-your-own', 'shift-sleep-plan', 'newborn-night-plan'],
 };
 

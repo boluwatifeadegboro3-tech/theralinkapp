@@ -66,45 +66,6 @@ The first time you have symptoms like these, or if they ever feel different from
 
 
 
-  'low-mood-action': {
-    summary: 'Low mood makes you do less, and doing less makes mood lower. Small, planned actions are one of the best-tested ways to start feeling better.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `When mood drops, energy and motivation usually drop with it. It makes sense to rest, cancel plans and wait until you feel better before doing things. The trouble is that withdrawing tends to remove the very things that lift mood: connection, a sense of achievement, enjoyment, daylight and movement.
-
-Over time, life can shrink. Fewer good moments lead to lower mood, which leads to doing even less. This is sometimes called the low mood cycle.`,
-      },
-      {
-        heading: 'Why waiting to feel motivated does not work',
-        body: `With low mood, motivation tends to come after action, not before it. If you wait to feel like doing something, you may wait a long time. Behavioural activation, a well-researched approach for depression, works by planning small actions first and letting mood follow, slowly.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `- Notice what you are doing now. For a few days, jot down roughly what you did each hour and rate your mood from 0 to 10. Patterns often appear.
-- Choose a mix of activities: some that give pleasure (a favourite song, a warm drink outside), some that give a sense of achievement (washing up, replying to one email), and some that connect you to others.
-- Make each one smaller than you think you need to. "Walk to the end of the road" rather than "go for a run".
-- Put it in your day at a specific time, as you would an appointment.
-- Afterwards, notice how you feel, even if the change is tiny. A move from 3 to 4 counts.
-- Do it whether or not you feel like it, and be kind to yourself on days you cannot.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `Mood often lags behind action by days or weeks. Early on, the main sign of progress is that you did the activity, not that you enjoyed it. If something feels too hard, make it smaller again, rather than giving up on the idea.
-
-It can also help to link activities to what matters to you, such as being a good friend, looking after your health or learning something. Actions with meaning tend to last longer than ones done just because you should.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `Talk to your GP or a therapist if low mood lasts most days for more than two weeks, if you have lost interest in most things, or if it is affecting sleep, appetite, work or relationships. Depression is common and treatable, and help works better the earlier you reach for it.
-
-If you are having thoughts of ending your life, or feel you cannot keep yourself safe, please use Get help now, or contact emergency services.`,
-      },
-    ],
-    extraReferences: [
-      'Martell, C. R., Dimidjian, S. and Herman-Dunn, R. (2010). Behavioral Activation for Depression: A Clinician\'s Guide. Guilford Press.',
-    ],
-  },
 
   'burnout-rest': {
     summary: 'Burnout is more than being tired. It comes from long-term stress without enough recovery, and getting better needs real rest, not just a weekend off.',
@@ -2322,48 +2283,6 @@ If you feel unsafe, or are physically unwell, please use Get help now or seek me
     ],
   },
 
-  'movement-and-mood': {
-    summary: 'Moving your body has a real effect on mood, stress and sleep. It does not need to be formal exercise, and starting very small counts.',
-    sections: [
-      {
-        heading: 'What is happening',
-        body: `Physical activity is one of the most reliable ways to support mental wellbeing. Research shows that regular movement can reduce symptoms of depression and anxiety, improve sleep, ease stress and boost energy.
-
-But when you feel low, tired or anxious, moving can feel like the last thing you want to do.`,
-      },
-      {
-        heading: 'Why it helps',
-        body: `Movement affects the body and brain in several ways. It uses up stress hormones, releases chemicals linked with mood and pain relief, helps regulate sleep, and can give a sense of achievement. Being outdoors, or moving with others, can add extra benefits.
-
-You do not need intense workouts. Walking, gardening, dancing in the kitchen, cleaning, stretching or playing with children all count.`,
-      },
-      {
-        heading: 'Things to try',
-        body: `- Start smaller than you think: a five-minute walk, a few stretches, or one song to dance to.
-- Attach it to something you already do: a walk after lunch, stretching after brushing your teeth.
-- Choose something you enjoy, or at least do not hate. Enjoyment matters more than intensity.
-- Get outside when you can, especially in daylight.
-- Move with someone else, if that helps motivation.
-- Notice how you feel before and after, even briefly. A small lift counts.
-- Listen to your body. On low-energy days, gentle movement still helps.`,
-      },
-      {
-        heading: 'If it does not help straight away',
-        body: `The mood benefits of movement often build over weeks rather than showing up after one session. Try to keep going with small, regular amounts. If you miss days, just start again; there is no need to make up for it.
-
-If a type of activity does not suit you, try another.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `Check with your GP before starting new activity if you have a heart condition, chest pain, dizziness, a long-term illness, or if you are pregnant. If low mood or anxiety continues despite moving more, talk to your GP; some areas offer exercise referral schemes and talking therapies.
-
-If you feel hopeless or unsafe, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Singh, B. et al. (2023). Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews. British Journal of Sports Medicine, 57(18), 1203 to 1209.',
-    ],
-  },
 
 
   'coping-with-a-new-diagnosis': {

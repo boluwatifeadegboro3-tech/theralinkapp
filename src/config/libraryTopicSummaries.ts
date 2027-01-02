@@ -2,7 +2,6 @@
 export const TOPIC_SUMMARIES: Record<string, string> = {
   'wellbeing-anxiety-fear': 'Anxiety is an alarm that is trying to protect you. This read looks at worry, panic, social fear and health fears, and at how to stop your life from shrinking around them.',
   'wellbeing-thought-patterns': 'Some thinking solves things, and some only goes round. Learn to tell the two apart, and how to step out of a loop.',
-  'wellbeing-low-mood': 'Low mood can feel sad, flat, heavy or empty. Learn what it can look like, what can help on a hard day, and when to ask for more help.',
   'wellbeing-stress-overwhelm': 'Stress comes when demands are bigger than the time, energy or help you have. This read is about coping better, and about carrying less.',
   'wellbeing-emotional-regulation': 'Managing your emotions does not mean having fewer of them. It means understanding what you feel, and choosing what you do next.',
   'wellbeing-anger-conflict': 'Anger can be a clear message, or it can hide something softer. Learn how to cool down, say what you mean, and repair things afterwards.',

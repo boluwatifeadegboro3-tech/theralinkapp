@@ -32,6 +32,7 @@ import { REMAINING_REWRITES_5 } from './libraryGuidesClinical23';
 import { REMAINING_REWRITES_6 } from './libraryGuidesClinical24';
 import { SLEEP_READS } from './sleepReads';
 import { WORRY_READS } from './worryReads';
+import { LOW_MOOD_READS } from './lowMoodReads';
 import { GUIDE_DEPTH_1 } from './libraryDepth1';
 import { GUIDE_DEPTH_2 } from './libraryDepth2';
 import { GUIDE_DEPTH_3 } from './libraryDepth3';
@@ -495,7 +496,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       { heading: 'Track what helps', body: 'Notice which small activities lift your mood or energy, even slightly, and do more of those.' },
       { heading: 'Stuck is not forever', body: 'Feeling stuck describes a moment, not your whole life.' },
     ],
-    tryIt: { label: 'Plan one lifting activity a day', to: '/tools?tool=mood-activity-plan' },
+    tryIt: { label: 'Plan a few small things for this week', to: '/tools?tool=mood-activity-plan' },
     talkPrompt: 'I feel stuck and can\'t get myself going. Can we talk about it?',
     references: [
       'Martell, C. R., Dimidjian, S. & Herman-Dunn, R. (2010). Behavioral Activation for Depression. Guilford Press.',
@@ -557,24 +558,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.',
       'Lieberman, M. D. et al. (2007). Putting feelings into words: affect labeling disrupts amygdala activity. Psychological Science, 18(5), 421 to 428.',
       'Siegel, D. J. (1999). The Developing Mind. Guilford Press.',
-    ],
-  },
-  {
-    id: 'low-mood-action',
-    category: 'mood',
-    title: 'Low mood and the action trap',
-    summary: 'Why waiting to feel motivated keeps mood low, and how small actions help.',
-    minutes: 5,
-    sections: [
-      { heading: 'The cycle', body: 'Low mood reduces energy, so we do less. Doing less removes the small rewards that lift mood, so mood drops further. This loop is one of the most consistent findings in depression research.' },
-      { heading: 'Action before motivation', body: 'Behavioural activation reverses the order: you do a small, planned activity first, and motivation often follows. It does not need to be enjoyable at first to help.' },
-      { heading: 'Choosing activities', body: 'Mix things that give a sense of pleasure with things that give a sense of achievement. Make them small and specific, such as a ten minute walk after lunch.' },
-      { heading: 'Notice what happens', body: 'Afterwards, notice in words how you feel. Over a week you will see which activities are worth planning again.' },
-    ],
-    tryIt: { label: 'Plan one lifting activity a day', to: '/tools?tool=mood-activity-plan' },
-    references: [
-      'Martell, C. R., Dimidjian, S. & Herman-Dunn, R. (2010). Behavioral Activation for Depression. Guilford Press.',
-      'Cuijpers, P., van Straten, A. & Warmerdam, L. (2007). Behavioral activation treatments of depression: a meta-analysis. Clinical Psychology Review, 27(3), 318 to 326.',
     ],
   },
   {
@@ -1033,27 +1016,9 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Corrigan, F. M., Fisher, J. J. & Nutt, D. J. (2011). Autonomic dysregulation and the window of tolerance model. Journal of Psychopharmacology, 25(1), 17 to 25.',
     ],
   },
-  {
-    id: 'movement-and-mood',
-    category: 'mood',
-    title: 'How moving your body helps your mood',
-    summary: 'What the research says about movement, mood and stress, and how little you need to start.',
-    minutes: 4,
-    sections: [
-      { heading: 'A real effect', body: 'Large reviews find that regular physical activity reduces symptoms of depression and anxiety, with effects comparable to other first-line options for mild to moderate low mood.' },
-      { heading: 'It does not need to be exercise', body: 'Walking, dancing in the kitchen, gardening or stretching all count. The benefit comes from moving regularly, not from intensity.' },
-      { heading: 'Start smaller than you think', body: 'When mood is low, motivation usually comes after action, not before. Five or ten minutes of walking is a good start. Pairing it with daylight or another person can help more.' },
-      { heading: 'Listen to your body', body: 'If you have a health condition or pain, check with a doctor about what suits you. Gentle movement still counts.' },
-    ],
-    tryIt: { label: 'Open the restless moment', to: '/moments/restless' },
-    references: [
-      'Singh, B. et al. (2023). Effectiveness of physical activity interventions for improving depression, anxiety and distress: an overview of systematic reviews. British Journal of Sports Medicine, 57(18), 1203 to 1209.',
-      'Pearce, M. et al. (2022). Association between physical activity and risk of depression: a systematic review and meta-analysis. JAMA Psychiatry, 79(6), 550 to 559.',
-      'Schuch, F. B. et al. (2016). Exercise as a treatment for depression: a meta-analysis adjusting for publication bias. Journal of Psychiatric Research, 77, 42 to 51.',
-    ],
-  },
   ...SLEEP_READS,
   ...WORRY_READS,
+  ...LOW_MOOD_READS,
   ...DEEP_GUIDES,
   ...CLINICAL_GUIDES,
   ...WELLBEING_MAP_GUIDES,
@@ -1091,24 +1056,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     references: [
       'Salkovskis, P. M. & Warwick, H. M. C. (1986). Morbid preoccupations, health anxiety and reassurance. Behaviour Research and Therapy, 24(5), 597 to 602.',
       'Tyrer, P. et al. (2014). Clinical and cost-effectiveness of cognitive behaviour therapy for health anxiety in medical patients. The Lancet, 383(9913), 219 to 225.',
-    ],
-  },
-  {
-    id: 'noticing-the-good',
-    category: 'mood',
-    title: 'Noticing what goes well',
-    summary: 'How small daily habits of noticing and savouring can gently lift your mood over time.',
-    minutes: 4,
-    sections: [
-      { heading: 'The brain leans towards the negative', body: 'Bad moments tend to stick more than good ones. That bias kept our ancestors safe, but it means pleasant moments can pass by without registering.' },
-      { heading: 'Three good things', body: 'Each evening, write down three things that went well and why they happened. Studies suggest doing this for a week can lift mood for some time afterwards.' },
-      { heading: 'Savouring', body: 'When something pleasant happens, pause and stay with it for a few breaths. Notice what you can see, hear and feel. Telling someone about it later helps it last.' },
-      { heading: 'Not forced positivity', body: 'This is not about pretending things are fine. Hard feelings still count. It is about making sure the good moments also get noticed.' },
-    ],
-    tryIt: { label: 'Build your joy menu', to: '/tools?tool=joy-menu' },
-    references: [
-      'Seligman, M. E. P., Steen, T. A., Park, N. & Peterson, C. (2005). Positive psychology progress: empirical validation of interventions. American Psychologist, 60(5), 410 to 421.',
-      'Bryant, F. B. & Veroff, J. (2007). Savoring: A New Model of Positive Experience. Lawrence Erlbaum.',
     ],
   },
   {
@@ -1315,7 +1262,7 @@ for (const guide of LIBRARY_GUIDES) {
 }
 
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide) || WORRY_READS.includes(guide)) continue;
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide) || WORRY_READS.includes(guide) || LOW_MOOD_READS.includes(guide)) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(
@@ -1357,7 +1304,7 @@ export const TOOL_ID_TO_GUIDE = new Map<string, LibraryGuide>();
 // Short reads added later link to existing exercises; they never take over an
 // exercise's "related read", which stays with the guide written for it.
 const LATER_SHORT_READS = new Set([
-  'social-anxiety', 'health-anxiety', 'noticing-the-good', 'asking-for-what-you-need',
+  'social-anxiety', 'health-anxiety', 'asking-for-what-you-need',
   'shame', 'imposter-feelings', 'caring-for-someone', 'living-with-uncertainty', 'comparison-online',
 ]);
 for (const guide of LIBRARY_GUIDES) {
@@ -1368,7 +1315,7 @@ for (const guide of LIBRARY_GUIDES) {
 // TIPP's guide links to the standalone /tools/tipp route rather than
 // AllToolsHub's ?tool= query form, so it doesn't match the pattern above.
 // Several reads point at these, so the one that explains each is named here.
-for (const [tool, read] of [['park-the-worry', 'how-to-stop-overthinking'], ['worry-tree', 'how-to-stop-worrying'], ['anxiety-cycle', 'anxiety-body'], ['thought-challenge', 'thinking-traps'], ['fear-first-ladder', 'avoidance-and-exposure'], ['mood-rumination-switch', 'how-to-stop-overthinking'], ['panic-card', 'panic-attacks']]) {
+for (const [tool, read] of [['park-the-worry', 'how-to-stop-overthinking'], ['worry-tree', 'how-to-stop-worrying'], ['anxiety-cycle', 'anxiety-body'], ['thought-challenge', 'thinking-traps'], ['fear-first-ladder', 'avoidance-and-exposure'], ['mood-rumination-switch', 'how-to-stop-overthinking'], ['mood-activity-plan', 'low-mood-action'], ['panic-card', 'panic-attacks']]) {
   TOOL_ID_TO_GUIDE.set(tool, LIBRARY_GUIDES.find((g) => g.id === read)!);
 }
 TOOL_ID_TO_GUIDE.set('tipp', LIBRARY_GUIDES.find((g) => g.id === 'big-emotions')!);

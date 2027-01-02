@@ -53,28 +53,6 @@ export const SEARCH_PHRASE_GUIDES_4: LibraryGuide[] = [
     ],
   },
   {
-    id: 'how-to-support-a-friend-with-depression',
-    category: 'relationships',
-    title: 'How to support a friend with depression',
-    summary: 'What to say, what to avoid, and how to look after yourself while supporting someone who is struggling with low mood.',
-    minutes: 6,
-    references: ['Mind. How to support someone with depression. https://www.mind.org.uk', 'NHS. Depression in adults. https://www.nhs.uk'],
-    sections: [
-      { heading: 'You do not need to fix it', body: 'Most people with depression do not need answers. They need to feel less alone. Being there, steadily, is often the most helpful thing you can do.' },
-      { heading: 'Things that help', body: '- "I have noticed you seem low. I am here if you want to talk."\n- Listen more than you advise.\n- Offer practical help: bring food, walk together, help with a phone call.\n- Keep inviting them, even if they often say no.\n- Check in regularly with a short message.' },
-      { heading: 'Things to avoid', body: '- "Just think positive" or "Others have it worse."\n- Taking it personally if they cancel or go quiet.\n- Pushing advice they have not asked for.' },
-      { heading: 'Encourage professional help gently', body: 'You can offer to help them book a GP or doctor appointment, find a therapist, or go with them. Do this without pressure, more than once if needed.' },
-      { heading: 'If you are worried about their safety', body: 'If they talk about wanting to die, feeling like a burden, or having a plan, ask them directly: "Are you thinking about ending your life?" Asking does not put the idea in their head. Stay with them and contact emergency services or a crisis line.' },
-      { heading: 'Look after yourself too', body: 'Supporting someone can be draining. Share the load with others, keep your own routines, and talk to someone about how you are feeling.' },
-      { heading: 'When to look for more support', body: `If you are worried about a friend right now, contact emergency services or a crisis line with them. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'What should you not say to someone with depression?', a: 'Avoid "just cheer up", "others have it worse" or "it is all in your head". Listening and practical help are more useful than advice.' },
-      { q: 'How can I help a friend who does not want help?', a: 'Keep in touch, keep inviting them, and gently offer to help them find support. Respect their pace, but act urgently if you are worried about their safety.' },
-      { q: 'Should I ask if they are thinking about suicide?', a: 'Yes, if you are worried. Asking directly does not increase risk and can be a relief. If they say yes, stay with them and get urgent help.' },
-    ],
-  },
-  {
     id: 'how-to-cope-with-family-arguments',
     category: 'relationships',
     title: 'How to cope with family arguments',

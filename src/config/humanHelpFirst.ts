@@ -5,6 +5,7 @@
 export const HUMAN_HELP_FIRST: ReadonlySet<string> = new Set([
   'suicidal-thoughts', 'making-a-safety-plan', 'after-a-suicide-attempt', 'what-happens-in-a-crisis', 'self-harm',
   'thoughts-of-harming-others', 'being-exploited', 'self-neglect', 'domestic-abuse-coercive-control', 'wellbeing-professional-help',
+  'wellbeing-low-mood-hopelessness-and-feeling-like-a-burden',
   'wellbeing-professional-help-bipolar-psychosis-and-medication-questions',
   'wellbeing-professional-help-self-harm-suicidal-thoughts-and-immediate-safety',
   'wellbeing-boundaries-unsafe-reactions-and-protective-limits',
