@@ -32,10 +32,10 @@ export function GetPaidSection() {
           <CardPaymentsCard variant="row" />
         </div>
       </div>
-      {fee && (
+      {!!fee?.amount && (
         <p className="px-1 text-[12.5px] text-muted-foreground">
           {fee.chargeable === false
-            ? say('Clients book for free until card payments are set up. Then they pay this fee by card when they book.')
+            ? say('Ask about fees')
             : say('Clients pay this fee by card when they book.')}
         </p>
       )}
@@ -46,10 +46,10 @@ export function GetPaidSection() {
           <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" aria-hidden="true" />
         </CollapsibleTrigger>
         <CollapsibleContent className="px-4 pb-4">
-          {fee ? (
+          {fee?.amount !== 0 ? (
             <div className="space-y-3">
-              <p className="text-[13.5px] text-muted-foreground">{say('Remove your fee and clients book your sessions for free. You can add a fee again at any time.')}</p>
-              <Button variant="outline" className="rounded-full" disabled={saving} onClick={() => void save('', fee.currency)}>{say('Make sessions free')}</Button>
+              <p className="text-[13.5px] text-muted-foreground">{fee ? say('Remove your fee and clients book your sessions for free. You can add a fee again at any time.') : say('Ask about fees')}</p>
+              <Button variant="outline" className="rounded-full" disabled={saving || saved.loading || saved.failed} onClick={() => void save('', fee?.currency ?? 'gbp')}>{say('Make sessions free')}</Button>
             </div>
           ) : (
             <p className="text-[13.5px] text-muted-foreground">{say('Your sessions are free to book now. Set a fee above to charge for them.')}</p>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchSavedSessionFee, type SavedSessionFee } from '@/lib/sessionFee';
 
-/** A therapist's one saved session fee (null = free sessions). `failed` means it could not be read. */
+/** A therapist's one saved session fee (null = fee not set; amount 0 = explicitly free). `failed` means it could not be read. */
 export function useSavedSessionFee(therapistId: string | null | undefined) {
   const [fee, setFee] = useState<SavedSessionFee | null>(null);
   const [loading, setLoading] = useState(true);
@@ -9,6 +9,8 @@ export function useSavedSessionFee(therapistId: string | null | undefined) {
 
   const reload = useCallback(async () => {
     if (!therapistId) { setFee(null); setLoading(false); return; }
+    setLoading(true);
+    setFee(null);
     try {
       setFee(await fetchSavedSessionFee(therapistId));
       setFailed(false);

@@ -38,7 +38,7 @@ import { momentImageForPath } from '@/lib/momentImages';
 import betweenPhoto from '@/assets/topic-grounding.webp';
 import { useSmartBack } from '@/hooks/useSmartBack';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
-import { chargeableFee, formatSessionFee } from '@/lib/sessionFee';
+import { chargeableFee, formatSessionFee, sessionBookingAllowed } from '@/lib/sessionFee';
 import { useApproxLocalPrice, RATES_CREDIT_URL } from '@/lib/localCurrency';
 import { isStillOn, LaterSessions, NextSession, PastSessions, useNow } from '@/components/client/ClientSessions';
 import { assignmentRoute, externalAssignmentUrl, opensExternally } from '@/lib/assignmentRoutes';
@@ -172,8 +172,8 @@ export default function MyTherapist() {
   const { sessions, loading: sessionsLoading, refetch: refetchSessions } = useVideoSessions({
     therapistClientId: connection?.connectionId,
   });
-  const { fee: savedTherapistFee } = useSavedSessionFee(connection?.therapistUserId);
-  // Only a fee the therapist can take by card is asked for; otherwise requests are free.
+  const { fee: savedTherapistFee, loading: feeLoading, failed: feeFailed } = useSavedSessionFee(connection?.therapistUserId);
+  // Missing fees and unfinished card setup never imply free sessions.
   const sessionFee = chargeableFee(savedTherapistFee);
   // A therapist offering a free intro gives each connection one free first request.
   const [freeIntroFor, setFreeIntroFor] = useState<string | null>(null);
@@ -189,6 +189,7 @@ export default function MyTherapist() {
   const freeIntro = !!connectionIdForIntro && freeIntroFor === connectionIdForIntro;
   const usingFreeIntro = freeIntro && !rescheduleOriginalSession;
   const requestFee = usingFreeIntro ? null : sessionFee;
+  const canRequestSession = !feeLoading && !feeFailed && (usingFreeIntro || sessionBookingAllowed(savedTherapistFee));
   // Roughly what the fee is in the client's own currency (display only).
   const approxFee = useApproxLocalPrice(sessionFee);
 
@@ -530,7 +531,7 @@ export default function MyTherapist() {
   };
 
   const submitSessionRequest = async () => {
-    if (!connection || !user || !selectedSlotTime) return;
+    if (!connection || !user || !selectedSlotTime || !canRequestSession) return;
     setSubmittingRequest(true);
     try {
       let rescheduledFromId: string | null = null;
@@ -700,6 +701,7 @@ export default function MyTherapist() {
             {bookOpen && (
             <Card id="book-session-panel" role="region" aria-labelledby="book-session-toggle" className="rounded-none border-0 border-t border-border shadow-none">
               <CardContent className="space-y-4 p-4">
+                {!feeLoading && !freeIntro && !sessionBookingAllowed(savedTherapistFee) && <p className="text-sm text-muted-foreground">{say('Ask about fees')}</p>}
                 {freeIntro && (
                   <p className="text-sm font-semibold leading-relaxed text-foreground">
                     {t('myTherapist.freeIntroBanner', 'Your first session with {{name}} is a free intro.', { name: connection.therapistName })}
@@ -1082,9 +1084,9 @@ export default function MyTherapist() {
               {t('myTherapist.requestPanel.whatNext', "{{name}} will confirm, and you'll get a notification.", { name: connection.therapistName })}
             </p>
           )}
-          <Button onClick={submitSessionRequest} disabled={submittingRequest} className="mt-3 h-[54px] w-full gap-2 rounded-full bg-forest text-base text-forest-foreground hover:bg-forest/90">
+          <Button onClick={submitSessionRequest} disabled={submittingRequest || !canRequestSession} className="mt-3 h-[54px] w-full gap-2 rounded-full bg-forest text-base text-forest-foreground hover:bg-forest/90">
             {submittingRequest && <BrandLoader className="h-4 w-4" />}
-            {usingFreeIntro
+            {!canRequestSession ? say('Ask about fees') : usingFreeIntro
               ? t('myTherapist.sendFreeIntro', 'Send free intro request')
               : requestFee
               ? t('myTherapist.payAndSend', 'Pay {{fee}} and send request', { fee: formatSessionFee(requestFee) })

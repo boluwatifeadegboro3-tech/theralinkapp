@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { axe } from 'jest-axe';
 import { fireEvent, render, screen, waitFor } from '@/test/test-utils';
 
-const { download, upsert, invoke, payment } = vi.hoisted(() => ({ download: vi.fn(async (_input: unknown) => undefined), upsert: vi.fn(async () => ({ error: null })), invoke: vi.fn(async () => ({ data: { paid: true }, error: null })), payment: { unpaid: false } }));
+const { download, upsert, invoke, payment, rpc } = vi.hoisted(() => ({ download: vi.fn(async (_input: unknown) => undefined), upsert: vi.fn(async () => ({ error: null })), invoke: vi.fn(async () => ({ data: { paid: true }, error: null })), payment: { unpaid: false }, rpc: vi.fn(async () => ({ data: null, error: null })) }));
 vi.mock('@/lib/auth', () => ({ useAuth: () => ({ user: { id: 'therapist-1' }, profile: { nickname: 'Therapist' } }) }));
 vi.mock('@/lib/generateReceiptPdf', () => ({ generateReceiptPdf: download }));
 vi.mock('../TherapistSubscriptionCard', () => ({ TherapistSubscriptionCard: () => <div>Subscription options</div> }));
@@ -10,6 +10,7 @@ vi.mock('@/hooks/useSavedSessionFee', () => ({ useSavedSessionFee: () => ({ fee:
 vi.mock('../settings/CardPaymentsCard', () => ({ CardPaymentsCard: () => <div>Card payments</div> }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: {
   functions: { invoke },
+  rpc,
   from: (table: string) => {
     const billing = { practice_name: 'Example Practice', license_number: 'REG-100', license_state: 'UK', practice_address: 'Practice address', practice_phone: null };
     const data = table === 'therapist_session_fees' ? null : table === 'session_charges' ? [{ id: 'charge-1', client_id: 'client-1', session_date: '2026-11-27', amount: 60, currency: 'gbp', paid_status: payment.unpaid ? 'unpaid' : 'paid', stripe_checkout_session_id: 'cs_test' }] : table === 'profiles' ? { nickname: 'Client display name' } : billing;
@@ -31,7 +32,9 @@ describe('billing', () => {
     expect(screen.getByText('Card payments')).toBeVisible();
     expect(screen.getByRole('button', { name: 'Set fee' })).toBeVisible();
     fireEvent.click(screen.getByRole('button', { name: /Offer free sessions instead/ }));
-    expect(screen.getByText(/Your sessions are free to book now/)).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Make sessions free' })).toBeVisible();
+    expect(screen.getByRole('status')).toHaveTextContent('Ask about fees');
+    expect(screen.queryByText(/Your sessions are free to book now/)).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     openTab('Payments');
     await openDetails();
@@ -42,6 +45,16 @@ describe('billing', () => {
     openTab('Payments');
     expect(screen.getByLabelText('Registration number')).toHaveValue('UNSAVED');
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('saves an explicit free choice only when Make sessions free is selected', async () => {
+    rpc.mockClear();
+    render(<TherapistBillingHub />);
+    expect(rpc).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Offer free sessions instead' }));
+    expect(rpc).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Make sessions free' }));
+    await waitFor(() => expect(rpc).toHaveBeenCalledWith('set_session_fee_choice', { p_amount: null, p_currency: 'gbp' }));
   });
 
   it('honours existing section deep links without overwriting the console view parameter', async () => {

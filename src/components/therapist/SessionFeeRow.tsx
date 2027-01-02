@@ -15,7 +15,7 @@ import { useSay } from '@/i18n/plain';
 
 type SavedFee = ReturnType<typeof useSavedSessionFee>;
 
-/** Saves the therapist's one session fee; an empty amount makes sessions free. */
+/** Saves the therapist's one session fee; only the explicit free-session action makes sessions free. */
 export function useSaveSessionFee(reload: SavedFee['reload']) {
   const say = useSay();
   const { user } = useAuth();
@@ -29,11 +29,7 @@ export function useSaveSessionFee(reload: SavedFee['reload']) {
       return false;
     }
     setSaving(true);
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- table added after the generated types
-    const table = (supabase as any).from('therapist_session_fees');
-    const { error } = parsed === null
-      ? await table.delete().eq('therapist_id', user.id)
-      : await table.upsert({ therapist_id: user.id, amount: parsed, currency, updated_at: new Date().toISOString() }, { onConflict: 'therapist_id' });
+    const { error } = await supabase.rpc('set_session_fee_choice', { p_amount: parsed, p_currency: currency });
     setSaving(false);
     if (error) {
       toast({ title: say("Couldn't save your session fee"), description: say('Nothing changed. Please try again.'), variant: 'destructive' });
@@ -60,7 +56,7 @@ export function SessionFeeRow({ saved, className }: { saved: SavedFee; className
   const { save, saving } = useSaveSessionFee(reload);
 
   const startEditing = () => {
-    setAmount(fee ? String(fee.amount) : '');
+    setAmount(fee?.amount ? String(fee.amount) : '');
     setCurrency(fee?.currency ?? 'gbp');
     setEditing(true);
   };
@@ -78,7 +74,7 @@ export function SessionFeeRow({ saved, className }: { saved: SavedFee; className
         <div className="min-w-0 flex-1">
           <p className="text-[15px] font-semibold text-foreground">{say('Session fee')}</p>
           <p role="status" className="text-[13px] text-muted-foreground">
-            {failed ? say("We couldn't load your fee.") : loading ? '' : fee ? say('{{formatSessionFee}} per session', { formatSessionFee: formatSessionFee(fee) }) : say('Not set · sessions are free')}
+            {failed ? say("We couldn't load your fee.") : loading ? '' : fee?.amount === 0 ? say('Sessions are now free to book') : fee ? say('{{formatSessionFee}} per session', { formatSessionFee: formatSessionFee(fee) }) : say('Ask about fees')}
           </p>
         </div>
         {failed ? (

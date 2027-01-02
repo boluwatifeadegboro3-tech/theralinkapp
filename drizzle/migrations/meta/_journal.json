@@ -813,6 +813,27 @@
       "when": 1798878253185,
       "tag": "0115_security_fixes_standing_and_alerts",
       "breakpoints": true
+    },
+    {
+      "idx": 116,
+      "version": "7",
+      "when": 1798878964150,
+      "tag": "0116_explicit_free_session_choice",
+      "breakpoints": true
+    },
+    {
+      "idx": 117,
+      "version": "7",
+      "when": 1798879017711,
+      "tag": "0117_guard_free_intro_only_on_session_rows",
+      "breakpoints": true
+    },
+    {
+      "idx": 118,
+      "version": "7",
+      "when": 1798879172980,
+      "tag": "0118_verify_unknown_fee_booking_guards",
+      "breakpoints": true
     }
   ]
 }

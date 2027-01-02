@@ -24,7 +24,7 @@ import { useTranslation } from 'react-i18next';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
-import { bookingNeedsPayment, formatSessionFee } from '@/lib/sessionFee';
+import { bookingNeedsPayment, formatSessionFee, sessionBookingAllowed } from '@/lib/sessionFee';
 import { useSay } from '@/i18n/plain';
 
 interface ScheduleVideoModalProps {
@@ -45,7 +45,8 @@ export function ScheduleVideoModal({
   const { createSession } = useVideoSessions();
   const { toast } = useToast();
   const { user } = useAuth();
-  const { fee: savedFee } = useSavedSessionFee(open ? user?.id : null);
+  const { fee: savedFee, loading: feeLoading, failed: feeFailed } = useSavedSessionFee(open ? user?.id : null);
+  const canBook = !feeLoading && !feeFailed && sessionBookingAllowed(savedFee);
   const payFirst = bookingNeedsPayment(savedFee);
   const [loading, setLoading] = useState(false);
   const [date, setDate] = useState<Date>();
@@ -63,6 +64,7 @@ export function ScheduleVideoModal({
   const MINUTES = Array.from({ length: 60 }, (_, i) => String(i).padStart(2, '0'));
 
   const handleSchedule = async () => {
+    if (!canBook) return;
     if (!date) {
       toast({
         title: t('scheduleVideoModal.toastSelectDateTitle'),
@@ -221,9 +223,9 @@ export function ScheduleVideoModal({
           </div>
         )}
 
-        <Button onClick={handleSchedule} disabled={loading || !date} className="mt-5 h-12 w-full rounded-full bg-forest text-[15px] font-semibold text-forest-foreground hover:bg-forest/90">
+        <Button onClick={handleSchedule} disabled={loading || !date || !canBook} className="mt-5 h-12 w-full rounded-full bg-forest text-[15px] font-semibold text-forest-foreground hover:bg-forest/90">
           {loading && <BrandLoader className="mr-2 h-4 w-4" />}
-          {date
+          {!canBook ? say('Ask about fees') : date
             ? payFirst ? t('scheduleVideoModal.sendTo', 'Send to {{name}}', { name: clientName }) : t('scheduleVideoModal.bookBtn', 'Book session')
             : t('scheduleVideoModal.chooseDay', 'Choose a day')}
         </Button>

@@ -1,14 +1,10 @@
 import { supabase } from '@/integrations/supabase/client';
 
-/** One saved fee per therapist. No saved fee means their sessions are free. */
+/** One saved fee per therapist. No saved fee means unknown; amount 0 is an explicit free-session choice. */
 export interface SavedSessionFee {
   amount: number;
   currency: string;
-  /**
-   * False while the therapist's Stripe account cannot take card payments yet.
-   * The fee is kept but not charged: clients book and request for free until
-   * then (the database triggers apply the same rule).
-   */
+  /** False while card setup is unfinished; never makes a paid session free. */
   chargeable?: boolean;
 }
 
@@ -20,17 +16,17 @@ export const SESSION_FEE_CURRENCIES: readonly string[] = ('gbp usd eur cad aud n
 export const SESSION_FEE_MIN = 1;
 export const SESSION_FEE_MAX = 10000000;
 
-/** A chargeable saved fee means the client pays before the time is booked; otherwise booking is free. */
+/** A chargeable saved fee means the client pays before the time is booked; an unchargeable fee never permits free booking. */
 export function bookingNeedsPayment(fee: SavedSessionFee | null | undefined): boolean {
   return !!fee && fee.chargeable !== false && Number.isFinite(fee.amount) && fee.amount > 0;
 }
 
-/** The fee clients are actually asked to pay right now, or null when booking is free. */
+/** The fee clients are actually asked to pay right now, or null when payment cannot be started. */
 export function chargeableFee(fee: SavedSessionFee | null | undefined): SavedSessionFee | null {
   return fee && bookingNeedsPayment(fee) ? fee : null;
 }
 
-/** Empty input clears the fee (free sessions). Returns 'invalid' for anything unusable. */
+/** Empty input explicitly chooses free sessions. Returns 'invalid' for anything unusable. */
 export function parseSessionFeeInput(input: string): number | null | 'invalid' {
   const text = input.trim();
   if (!text) return null;
@@ -51,15 +47,11 @@ export function formatSessionFee(fee: SavedSessionFee): string {
 
 /** Reads a therapist's saved fee. Throws when the read fails, so callers never mistake an error for "free". */
 export async function fetchSavedSessionFee(therapistId: string): Promise<SavedSessionFee | null> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- table added after the generated types
-  const { data, error } = await (supabase as any)
-    .from('therapist_session_fees')
-    .select('amount, currency')
-    .eq('therapist_id', therapistId)
-    .maybeSingle();
+  const { data: rows, error } = await supabase.rpc('get_public_session_fee', { p_therapist_id: therapistId });
+  const data = rows?.[0];
   if (error) throw error;
   if (!data) return null;
-  return { amount: Number(data.amount), currency: String(data.currency), chargeable: await therapistTakesCards(therapistId) };
+  return { amount: Number(data.amount), currency: String(data.currency), chargeable: Number(data.amount) === 0 ? false : await therapistTakesCards(therapistId) };
 }
 
 /** Whether the therapist's Stripe account can take card payments. */
@@ -70,4 +62,9 @@ async function therapistTakesCards(therapistId: string): Promise<boolean> {
   // the payment step itself still refuses when cards are not ready.
   if (error) return true;
   return data === true;
+}
+
+/** Unknown fees and unfinished card setup cannot fall through to free booking. */
+export function sessionBookingAllowed(fee: SavedSessionFee | null | undefined): boolean {
+  return !!fee && (fee.amount === 0 || bookingNeedsPayment(fee));
 }

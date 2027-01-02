@@ -15,7 +15,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
 import { toast } from '@/hooks/use-toast';
 import { useSavedSessionFee } from '@/hooks/useSavedSessionFee';
-import { formatSessionFee } from '@/lib/sessionFee';
+import { formatSessionFee, sessionBookingAllowed } from '@/lib/sessionFee';
 import { useSay } from '@/i18n/plain';
 
 interface ProposeSessionDialogProps {
@@ -120,7 +120,7 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
   const [slot3, setSlot3] = useState<SlotState>(defaultSlot());
   const [duration, setDuration] = useState('50');
   const [message, setMessage] = useState('');
-  const { fee: savedFee, failed: feeFailed } = useSavedSessionFee(open ? user?.id : null);
+  const { fee: savedFee, failed: feeFailed, loading: feeLoading } = useSavedSessionFee(open ? user?.id : null);
   const [submitting, setSubmitting] = useState(false);
 
   const reset = () => {
@@ -137,7 +137,7 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
   };
 
   const handleSubmit = async () => {
-    if (!user || !slot1.date) return;
+    if (!user || !slot1.date || feeLoading || feeFailed || !sessionBookingAllowed(savedFee)) return;
     const ts1 = buildTimestamp(slot1);
     if (!ts1) return;
     const ts2 = slot2.date ? buildTimestamp(slot2) : null;
@@ -221,11 +221,11 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
           <p role="status" className="rounded-lg bg-muted/60 px-3 py-2 text-xs text-muted-foreground">
             {feeFailed
               ? say("We couldn't check your session fee. If you have one saved, the client will still be asked to pay it.")
-              : savedFee && savedFee.chargeable === false
-                ? say('{{clientName}} books this for free for now. Your saved fee of {{formatSessionFee}} is charged once card payments are set up in Billing.', { clientName, formatSessionFee: formatSessionFee(savedFee) })
-                : savedFee
+              : savedFee?.amount > 0 && savedFee.chargeable === false
+                ? say('Ask about fees')
+                : savedFee?.amount
                 ? say('{{clientName}} pays your saved fee of {{formatSessionFee}} when they pick a time. The session is booked once the payment goes through. Change the fee in Billing.', { clientName, formatSessionFee: formatSessionFee(savedFee) })
-                : say('You have no session fee saved, so this session is free to book. Add a fee in Billing to take payment before booking.')}
+                : savedFee?.amount === 0 ? say('Sessions are now free to book') : say('Ask about fees')}
           </p>
 
           <div className="space-y-1.5">
@@ -249,7 +249,7 @@ export function ProposeSessionDialog({ open, onOpenChange, therapistClientId, cl
           </Button>
           <Button
             onClick={handleSubmit}
-            disabled={submitting || !slot1.date}
+            disabled={submitting || !slot1.date || feeLoading || feeFailed || !sessionBookingAllowed(savedFee)}
           >
             {submitting ? t('scheduling.proposalSending') : t('scheduling.proposalSend')}
           </Button>
