@@ -9599,6 +9599,7 @@ export type Database = {
         Returns: boolean
       }
       is_founder: { Args: Record<PropertyKey, never>; Returns: boolean }
+      is_my_active_therapist: { Args: { _therapist: string }; Returns: boolean }
       is_org_admin: {
         Args: { check_org_id: string; check_user_id: string }
         Returns: boolean

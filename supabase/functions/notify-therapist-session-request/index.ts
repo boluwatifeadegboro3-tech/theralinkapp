@@ -1,11 +1,12 @@
 import { invokeAppEmail } from '../_shared/send-app-email.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.0'
 import { z } from 'https://esm.sh/zod@3.23.8'
-import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts'
+import { checkRateLimit } from '../_shared/rate-limit.ts'
+import { isTrustedScheduler } from '../_shared/scheduler.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-scheduler-token',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 }
 
@@ -14,17 +15,19 @@ const Body = z.object({ requestId: z.string().uuid() })
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders })
   try {
-    const parsed = Body.safeParse(await req.json())
+    // Only the database calls this, when a request is saved (trigger
+    // notify_public_session_request). It never answers the public.
+    if (!(await isTrustedScheduler(req))) {
+      return new Response(JSON.stringify({ error: 'unauthorized' }), { status: 401, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    }
+    const parsed = Body.safeParse(await req.json().catch(() => null))
     if (!parsed.success) return new Response(JSON.stringify({ error: 'bad_request' }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
 
-    // Per-IP and per-requestId rate limit (callable from public/anonymous flow).
-    const ipPrefix = ipPrefixFromRequest(req)
-    const rlIp = await checkRateLimit(`notify-psr:ip:${ipPrefix}`, 10, 60)
     const rlReq = await checkRateLimit(`notify-psr:req:${parsed.data.requestId}`, 1, 3600)
-    if (!rlIp.allowed || !rlReq.allowed) {
+    if (!rlReq.allowed) {
       return new Response(JSON.stringify({ error: 'rate_limited' }), {
         status: 429,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(Math.max(rlIp.retryAfter, rlReq.retryAfter)) },
+        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Retry-After': String(rlReq.retryAfter) },
       })
     }
 

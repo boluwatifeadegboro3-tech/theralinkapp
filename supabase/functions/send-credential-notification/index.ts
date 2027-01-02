@@ -6,6 +6,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.2";
 import { checkRateLimit } from "../_shared/rate-limit.ts";
 import { isEmailSuppressed } from "../_shared/suppressed-emails.ts";
+import { decisionToSend, plainReason } from "./decision.ts";
 
 // About the account itself, so it is sent even while notifications are paused.
 deliverDuringPause();
@@ -250,8 +251,8 @@ const handler = async (req: Request): Promise<Response> => {
         });
       }
       const adminClient = createClient(supabaseUrl, serviceKey);
-      const { data: roleRow } = await adminClient
-        .from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
+      // has_role also refuses a paused or closed admin account.
+      const { data: roleRow } = await adminClient.rpc("has_role", { _user_id: userId, _role: "admin" });
       if (!roleRow) {
         return new Response(JSON.stringify({ error: "Forbidden" }), {
           status: 403, headers: { "Content-Type": "application/json", ...corsHeaders },
@@ -276,11 +277,28 @@ const handler = async (req: Request): Promise<Response> => {
         status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
       });
     }
-    // The reason is plain text only: no markup, no links, and a fixed length,
-    // so the branded email cannot carry someone else's message.
-    const rejectionReason = typeof raw?.rejectionReason === "string"
-      ? raw.rejectionReason.replace(/<[^>]*>/g, " ").replace(/https?:\/\/\S+/gi, "").replace(/\bwww\.\S+/gi, "").replace(/\s+/g, " ").trim().slice(0, 500)
-      : undefined;
+    if (type !== "credential_approved" && type !== "credential_rejected") {
+      return new Response(JSON.stringify({ error: "bad_request" }), {
+        status: 400, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    // The decision and its reason are read from what was saved, never from the
+    // request, so this email can only say what was really decided.
+    const wanted = type === "credential_approved" ? "approved" : "rejected";
+    const [{ data: application, error: applicationError }, { data: credential, error: credentialError }] = await Promise.all([
+      supabaseClient.from("therapist_applications").select("rejection_reason, reviewed_at")
+        .eq("user_id", therapistId).eq("status", wanted).order("reviewed_at", { ascending: false, nullsFirst: false }).limit(1).maybeSingle(),
+      supabaseClient.from("therapist_credentials").select("rejection_reason, reviewed_at")
+        .eq("therapist_user_id", therapistId).eq("status", wanted).order("reviewed_at", { ascending: false, nullsFirst: false }).limit(1).maybeSingle(),
+    ]);
+    if (applicationError || credentialError) throw new Error("Could not read the decision");
+    const decision = decisionToSend(application, credential);
+    if (!decision) {
+      return new Response(JSON.stringify({ error: "no_such_decision" }), {
+        status: 409, headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
+    }
+    const rejectionReason = type === "credential_rejected" ? plainReason(decision.rejection_reason) : undefined;
     logStep("Received request", { type, therapistId, rejectionReason: rejectionReason ? "provided" : "none" });
 
     // Fetch therapist profile
