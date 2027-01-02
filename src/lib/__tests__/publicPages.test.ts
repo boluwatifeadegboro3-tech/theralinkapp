@@ -97,6 +97,15 @@ describe('readable copies of the public pages', () => {
     expect(html.indexOf('id="tl-stuck-retry"')).toBeLessThan(html.indexOf("getElementById('tl-stuck-retry')"));
   });
 
+  it('puts the hidden hint after the words in a built page, where the app file is named in the head', () => {
+    const built = indexHtml.replace(/\s*<script type="module"[^>]*><\/script>/, '').replace('</head>', '<script type="module" crossorigin src="/assets/index-x.js"></script></head>');
+    for (const route of PUBLIC_PAGE_ROUTES) {
+      const html = renderPublicPageHtml(built, route);
+      expect(html.indexOf('id="tl-stuck-hint"')).toBeGreaterThan(html.indexOf('</main>'));
+      expect(html.indexOf('id="tl-stuck-retry"')).toBeLessThan(html.indexOf("getElementById('tl-stuck-retry')"));
+    }
+  });
+
   it('clears the homepage words on every other address that file answers', () => {
     const home = renderPublicPageHtml(indexHtml, '/');
     expect(home).toContain("if(at!=='/'&&at!=='/index.html')");

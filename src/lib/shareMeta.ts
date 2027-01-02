@@ -177,8 +177,10 @@ export function renderRouteHtml(html: string, route: string, meta: ShareMeta): s
  */
 export function hintBelowPageWords(html: string): string {
   const hint = html.match(/<div id="tl-stuck-hint">[\s\S]*?<\/div>\s*/);
-  const entry = html.match(/<script type="module"[^>]*><\/script>/);
-  if (!hint || !entry || html.indexOf(hint[0]) > html.indexOf(entry[0])) return html;
+  if (!hint) return html;
   const moved = hint[0].trim().replace('<div id="tl-stuck-hint">', '<div id="tl-stuck-hint" data-nosnippet>');
-  return html.replace(hint[0], '').replace(entry[0], () => `${moved}\n    ${entry[0]}`);
+  const out = html.replace(hint[0], '');
+  // The first script after the page's words: the hint's button must exist before the script that wires it.
+  const at = out.indexOf('<script', out.indexOf('<div id="root"'));
+  return at < 0 ? html : `${out.slice(0, at)}${moved}\n    ${out.slice(at)}`;
 }
