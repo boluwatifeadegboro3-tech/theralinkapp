@@ -42,4 +42,15 @@ describe('parseGuideBrief', () => {
     expect(b).toMatchObject({ since: '', points: [], fromLast: [], helped: [], changed: [] });
     expect(parseGuideBrief('1. Safety\n- No open safety flags or alerts.\n\n2. Their week\nQuiet.')).toBeNull();
   });
+
+  it('reads what the client wants to talk about and where to focus, and older briefs without them', () => {
+    const b = parseGuideBrief(`1. Since last session\nA hard week.\n\n2. Points to talk about\n- Point: Work\nWhy: It came up twice.\n\n3. What they want to talk about\n- "Calling my sister" | They added it on Thursday. | Added to your topics\n\n4. Where to focus\n- Guilt after saying no | It followed the step that went well. | Send: pleasing-small-no\n- Sleep | Two late nights.`)!;
+    expect(b.theirs).toEqual([{ title: 'Calling my sister', about: 'They added it on Thursday.', source: 'Added to your topics' }]);
+    expect(b.focus).toEqual([
+      { title: 'Guilt after saying no', why: 'It followed the step that went well.', send: 'pleasing-small-no' },
+      { title: 'Sleep', why: 'Two late nights.', send: null },
+    ]);
+    expect(parseGuideBrief(SAMPLE)).toMatchObject({ theirs: [], focus: [] });
+    expect(parseGuideBrief(`1. Since last session\nA hard week.\n\n2. Points to talk about\n- Point: Work\nWhy: Twice.\n\n4. What they want to talk about\n- They haven't added anything to talk about.\n\n5. Where to focus\n- Nothing more to suggest this time.`)).toMatchObject({ theirs: [], focus: [] });
+  });
 });

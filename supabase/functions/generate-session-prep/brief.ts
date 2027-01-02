@@ -6,6 +6,7 @@
 // fallback stay in step and can be tested without calling a model.
 
 import { ENGLISH_VOICE, type Values } from '../_shared/email-say.ts';
+import { EXERCISES } from '../_shared/exerciseCatalogue.ts';
 import type { Week, WeekDay } from './week.ts';
 
 type Say = (english: string, values?: Values) => string;
@@ -14,6 +15,8 @@ export const BRIEF_HEADINGS = [
   'Since last session',
   'Their days',
   'Points to talk about',
+  'What they want to talk about',
+  'Where to focus',
   'From last session',
   'What helped this week',
   "What's changed",
@@ -91,17 +94,28 @@ Said: "a quote from inTheirWords" | source · date
 Ask: "an open question the therapist could say aloud"
 Give one or two Said lines and one or two Ask lines per point. If nothing was shared, write only "- Point: Nothing shared since you last met" followed by "Why: You could ask how the time has been."
 
-4. From last session
+4. What they want to talk about
+Up to five lines: first everything in clientTopics, then anything they keep coming back to across two or more entries that is not already a topic, shaped exactly:
+- the topic, in their own words or close to them | one to three sentences: where it came up, what they wrote about it, and what they seem to want from talking about it if they said so | where it is from, such as Added to your topics, or Check-in · date
+If there is nothing, write "- They haven't added anything to talk about."
+
+5. Where to focus
+Up to three lines: where you suggest the therapist puts the session's time, each shaped exactly:
+- a short title saying what to work on | two to four sentences: why this, now, from what the client shared, the plan, its goals and what was agreed, and what working on it could look like in the session | Send: id
+Do not repeat a point word for word: a point says what happened, this says what to work on. Offer it as an idea for the therapist to weigh, never an instruction, and never name a diagnosis.
+Send is optional: the id of ONE exercise from exercisesToSend that truly fits, copied exactly. If none clearly fits, if it was already sent (practices), or if the client may be in danger, leave out "| Send:". If there is not enough to go on, write "- Nothing more to suggest this time."
+
+6. From last session
 One line per thing agreed or planned last time, from carriedFromLastNote, earlierSessions, plan and practices, shaped exactly:
 - [status] what was agreed | what happened since, in one to three sentences, with the day and their words where they gave them, what helped or got in the way, and a possible change if one is clear from what they said
 The status is one of: Done, Partly, Not yet, No word (agreed but never mentioned since). If nothing was agreed, write "- Nothing was recorded as agreed last time."
 
-5. What helped this week
+7. What helped this week
 Up to five lines, only things the client themselves said helped (a person, an activity, an exercise, a Moment, a habit), shaped exactly:
 - what helped | what they said about it, in their own words in quotation marks where possible, and when | source · date
 Never list something as helpful because they used it: they must have said it helped. If there is nothing, write "- They didn't say what helped this time."
 
-6. What's changed
+8. What's changed
 Up to three lines, each shaped exactly:
 - [New] sentence   or   - [Harder] sentence   or   - [Easier] sentence
 Something mentioned for the first time, something that has become harder, or something that has eased, compared with earlier entries and earlier notes. If nothing has clearly changed, write "- Nothing has clearly changed since last time."`;
@@ -146,18 +160,36 @@ export function buildFallbackBrief(d: BriefDataset, say: Say = ENGLISH_VOICE.say
     '3. Points to talk about',
     ...points,
     '',
-    '4. From last session',
+    '4. What they want to talk about',
+    ...(d.clientTopics.length ? d.clientTopics.slice(0, 5).map((topic) => `- ${topic.replace(/\s*\|\s*/g, ', ')} | ${say('{{name}} added this as something to talk about.', { name: d.client.name })}`) : ["- They haven't added anything to talk about."]),
+    '',
+    '5. Where to focus',
+    '- Nothing more to suggest this time.',
+    '',
+    '6. From last session',
     ...(agreed.length ? agreed : ['- Nothing was recorded as agreed last time.']),
     '',
-    '5. What helped this week',
+    '7. What helped this week',
     ...(helped.length ? helped : ["- They didn't say what helped this time."]),
     '',
-    "6. What's changed",
+    "8. What's changed",
     '- Nothing has clearly changed since last time.',
     '',
     'Source: saved records only; no AI synthesis.',
   ].join('\n');
 }
 
+/** The exercises the brief may suggest sending, as "id: title". */
+export const exercisesToSend = (): string[] => EXERCISES.flatMap((group) => group.items.map(([id, title]) => `${id}: ${title}`));
+
+/** Takes out any exercise the brief names that does not exist, so a Send button never leads nowhere. */
+export function checkSends(summary: string): string {
+  const known = new Set(EXERCISES.flatMap((group) => group.items.map(([id]) => id)));
+  return summary.replace(/[ \t]*\|[ \t]*Send:[ \t]*([^\n|]*)/gi, (_, raw: string) => {
+    const id = raw.trim().replace(/^["'`]+|["'`.]+$/g, '');
+    return known.has(id) ? ` | Send: ${id}` : '';
+  });
+}
+
 /** The shape stays in English because the app reads it (src/lib/sessionBrief.ts); the therapist reads everything else. */
-export const BRIEF_LANGUAGE_SCOPE = 'Everything the therapist reads is in that language: every sentence, title, reason, question and source name (such as "Check-in", "Journal" or "Your note"). Keep exactly as given, in English: the numbered headings, the words Point:, Why:, Said: and Ask: that start a line, the tags in square brackets, and the fixed sentences used when there is nothing to report. Copy day labels exactly as given. Keep quotes exactly as the client wrote them.';
+export const BRIEF_LANGUAGE_SCOPE = 'Everything the therapist reads is in that language: every sentence, title, reason, question and source name (such as "Check-in", "Journal" or "Your note"). Keep exactly as given, in English: the numbered headings, the words Point:, Why:, Said: and Ask: that start a line, Send: and the exercise id after it, the tags in square brackets, and the fixed sentences used when there is nothing to report. Copy day labels exactly as given. Keep quotes exactly as the client wrote them.';

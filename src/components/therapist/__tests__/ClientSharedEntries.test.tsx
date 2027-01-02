@@ -25,7 +25,7 @@ describe('ClientSharedEntries', () => {
     expect(rpc).toHaveBeenCalledWith('get_client_shared_entries_for_therapist', { p_client_id: 'u1', p_before: null, p_limit: 20 });
     expect(screen.getByText('I messed up the report')).toBeInTheDocument();
     expect(screen.getByText('Before connecting')).toBeInTheDocument();
-    expect(screen.getByText('anxious')).toBeInTheDocument();
+    expect(screen.getByText('Felt: anxious, tired')).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
 
     fireEvent.click(screen.getByRole('button', { name: 'Practices' }));
@@ -36,6 +36,20 @@ describe('ClientSharedEntries', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Writing' }));
     expect(screen.getByText(/The meeting tomorrow/)).toBeInTheDocument();
     expect(screen.getByText(/I keep replaying/)).toBeInTheDocument();
+  });
+
+  it('opens an entry in full, and carries it to the topics or into a note', async () => {
+    rpc.mockResolvedValue({ data: ROWS, error: null });
+    const onAddTopic = vi.fn().mockResolvedValue(true);
+    const onWriteNote = vi.fn();
+    const { container } = render(<ClientSharedEntries clientId="u1" clientName="Jordan" onAddTopic={onAddTopic} onWriteNote={onWriteNote} />);
+    fireEvent.click(await screen.findByRole('button', { name: /Rough Sunday again/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Write a note on this' }));
+    expect(onWriteNote.mock.calls[0][0]).toMatch(/^“Rough Sunday again\.”\nCheck-in, /);
+    fireEvent.click(screen.getByRole('button', { name: 'Add to topics' }));
+    expect(onAddTopic.mock.calls[0][0]).toMatch(/^“Rough Sunday again\.”\nCheck-in, /);
+    expect(await screen.findByRole('button', { name: 'Added to topics' })).toBeDisabled();
+    expect(await axe(container)).toHaveNoViolations();
   });
 
   it('says so when nothing has been shared', async () => {

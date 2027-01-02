@@ -27,6 +27,8 @@ import { useSafetySteps } from '@/hooks/useSafetySteps';
 import { FlagConcernDialog } from './FlagConcernDialog';
 import { ClientTiles } from './ClientTiles';
 import { BriefCard } from './BriefCard';
+import { ClientActions, PartPhoto } from './PartPhoto';
+import { SESSION_TOPICS_CHANGED } from '@/lib/sessionTopics';
 import { ScheduleVideoModal } from '@/components/communication';
 import { useVideoSessions } from '@/hooks/useVideoSessions';
 import { nextSessionLine } from '@/lib/needsYou';
@@ -139,6 +141,8 @@ export function TherapistWorkspace({
   const [chosenTab, setActiveTab] = useState<WorkspaceTab>(initialTab ? toTab(initialTab) : savedTab ?? 'prep');
   // Until the safety steps are switched on, a link to them lands on Notes.
   const activeTab: WorkspaceTab = chosenTab === 'safety' && !safetyOn ? 'clinical' : chosenTab;
+  // An entry they shared, when a note is started from it.
+  const [noteFrom, setNoteFrom] = useState('');
   const [openPlan, setOpenPlan] = useState(false);
   const openSafety = (plan = false) => leave(() => { setDirty(false); setOpenPlan(plan); setActiveTab('safety'); });
   useEffect(() => {
@@ -158,7 +162,7 @@ export function TherapistWorkspace({
   const markDirty = useCallback((next: boolean) => setDirty(next), []);
   const leave = (go: () => void) => { if (dirty && ownPage) setLeaving({ go }); else go(); };
   const guard = useUnsavedChangesGuard(dirty && ownPage, { includeQuery: leavesWorkspace });
-  const back = () => { setDirty(false); setActiveTab(activeTab === 'safety' ? 'clinical' : 'prep'); };
+  const back = () => { setDirty(false); setNoteFrom(''); setActiveTab(activeTab === 'safety' ? 'clinical' : 'prep'); };
   // Back from one of these returns to this person, not out of them.
   useBackOverride(ownPage ? () => leave(back) : null);
   // Each page starts at its top, with the name read out first.
@@ -198,6 +202,7 @@ export function TherapistWorkspace({
   }, [activeClients, selectedClientId]);
 
   const handleClientChange = (clientUserId: string) => {
+    setNoteFrom('');
     setSelectedClientId(clientUserId);
     const client = activeClients.find(c => c.client_user_id === clientUserId);
     setSelectedTCId(client?.therapistClientId || '');
@@ -343,6 +348,15 @@ export function TherapistWorkspace({
   const isExample = !!selectedClient?.is_demo;
   const nextLine = isExample ? null : sessionsLoading || sessionsFailed ? null : nextSessionLine(nextSession?.scheduled_for ?? null, say);
   const clientName = selectedClient?.profile.nickname || say('Client');
+  const photoPart = activeTab === 'shared' || activeTab === 'topics' || activeTab === 'clinical' || activeTab === 'plan' ? activeTab : null;
+  const partTitle = { shared: t('workspace.tabs.sharedShort', 'Shared'), topics: say('Topics'), clinical: t('workspace.tabs.notesShort', 'Notes'), plan: t('workspace.tabs.planShort', 'Plan') };
+  const addTopic = async (text: string) => {
+    if (!user || !selectedTCId) return false;
+    const { error } = await supabase.from('session_agenda_items').insert({ therapist_client_id: selectedTCId, author_user_id: user.id, text, source: 'manual' });
+    if (error) { toast({ title: say("Couldn't save the agenda"), description: say('Please try again.'), variant: 'destructive' }); return false; }
+    window.dispatchEvent(new CustomEvent(SESSION_TOPICS_CHANGED));
+    return true;
+  };
   // Buttons on the photo are white; on the plain pages they keep the usual colours.
   const tone = ownPage ? '' : 'text-white hover:bg-white/15 hover:text-white';
   const safetyRow = (title: string, detail: string, onClick: () => void) => (
@@ -367,7 +381,7 @@ export function TherapistWorkspace({
         <div className={`flex min-h-11 items-center gap-2 ${ownPage ? '' : 'px-5 pt-3 md:px-7 md:pt-5'}`}>
           <SmartBackButton fallback="/therapist" label="" ariaLabel={t('common:actions.back')} size="icon" className={`-ml-2 h-11 w-11 shrink-0 rounded-full ${tone}`} />
           {/* On a part's own page only the name shows, so what they came for is at the top. */}
-          {ownPage && <h1 ref={nameRef} tabIndex={-1} className="min-w-0 truncate font-sans text-[15px] font-normal text-muted-foreground outline-none">{personName}</h1>}
+          {ownPage && !photoPart && <h1 ref={nameRef} tabIndex={-1} className="min-w-0 truncate font-sans text-[15px] font-normal text-muted-foreground outline-none">{personName}</h1>}
           <div className={activeTab === 'safety' ? 'hidden' : 'ml-auto flex shrink-0 items-center gap-1'}>
             {saving && <span className="text-[13px]">{t('workspace.saving')}</span>}
             {activeClients.length > 1 && (
@@ -432,6 +446,7 @@ export function TherapistWorkspace({
             )}
           </div>
         )}
+        {photoPart && <div className="mt-2"><PartPhoto part={photoPart} name={personName} title={partTitle[photoPart]} headingRef={nameRef} /></div>}
       </header>
 
       {isExample ? (
@@ -452,14 +467,21 @@ export function TherapistWorkspace({
       {activeTab === 'prep' && selectedClientId && user && (
         <div className="space-y-4">
           {!selectedClient?.is_external && <OpenSafetyFlags key={`flags-${selectedClientId}`} clientUserId={selectedClientId} />}
+          <ClientActions actions={[
+            { title: say('Write a note'), detail: say('Only you can see this.'), onClick: () => setActiveTab('clinical') },
+            { title: say('Edit the plan'), detail: say('Goals and small steps'), onClick: () => setActiveTab('plan') },
+            selectedClient?.is_external
+              ? { title: say('Add a topic'), detail: say('Topics for next session'), onClick: () => setActiveTab('topics'), disabled: !selectedTCId }
+              : { title: say('Share something'), detail: say('A practice, a read or a check-up'), onClick: () => onAssign?.(selectedClientId), disabled: !onAssign },
+          ]} />
           <BriefCard
+            name={personName}
             brief={savedBrief}
             onOpen={() => { onPrepClientSelect(selectedClientId); setActiveTab('brief'); }}
           />
           <ClientTiles key={`tiles-${selectedClientId}`} clientId={selectedClientId} connectionId={selectedTCId} therapistId={user.id} isExternal={!!selectedClient?.is_external} onOpen={setActiveTab} />
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="outline" className="h-auto min-h-[52px] whitespace-normal rounded-full" onClick={() => selectedTCId && onMessage?.({ therapistClientId: selectedTCId, name: personName })} disabled={!selectedTCId || !onMessage}>{t('workspace.message', 'Message')}</Button>
-            <Button variant="outline" className="h-auto min-h-[52px] whitespace-normal rounded-full" onClick={() => onAssign?.(selectedClientId)} disabled={!onAssign}>{say('Send a practice')}</Button>
+          <div>
+            <Button variant="outline" className="h-auto min-h-[52px] w-full whitespace-normal rounded-full text-[16px]" onClick={() => selectedTCId && onMessage?.({ therapistClientId: selectedTCId, name: personName })} disabled={!selectedTCId || !onMessage}>{t('workspace.message', 'Message')}</Button>
           </div>
         </div>
       )}
@@ -479,6 +501,8 @@ export function TherapistWorkspace({
             sessionPrep={savedBrief}
             isLoading={prepClientId === selectedClientId ? prepLoading : false}
             generatedAt={prepClientId === selectedClientId ? prepGeneratedAt : null}
+            onWriteNote={() => setActiveTab('clinical')}
+            onAddTopic={selectedTCId ? () => setActiveTab('topics') : undefined}
           />
         </div>
       )}
@@ -492,13 +516,21 @@ export function TherapistWorkspace({
                 key={`shared-${selectedClientId}`}
                 clientId={selectedClientId}
                 clientName={selectedClient?.profile.nickname || undefined}
+                onAddTopic={selectedTCId ? addTopic : undefined}
+                onWriteNote={(text) => { setNoteFrom(text); setActiveTab('clinical'); }}
               />
               <ClientCheckups key={`checkups-${selectedClientId}`} clientId={selectedClientId} />
               <ClientHelpAndSteps key={`help-${selectedClientId}`} clientId={selectedClientId} />
             </>
           )}
           <section aria-labelledby="you-shared" className="space-y-3">
-            <h2 id="you-shared" className="px-1 font-display text-[23px] leading-tight text-foreground">{t('workspace.sections.youShared', 'You shared')}</h2>
+            <div className="flex flex-wrap items-end justify-between gap-3 px-1">
+              <div>
+                <h2 id="you-shared" className="font-display text-[26px] leading-tight text-foreground">{t('workspace.sections.youShared', 'You shared')}</h2>
+                <p className="mt-1 text-[15px] text-muted-foreground">{say('What you sent, and how it went.')}</p>
+              </div>
+              {!selectedClient?.is_external && onAssign && <Button className="h-12 rounded-full px-6 text-[16px]" onClick={() => onAssign(selectedClientId)}>{say('Share something')}</Button>}
+            </div>
             <BetweenSessionActivity assignments={clientAssignments} compact />
           </section>
         </div>
@@ -512,7 +544,8 @@ export function TherapistWorkspace({
             therapistId={user.id}
             clientId={selectedClientId}
             clientName={selectedClient?.profile.nickname || undefined}
-            onSave={() => setNotesRefreshTrigger((n) => n + 1)}
+            startWith={noteFrom}
+            onSave={() => { setNoteFrom(''); setNotesRefreshTrigger((n) => n + 1); }}
             onDirtyChange={markDirty}
             canSendPractices={!selectedClient?.is_external}
             onRequestFlagConcern={(draftNote) => {

@@ -55,9 +55,17 @@ export const EXAMPLE_BRIEF: GuideBrief = {
       ask: ['Would it help to talk about Priya today, or keep her for another time?'],
     },
   ],
+  theirs: [
+    { title: 'I feel guilty every time I put myself first', about: 'Alex added this the evening after they turned down the shift. The same feeling is in that day\'s check-in and in the journal, so it matters to them now.', source: from('Added to your topics', 3) },
+    { title: 'How to start a message to Priya', about: 'They have not spoken properly since spring. Alex nearly called and did not know what to say first, so they may want help with the opening words.', source: from('Added to your topics', 1) },
+  ],
+  focus: [
+    { title: 'The guilt after putting themselves first', why: 'It followed the one step that went well, so it could stop Alex doing it again. It fits the goal about keeping the weekend. You could look together at what the guilt says will happen, next to what did happen.', send: 'pleasing-small-no' },
+    { title: 'An end to the working day', why: 'Two things helped this week, writing the worry down and the walk home, and both of them close the day. Choosing one to do on most working days fits the goal about sleep.', send: 'work-switch-off' },
+  ],
   fromLast: [
-    { status: 'Done', agreed: 'Say no to one extra shift', since: 'Done, in person.' },
-    { status: 'Partly', agreed: 'Write tomorrow\'s worries down by nine', since: 'Three evenings out of seven. It helped on two of them.' },
+    { status: 'Done', agreed: 'Say no to one extra shift', since: 'They did it in person. "My voice shook but I said it."' },
+    { status: 'Partly', agreed: 'Write tomorrow\'s worries down by nine', since: 'Three evenings out of seven. It helped on two of them. The evenings they missed were the ones they worked late, so an earlier time might suit better.' },
     { status: 'Not yet', agreed: 'Tell one friend how work has been', since: 'Alex wrote about calling Priya but has not yet.' },
   ],
   helped: [
@@ -131,9 +139,9 @@ export const EXAMPLE_SENT = [
 ];
 
 export const EXAMPLE_TOPICS = [
-  { text: 'I feel guilty every time I put myself first', byClient: true, daysAgo: 3 },
-  { text: 'How to start a message to Priya', byClient: true, daysAgo: 1 },
-  { text: 'What the nights before a deadline have in common', byClient: false, daysAgo: 1 },
+  { text: 'I feel guilty every time I put myself first', byClient: true, daysAgo: 3, about: 'From their journal the same evening: "I know it is one shift. It does not feel like one shift."' },
+  { text: 'How to start a message to Priya', byClient: true, daysAgo: 1, about: 'They have not spoken properly since spring.' },
+  { text: 'What the nights before a deadline have in common', byClient: false, daysAgo: 1, about: 'From their check-in: "Awake at three again, writing emails in my head."' },
 ];
 
 export const EXAMPLE_NOTES = [
@@ -156,8 +164,8 @@ export const EXAMPLE_PLAN = {
   working: 'Worry about work that carries on into the night, and finding it hard to say no.',
   approach: 'Cognitive behavioural therapy, with practice between sessions. Review after session 8.',
   goals: [
-    { text: 'Get through a working week without giving up my weekend', steps: [{ text: 'Say no to one extra shift', done: true }, { text: 'Leave on time twice a week', done: false }] },
-    { text: 'Sleep through the night before a deadline', steps: [{ text: 'Write worries down by nine', done: true }, { text: 'Phone outside the bedroom', done: false }] },
+    { text: 'Get through a working week without giving up my weekend', steps: [{ text: 'Say no to one extra shift', done: true, since: 'Done this week, in person.' }, { text: 'Leave on time twice a week', done: false, since: 'Once so far.' }] },
+    { text: 'Sleep through the night before a deadline', steps: [{ text: 'Write worries down by nine', done: true, since: 'Some evenings. Alex said it helped.' }, { text: 'Phone outside the bedroom', done: false, since: 'Not mentioned yet.' }] },
   ],
 };
 

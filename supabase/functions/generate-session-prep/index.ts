@@ -2,7 +2,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
 import { checkRateLimit, ipPrefixFromRequest } from '../_shared/rate-limit.ts';
 import { verifyJwt } from "../_shared/auth.ts";
 import { requireAiConsent } from "../_shared/ai-consent.ts";
-import { BRIEF_LANGUAGE_SCOPE, BRIEF_SYSTEM_PROMPT, buildFallbackBrief, findHardToSay, type BriefDataset } from "./brief.ts";
+import { BRIEF_LANGUAGE_SCOPE, BRIEF_SYSTEM_PROMPT, buildFallbackBrief, checkSends, exercisesToSend, findHardToSay, type BriefDataset } from "./brief.ts";
 import { buildWeek, checkInWords, exerciseWords, feelingsOf, safeTimeZone, summaryStart } from "./week.ts";
 import { privateClientDetails } from "../_shared/client-private-details.ts";
 import { buildLanguageInstruction, knownLanguage } from "../_shared/language-names.ts";
@@ -332,7 +332,7 @@ Deno.serve(async (req) => {
     const userPrompt = `Write the pre-session brief from this dataset. Everything dated before the last session is background only.${lastCompletedSession ? '' : ' They have not had a session on Theralink yet: the time covered starts with the first thing the client shared. Do not say "since the last session" or "since we last met".'}
 
 Dataset:
-${JSON.stringify({ ...dataset, week: { days: week.days, covered: week.overview } }, null, 2)}`;
+${JSON.stringify({ ...dataset, exercisesToSend: exercisesToSend(), week: { days: week.days, covered: week.overview } }, null, 2)}`;
 
     // Ask the gateway, retrying on a second model when the first returns an
     // empty completion (reasoning models occasionally spend the whole budget).
@@ -368,6 +368,7 @@ ${JSON.stringify({ ...dataset, week: { days: week.days, covered: week.overview }
       }
       summary = buildFallbackBrief(dataset, voiceInLanguage(language).say);
     }
+    summary = checkSends(summary);
 
     await supabase.from('audit_logs').insert({
       table_name: 'therapist_session_prep',

@@ -170,10 +170,10 @@ export function TreatmentPlanEditor({ therapistId, clientId, clientName, onDirty
 
           <PlanGoals therapistId={therapistId} clientId={clientId} />
 
-          <div className="flex min-h-[64px] items-center justify-between gap-4 rounded-[20px] border border-card-border bg-card px-5 py-4">
+          <div className="flex min-h-[64px] items-center justify-between gap-4 rounded-[22px] bg-sage-pale px-5 py-5">
             <span>
               <label htmlFor="tp-share" className="block text-[16px] font-medium text-foreground">{say('Share with {{clientName}}', { clientName })}</label>
-              <span id="tp-share-note" className="mt-0.5 block text-[13.5px] text-muted-foreground">{say('{{clientName}} only sees it when you share it.', { clientName })}</span>
+              <span id="tp-share-note" className="mt-0.5 block text-[13.5px] text-muted-foreground">{plan.shared_with_client ? say('They see it in My therapist. Your notes stay private.') : say('{{clientName}} only sees it when you share it.', { clientName })}</span>
             </span>
             <Switch id="tp-share" aria-describedby="tp-share-note" checked={plan.shared_with_client} disabled={saving === 'share'} onCheckedChange={(v) => void share(v)} />
           </div>

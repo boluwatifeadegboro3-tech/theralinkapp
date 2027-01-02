@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -10,10 +10,10 @@ import { useLoadAttempt } from '@/hooks/useLoadAttempt';
 interface Flag { id: string; reason: string; resolved: boolean; created_at: string }
 
 /** A client's open safety flags. Nothing at all when there are none; says so when they could not be read. */
-export function OpenSafetyFlags({ clientUserId }: { clientUserId: string }) {
+export function OpenSafetyFlags({ clientUserId, whenNone = null }: { clientUserId: string; /** Shown only once they have been read and there are none. */ whenNone?: ReactNode }) {
   const { user } = useAuth();
   const { t } = useTranslation('communication');
-  const [flags, setFlags] = useState<Flag[]>([]);
+  const [flags, setFlags] = useState<Flag[] | null>(null);
   const { failed, setFailed, attempt, retry } = useLoadAttempt();
   const therapistId = user?.id;
 
@@ -24,7 +24,7 @@ export function OpenSafetyFlags({ clientUserId }: { clientUserId: string }) {
       .then(({ data, error }) => {
         if (!live) return;
         setFailed(!!error);
-        setFlags(((data as Flag[] | null) ?? []).filter((f) => !f.resolved));
+        setFlags(error ? null : ((data as Flag[] | null) ?? []).filter((f) => !f.resolved));
       });
     return () => { live = false; };
   }, [therapistId, clientUserId, attempt, setFailed]);
@@ -32,7 +32,8 @@ export function OpenSafetyFlags({ clientUserId }: { clientUserId: string }) {
   if (failed) {
     return <LoadFailed onRetry={retry} className="border-destructive/30" message={t('sessionRoom.briefMissing', 'Some of this could not load, which may include safety flags. Do not read it as all clear.')} />;
   }
-  if (flags.length === 0) return null;
+  if (!flags) return null;
+  if (flags.length === 0) return <>{whenNone}</>;
   return (
     <section aria-labelledby="open-safety-flags" className="rounded-[20px] border border-destructive/30 bg-destructive/5 p-5">
       <h2 id="open-safety-flags" className="flex items-center gap-2 font-sans text-[15px] font-semibold text-destructive">

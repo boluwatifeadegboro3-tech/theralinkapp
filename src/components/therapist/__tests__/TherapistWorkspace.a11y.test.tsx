@@ -108,9 +108,18 @@ describe("TherapistWorkspace accessibility", () => {
     expect(screen.getByText(/No session booked yet/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Message" }));
     expect(onMessage).toHaveBeenCalledWith({ therapistClientId: "tc-1", name: "Jordan" });
-    fireEvent.click(screen.getByRole("button", { name: "Send a practice" }));
+    fireEvent.click(screen.getByRole("button", { name: "Share something A practice, a read or a check-up" }));
     expect(onAssign).toHaveBeenCalledWith("u1");
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it("offers the note, the plan and sharing at the top", async () => {
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Write a note Only you can see this." }));
+    expect(await screen.findByTestId("notes-editor")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Edit the plan Goals and small steps" }));
+    expect(await screen.findByTestId("treatment-plan")).toBeInTheDocument();
   });
 
   it("says so when a part could not be checked, and claims nothing about sessions it could not read", async () => {
@@ -136,7 +145,7 @@ describe("TherapistWorkspace accessibility", () => {
     show();
     fireEvent.click(await screen.findByRole("button", { name: /^Topics/ }));
     expect(await screen.findByTestId("agenda")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 1, name: "Jordan" })).toHaveFocus();
+    expect(screen.getByRole("heading", { level: 1, name: "Topics" })).toHaveFocus();
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     fireEvent.click(await screen.findByRole("button", { name: /^Shared/ }));
     expect(await screen.findByRole("heading", { name: "You shared" })).toBeInTheDocument();

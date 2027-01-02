@@ -16,11 +16,13 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/lib/auth';
-import { formatDistanceToNow } from '@/lib/dateFormat';
+import { format, formatDistanceToNow } from '@/lib/dateFormat';
 import type { Client } from './types';
-import { parseGuideBrief, parseSessionBrief } from '@/lib/sessionBrief';
+import { parseGuideBrief, parseSessionBrief, type GuideBrief } from '@/lib/sessionBrief';
 import lakePhoto from '@/assets/auth-forest-lake.webp';
 import { GuideBriefView } from './GuideBriefView';
+import { notifySaveFailed } from '@/lib/notifySaveFailed';
+import { OpenSafetyFlags } from './OpenSafetyFlags';
 import { SessionBriefView } from './SessionBriefView';
 import { useSay } from '@/i18n/plain';
 import { BriefWeek } from './BriefWeek';
@@ -34,6 +36,8 @@ interface SessionPrepTabProps {
   sessionPrep: string | null;
   isLoading: boolean;
   generatedAt?: Date | null;
+  onWriteNote?: () => void;
+  onAddTopic?: () => void;
 }
 
 interface PrepSection {
@@ -145,6 +149,8 @@ export function SessionPrepTab({
   sessionPrep,
   isLoading,
   generatedAt,
+  onWriteNote,
+  onAddTopic,
 }: SessionPrepTabProps) {
   const say = useSay();
   const { t } = useTranslation('therapist');
@@ -152,6 +158,7 @@ export function SessionPrepTab({
   const { user } = useAuth();
   const [copied, setCopied] = useState(false);
   const [savingToNotes, setSavingToNotes] = useState(false);
+  const [printing, setPrinting] = useState(false);
 
   // Thera's hand-over (current shape); briefs saved earlier keep their own layout.
   const guide = parseGuideBrief(sessionPrep);
@@ -168,6 +175,36 @@ export function SessionPrepTab({
     setTimeout(() => setCopied(false), 2000);
     toast({ title: t('sessionPrep.copied') });
   }, [sessionPrep, t, toast]);
+
+  /** A file, never a print window, which phones block without saying so. */
+  const saveFile = async (b: GuideBrief) => {
+    setPrinting(true);
+    try {
+      const { saveSummaryPdf } = await import('@/lib/summaryPdf');
+      const list = (items: (string | null | undefined)[]) => items.filter((x): x is string => !!x?.trim());
+      const day = format(generatedAt ?? new Date(), 'd MMMM yyyy');
+      await saveSummaryPdf({
+        title: `${t('sessionPrep.titleBeforeSession', 'Before the session')}: ${clientName}`,
+        note: day,
+        rtl: document.documentElement.dir === 'rtl',
+        file: `theralink-brief-${format(generatedAt ?? new Date(), 'yyyy-MM-dd')}.pdf`,
+        parts: [
+          { heading: say('How their time has been'), lines: list([b.since]) },
+          { heading: say('Day by day'), lines: list((b.days ?? []).map((d) => `${d.day}: ${d.text}${d.felt ? ` (${d.felt})` : ''}`)) },
+          { heading: say('What to talk about'), lines: b.points.flatMap((p, i) => list([`${i + 1}. ${p.title}`, p.why, ...p.said.map((q) => `“${q.text}” ${q.source}`), ...p.ask.map((q) => `${t('guideBrief.youCouldAsk', 'You could ask')}: “${q}”`)])) },
+          { heading: say('What {{name}} wants to talk about', { name: clientName }), lines: (b.theirs ?? []).flatMap((x) => list([x.title, x.about])) },
+          { heading: say('Where Theralink suggests you focus'), lines: (b.focus ?? []).flatMap((x) => list([x.title, x.why])) },
+          { heading: t('guideBrief.fromLast', 'From last session'), lines: b.fromLast.flatMap((x) => list([x.agreed, x.since])) },
+          { heading: say('What helped'), lines: b.helped.map((h) => list([h.what, h.said]).join('. ')) },
+          { heading: t('guideBrief.changed', "What's changed"), lines: b.changed.map((c) => c.text) },
+        ].filter((part) => part.lines.length > 0),
+      });
+    } catch {
+      notifySaveFailed();
+    } finally {
+      setPrinting(false);
+    }
+  };
 
   const handleSaveToNotes = useCallback(async () => {
     if (!sessionPrep || !user || !selectedClientId) return;
@@ -298,7 +335,24 @@ export function SessionPrepTab({
 
               {selectedClient?.client_user_id && !guide?.days?.length && <BriefWeek key={selectedClient.client_user_id} clientId={selectedClient.client_user_id} />}
               {guide ? (
-                <GuideBriefView brief={guide} clientId={selectedClient?.client_user_id ?? null} clientName={clientName} />
+                <GuideBriefView
+                  brief={guide}
+                  clientId={selectedClient?.is_external ? null : selectedClient?.client_user_id ?? null}
+                  clientName={clientName}
+                  sendTo={user && selectedClient?.client_user_id && !selectedClient.is_external ? { therapistId: user.id, clientId: selectedClient.client_user_id, name: clientName } : undefined}
+                  safety={selectedClient?.client_user_id && !selectedClient.is_external ? (
+                    <OpenSafetyFlags
+                      clientUserId={selectedClient.client_user_id}
+                      whenNone={<p className="rounded-[18px] bg-sage-pale px-5 py-4 text-[16px] leading-relaxed text-foreground">{say('No open safety flags. This is not an all clear: ask as you normally would.')}</p>}
+                    />
+                  ) : undefined}
+                >
+                  <div className="flex flex-wrap gap-3">
+                    {onWriteNote && <Button className="h-[52px] rounded-full px-7 text-[16px]" onClick={onWriteNote}>{say('Write a note')}</Button>}
+                    {onAddTopic && <Button variant="outline" className="h-[52px] rounded-full px-7 text-[16px]" onClick={onAddTopic}>{say('Add a topic')}</Button>}
+                    <Button variant="outline" className="h-[52px] rounded-full px-7 text-[16px]" disabled={printing} onClick={() => void saveFile(guide)}>{printing ? say('Saving…') : say('Save as PDF')}</Button>
+                  </div>
+                </GuideBriefView>
               ) : brief ? (
                 <SessionBriefView brief={brief} clientId={selectedClientId} />
               ) : parsedSections.length > 0 ? (

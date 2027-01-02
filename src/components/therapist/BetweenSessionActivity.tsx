@@ -75,9 +75,9 @@ export function BetweenSessionActivity({ assignments, compact = false }: Between
 
               return (
                 <div key={a.id} className="px-4 py-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex-1 min-w-0">
-                    <p className={compact ? 'truncate text-[15px] font-medium' : 'text-sm font-medium truncate'}>{a.title}</p>
+                <div className={compact ? 'flex flex-wrap items-center gap-x-3 gap-y-2.5' : 'flex items-center gap-3'}>
+                  <div className={compact ? 'min-w-0 flex-1 basis-60' : 'min-w-0 flex-1'}>
+                    <p className={compact ? 'break-words text-[16px] font-semibold leading-snug text-foreground' : 'text-sm font-medium truncate'}>{a.title}</p>
                     <p className="text-[13px] text-muted-foreground">
                       {!compact && a.client?.nickname ? `${a.client.nickname} · ` : ''}{t('betweenSessionActivity.sentOn', 'Sent {{date}}', { date: format(new Date(a.created_at), 'd MMM yyyy') })}
                     </p>

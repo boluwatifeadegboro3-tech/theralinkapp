@@ -23,7 +23,7 @@ export function ClientCheckups({ clientId }: { clientId: string }) {
 
   return (
     <section aria-labelledby="checkups-title" className="space-y-3">
-      <h2 id="checkups-title" className="px-1 font-display text-[23px] leading-tight text-foreground">{say('Check-up results')}</h2>
+      <h2 id="checkups-title" className="px-1 font-display text-[26px] leading-tight text-foreground">{say('Check-up results')}</h2>
       {failed ? <LoadFailed onRetry={() => void refetch()} />
         : loading ? <div className="flex justify-center py-5"><BrandLoader /></div>
         : groups.length === 0 ? <p className="px-1 text-[15px] text-muted-foreground">{say('None shared yet')}</p>
@@ -42,6 +42,11 @@ export function ClientCheckups({ clientId }: { clientId: string }) {
                       <span className="mt-0.5 block text-[14.5px] text-muted-foreground">
                         {say('{{score}} of {{max}}', { score: latest.total_score, max: info.maxScore })}, {getSeverityLabel(t, latest.severity, type === 'who5')}. {format(new Date(latest.created_at), 'd MMM yyyy')}
                       </span>
+                      {results[1] && (
+                        <span className="mt-0.5 block text-[14.5px] text-muted-foreground">
+                          {say('Before that')}: {say('{{score}} of {{max}}', { score: results[1].total_score, max: info.maxScore })}, {getSeverityLabel(t, results[1].severity, type === 'who5')}. {format(new Date(results[1].created_at), 'd MMM yyyy')}
+                        </span>
+                      )}
                       {/* Said before opening: a low total must never hide this answer. */}
                       {reportsSelfHarm(type, latest.responses) && (
                         <span className="mt-1 block text-[14.5px] font-semibold text-destructive">{say('Reported thoughts of death or of hurting themselves')}</span>
