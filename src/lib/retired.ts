@@ -24,6 +24,8 @@ export const MERGED_READS: Record<string, string> = {
   'future-anxiety': 'how-to-stop-worrying',
   'worry-vs-problem-solving': 'how-to-stop-worrying',
   'wellbeing-anxiety-fear-worry-and-uncertainty': 'how-to-stop-worrying',
+  'wellbeing-low-mood': 'depression',
+  'wellbeing-low-mood-sadness-emptiness-and-numbness': 'why-do-i-feel-numb',
   'how-to-get-motivated-when-depressed': 'low-mood-action',
   'wellbeing-sleep-rest': 'sleep',
   'wellbeing-sleep-rest-difficulty-falling-asleep': 'sleep',

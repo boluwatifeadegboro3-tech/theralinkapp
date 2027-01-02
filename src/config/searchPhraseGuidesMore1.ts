@@ -77,28 +77,6 @@ export const SEARCH_PHRASE_GUIDES_1: LibraryGuide[] = [
     ],
   },
   {
-    id: 'why-do-i-cry-so-easily',
-    category: 'emotions',
-    title: 'Why do I cry so easily?',
-    summary: 'Crying easily is common and usually not a weakness. What can make tears come quickly, and what to do when they come at the wrong time.',
-    minutes: 5,
-    references: ['Vingerhoets, A. (2013). Why Only Humans Weep. Oxford University Press.', 'Aron, E. N. (1996). The Highly Sensitive Person. Broadway Books.'],
-    tryIt: { label: 'Try the "I feel tearful" Moment', to: '/moments/tearful' },
-    sections: [
-      { heading: 'Crying is a normal signal', body: 'Tears are one way the body releases built-up feeling and signals to others that we need care. Some people cry more easily than others by temperament, and that is not a flaw.' },
-      { heading: 'Things that make tears come faster', body: '- Tiredness and not enough sleep.\n- Stress that has been building for a while.\n- Hormonal changes, including the menstrual cycle, pregnancy and menopause.\n- Grief, even from a while ago.\n- Low mood or depression.\n- Being someone who feels things strongly.' },
-      { heading: 'When tears come at the wrong time', body: '- Press your tongue to the roof of your mouth and look slightly upwards.\n- Name three things you can see in the room, to bring your attention outward.\n- Say "Give me a moment" and step out if you can. That is allowed.\n- Have a glass of water.' },
-      { heading: 'Listen to what they are telling you', body: 'If you are crying more than usual, ask what has changed. Is something hurting that you have not had time to feel? Is something too much right now?' },
-      { heading: 'A small step for today', body: 'Find ten minutes alone to write what might be behind the tears lately. Let them come if they want to.' },
-      { heading: 'When to look for more support', body: `If you are crying most days, feel hopeless, or tears come with low mood that will not lift, talk to a GP, doctor or therapist. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'Is crying easily a sign of depression?', a: 'It can be one sign, especially with low mood, loss of interest and poor sleep. On its own it is often linked to tiredness, stress, hormones or temperament.' },
-      { q: 'How can I stop crying at work?', a: 'Pressing your tongue to the roof of your mouth, naming things you can see, and stepping out for a moment can help. Afterwards, look at what is building up.' },
-      { q: 'Is it healthy to cry?', a: 'Yes. Crying is a normal way to release feeling, and many people feel calmer afterwards.' },
-    ],
-  },
-  {
     id: 'how-to-deal-with-a-difficult-boss',
     category: 'work-and-money',
     title: 'How to deal with a difficult boss',

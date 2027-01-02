@@ -31,28 +31,6 @@ export const SEARCH_PHRASE_GUIDES_2: LibraryGuide[] = [
     ],
   },
   {
-    id: 'why-do-i-feel-numb',
-    category: 'emotions',
-    title: 'Why do I feel numb?',
-    summary: 'Feeling flat, empty or cut off is a common response to stress, exhaustion or pain. What it can mean and gentle ways to reconnect.',
-    minutes: 6,
-    references: ['Mind. Dissociation and depersonalisation. https://www.mind.org.uk', 'van der Kolk, B. (2014). The Body Keeps the Score. Viking.'],
-    tryIt: { label: 'Try the "I feel numb" Moment', to: '/moments/numb' },
-    sections: [
-      { heading: 'Numbness is a protective response', body: 'When stress, grief or pain has been too much for too long, the mind can turn the volume down on all feelings. It can be a way of coping. It can also have a medical cause, so tell a doctor if it lasts.' },
-      { heading: 'What can cause it', body: '- Long periods of stress or burnout.\n- Grief or a shock.\n- Depression, which often feels more empty than sad.\n- Past difficult experiences that are being stirred up.\n- Some medicines, including some antidepressants.\n- Not enough sleep.' },
-      { heading: 'Gentle ways to reconnect', body: '- Use your senses: hold something cold, eat something with a strong taste, step outside.\n- Move your body a little: a short walk, stretching.\n- Notice any small preference, like which song or which mug, and follow it.\n- Spend time with someone safe, even without talking.' },
-      { heading: 'Do not force big feelings', body: 'Trying hard to feel something often makes numbness stronger. Small, ordinary moments of noticing are enough. Feelings usually return gradually as the pressure eases.' },
-      { heading: 'A small step for today', body: 'Do one thing with a strong sensation, like a hot shower or cold water on your hands, and notice it for one minute.' },
-      { heading: 'When to look for more support', body: `If numbness lasts more than two weeks, comes with low mood or no interest in anything, or you feel unreal or detached from yourself, talk to a GP, doctor or therapist. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'Is feeling numb a sign of depression?', a: 'It can be. Depression often feels empty or flat rather than sad. If it lasts more than two weeks, talk to a doctor.' },
-      { q: 'Can stress make you feel numb?', a: 'Yes. Long periods of stress or exhaustion can cause the mind to dampen all feelings as a way of coping.' },
-      { q: 'Can antidepressants make you feel numb?', a: 'Some people experience emotional blunting on certain antidepressants. Do not stop them suddenly. Talk to the prescriber about options.' },
-    ],
-  },
-  {
     id: 'how-to-stop-feeling-jealous',
     category: 'emotions',
     title: 'How to stop feeling jealous',

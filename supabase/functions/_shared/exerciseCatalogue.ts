@@ -27,7 +27,7 @@ export const EXERCISES: { label: string; items: [id: string, title: string, minu
     ["trauma-tell-someone","Telling someone, as much as you want",6],
   ] },
   { label: "Low mood", items: [
-    ["mood-activity-plan","Plan one lifting activity a day",7],
+    ["mood-activity-plan","Plan a few small things for this week",7],
     ["mood-values-steps","Small steps toward what matters",8],
     ["mood-rumination-switch","From brooding to doing",6],
     ["mood-evidence-hope","Evidence against hopelessness",8],

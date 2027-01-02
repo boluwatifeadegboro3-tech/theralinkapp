@@ -13864,12 +13864,12 @@
         "title": "Understand: Numbness is rarely empty",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13881,16 +13881,16 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -13898,16 +13898,16 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -13915,8 +13915,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
@@ -13927,8 +13927,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       }
@@ -13947,16 +13947,16 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "depression",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -13968,16 +13968,16 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -13989,8 +13989,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14018,8 +14018,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14038,16 +14038,16 @@
         "title": "Understand: Small inputs, slowly",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14071,8 +14071,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -14084,8 +14084,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
@@ -14113,8 +14113,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       }
@@ -14129,16 +14129,16 @@
         "title": "Your brain's brilliant defence mechanism",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -14146,8 +14146,8 @@
         "title": "The spectrum of 'freeze' responses",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14163,8 +14163,8 @@
         "title": "When emotions are too much, or not enough",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14199,8 +14199,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -14208,8 +14208,8 @@
         "title": "Titration: Small doses for big shifts",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14220,8 +14220,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -14237,8 +14237,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       }
@@ -14253,8 +14253,8 @@
         "title": "Anchoring in the present moment",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14270,16 +14270,16 @@
         "title": "Movement to shift stagnant energy",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "depression",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -14291,12 +14291,12 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
@@ -20380,23 +20380,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "movement-and-mood",
@@ -20409,19 +20409,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -20429,20 +20429,20 @@
         "title": "Why Low Mood Makes Everything Feel Pointless",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -20451,19 +20451,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -20471,12 +20471,12 @@
         "title": "The Difference Between Sadness and Depression",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
@@ -20492,20 +20492,20 @@
         "title": "Why Recovery Is Not Linear",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -20513,16 +20513,16 @@
         "title": "Low Mood Is Workable",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
@@ -20530,7 +20530,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       }
@@ -20546,23 +20546,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -20571,23 +20571,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -20595,16 +20595,16 @@
         "title": "Stopping the Self-Blame Cycle",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "low-mood-action",
+            "sectionIndex": 2
           },
           {
             "guideId": "low-mood-action",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 0
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -20617,19 +20617,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "movement-and-mood",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "movement-and-mood",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -20637,24 +20637,24 @@
         "title": "Energy Accounting",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "movement-and-mood",
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
             "sectionIndex": 2
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "movement-and-mood",
+            "sectionIndex": 5
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "low-mood-action",
+            "sectionIndex": 7
           }
         ]
       },
@@ -20663,15 +20663,15 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -20684,23 +20684,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           }
         ]
       }
@@ -20715,16 +20715,16 @@
         "title": "Why Big Goals Backfire",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "depression",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -20732,16 +20732,16 @@
         "title": "What Micro-Actions Actually Do",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
           },
           {
-            "guideId": "low-mood-action",
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "low-mood-action",
+            "sectionIndex": 4
           }
         ]
       },
@@ -20749,20 +20749,20 @@
         "title": "Consistency Over Impact",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -20774,16 +20774,16 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -20791,8 +20791,8 @@
         "title": "Reducing Tasks to Single Steps",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -20800,11 +20800,11 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -20813,19 +20813,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 8
           },
           {
             "guideId": "movement-and-mood",
             "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 4
+            "guideId": "depression",
+            "sectionIndex": 2
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -20833,7 +20833,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -20846,15 +20846,15 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       }
@@ -20869,20 +20869,20 @@
         "title": "Why Routines Matter in Low Mood",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           }
         ]
       },
@@ -20890,20 +20890,20 @@
         "title": "Keeping Routines Extremely Simple",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "movement-and-mood",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "depression",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "movement-and-mood",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -20915,16 +20915,16 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -20933,23 +20933,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "low-mood-action",
             "sectionIndex": 2
           },
           {
-            "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "movement-and-mood",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "low-mood-action",
+            "sectionIndex": 1
           }
         ]
       },
@@ -20958,19 +20958,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -20979,19 +20979,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -21003,8 +21003,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21023,12 +21023,12 @@
         "title": "Why Movement Helps Low Mood",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "movement-and-mood",
@@ -21039,8 +21039,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -21048,16 +21048,16 @@
         "title": "Removing Performance from Movement",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "movement-and-mood",
@@ -21065,7 +21065,7 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -21074,23 +21074,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 8
           },
           {
             "guideId": "movement-and-mood",
             "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "depression",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "depression",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
             "sectionIndex": 4
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
           }
         ]
       },
@@ -21098,16 +21098,16 @@
         "title": "Starting Where You Are",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
@@ -21120,19 +21120,19 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           }
         ]
       },
@@ -21140,20 +21140,20 @@
         "title": "Movement Options for Very Low Energy",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21166,19 +21166,19 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       }
@@ -21193,20 +21193,20 @@
         "title": "Why Isolation Increases Low Mood",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "low-mood-action",
+            "sectionIndex": 4
           }
         ]
       },
@@ -21214,20 +21214,20 @@
         "title": "Low-Pressure Connection Counts",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -21240,15 +21240,15 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21264,16 +21264,16 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           }
         ]
       },
@@ -21281,16 +21281,16 @@
         "title": "Who Feels Safe",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-professional-help",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -21298,16 +21298,16 @@
         "title": "Gradual Re-engagement",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -21315,12 +21315,12 @@
         "title": "Connection Without Disclosure",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21340,23 +21340,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -21369,19 +21369,19 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -21393,12 +21393,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21419,19 +21419,19 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "low-mood-action",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "movement-and-mood",
+            "sectionIndex": 6
           },
           {
             "guideId": "low-mood-action",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "movement-and-mood",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 1
           }
         ]
       },
@@ -21439,20 +21439,20 @@
         "title": "Celebrating Effort, Not Just Results",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -21461,23 +21461,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -21486,7 +21486,7 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21494,15 +21494,15 @@
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       }
@@ -21517,16 +21517,16 @@
         "title": "Reaching Out Is a Skill, Not Failure",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
@@ -21538,12 +21538,12 @@
         "title": "Signs Extra Support Is Needed",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 4
+            "guideId": "depression",
+            "sectionIndex": 2
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 8
           },
           {
             "guideId": "movement-and-mood",
@@ -21554,8 +21554,8 @@
             "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -21563,12 +21563,12 @@
         "title": "You Do Not Have to Do This Alone",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21584,12 +21584,12 @@
             "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 4
+            "guideId": "depression",
+            "sectionIndex": 2
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 4
+            "sectionIndex": 8
           },
           {
             "guideId": "movement-and-mood",
@@ -21605,20 +21605,20 @@
         "title": "What to Say When Reaching Out",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "low-mood-action",
+            "guideId": "depression",
             "sectionIndex": 1
           },
           {
-            "guideId": "movement-and-mood",
+            "guideId": "low-mood-action",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "movement-and-mood",
+            "sectionIndex": 5
           }
         ]
       },
@@ -21634,8 +21634,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -21643,20 +21643,20 @@
         "title": "Continuing After Reaching Out",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       }
@@ -21671,8 +21671,8 @@
         "title": "Understand: When the floor falls out",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21692,12 +21692,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -21705,20 +21705,20 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "depression",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -21727,11 +21727,11 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "movement-and-mood",
@@ -21742,8 +21742,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       }
@@ -21759,19 +21759,19 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
-          },
-          {
             "guideId": "low-mood-action",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       },
@@ -21780,19 +21780,19 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-professional-help",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -21801,19 +21801,19 @@
         "readings": [
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -21822,11 +21822,11 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "movement-and-mood",
@@ -21834,7 +21834,7 @@
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -21853,16 +21853,16 @@
         "title": "Understand: The one-degree rule",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -21874,12 +21874,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -21887,20 +21887,20 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -21909,11 +21909,11 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "movement-and-mood",
@@ -21924,8 +21924,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       }
@@ -21941,19 +21941,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 2
+            "sectionIndex": 5
           }
         ]
       },
@@ -21965,12 +21965,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -21979,19 +21979,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "depression",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -22000,11 +22000,11 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "movement-and-mood",
@@ -22027,20 +22027,20 @@
         "title": "Understand: The morning is the hardest",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -22052,12 +22052,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -22065,20 +22065,20 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "depression",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -22087,11 +22087,11 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "movement-and-mood",
@@ -22102,8 +22102,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       }
@@ -22118,16 +22118,16 @@
         "title": "Understand: Connection without the energy for connection",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-professional-help",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -22135,20 +22135,20 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           }
         ]
       },
@@ -22156,20 +22156,20 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "low-mood-action",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -22178,23 +22178,23 @@
         "readings": [
           {
             "guideId": "low-mood-action",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "movement-and-mood",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
             "sectionIndex": 2
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-low-mood",
             "sectionIndex": 1
           },
           {
-            "guideId": "movement-and-mood",
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
           }
         ]
       }
@@ -22209,20 +22209,20 @@
         "title": "Understand: The thing you used to love",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
-          },
-          {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -22234,12 +22234,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -22247,20 +22247,20 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "depression",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -22269,11 +22269,11 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "movement-and-mood",
@@ -22284,8 +22284,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       }
@@ -22300,20 +22300,20 @@
         "title": "Understand: Recovery isn't linear",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           }
         ]
       },
@@ -22321,16 +22321,16 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -22338,20 +22338,20 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-low-mood",
+            "guideId": "depression",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           }
         ]
       },
@@ -22360,19 +22360,19 @@
         "readings": [
           {
             "guideId": "low-mood-action",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "movement-and-mood",
-            "sectionIndex": 3
+            "sectionIndex": 6
           },
           {
             "guideId": "movement-and-mood",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-professional-help",
@@ -32824,12 +32824,12 @@
         "title": "Understand: Meaning is built, not found",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-meaning-existential",
@@ -32845,12 +32845,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -32858,8 +32858,8 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-meaning-existential",
@@ -32903,12 +32903,12 @@
         "title": "Understand: Start with the body",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-meaning-existential",
@@ -32924,12 +32924,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -32937,8 +32937,8 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-meaning-existential",
@@ -32982,12 +32982,12 @@
         "title": "Understand: One small thing that mattered yesterday",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 1
+            "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-meaning-existential",
@@ -33003,12 +33003,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -33016,8 +33016,8 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           },
           {
             "guideId": "wellbeing-meaning-existential",
@@ -33069,8 +33069,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -33086,8 +33086,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 0
+            "guideId": "depression",
+            "sectionIndex": 1
           }
         ]
       },
@@ -33131,8 +33131,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -33152,8 +33152,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -33173,8 +33173,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       }
@@ -33201,8 +33201,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -33222,8 +33222,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 2
+            "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
+            "sectionIndex": 1
           }
         ]
       },
@@ -33243,8 +33243,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-low-mood",
-            "sectionIndex": 3
+            "guideId": "wellbeing-low-mood-hopelessness-and-feeling-like-a-burden",
+            "sectionIndex": 4
           }
         ]
       }

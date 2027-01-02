@@ -82,37 +82,6 @@ He still gets the loops. He says that they are shorter now, because he recognise
 "Overthinkers are just careful people." Care leads to a decision. Loops tend to put it off.`,
     'Querstret, D. & Cropley, M. (2013). Assessing treatments used to reduce rumination and/or worry: a systematic review. Clinical Psychology Review, 33(8), 996 to 1009.',
   ),
-  'wellbeing-low-mood': topicDepth(
-    `- Heavy, flat or empty, and not always sad
-- Things you used to like feel like tasks
-- Sleeping too much or too little, and waking up tired
-- Being short with people, and then guilty about it
-- Slow thinking, and trouble with small decisions
-- A voice that says you are a burden, or that it will always be like this
-
-Low mood passes for many people. If it has been there most of the day, on most days, for two weeks or more, it is worth speaking to a doctor.`,
-    `One of the simplest treatments is called behavioural activation. It helps people to plan and do small activities that matter to them, before they feel like doing them. A review of 26 randomised trials with 1,524 people found that it eased depression compared with control conditions. The authors noted that many of the studies were of low quality and had short follow-up, so it is promising and not a promise.
-
-The idea underneath it is useful for anyone: when mood drops, we do less, and doing less gives mood fewer reasons to rise.`,
-    `Lower the bar, and then lower it again. Not "tidy the kitchen" but "wash one cup".
-
-Plan by the clock and not by the feeling. "At eleven I will stand outside for five minutes." Go even if you do not want to.
-
-Mix three kinds of thing: something that needs doing, something that connects you with a person, and something that once gave you pleasure.
-
-Write down how it was. Low mood is a poor forecaster. Many people find that things were slightly better than they had expected.
-
-Tell one person. "I have been low for a while. You do not need to fix it. I wanted you to know."`,
-    `Marcus, 45, had stopped going to football on Tuesdays. He told his friends that his knee was bad. On Tuesday evenings he lay on the bed with his coat on.
-
-His doctor asked what he would do if he only had to manage ten minutes. He said that he could stand by the pitch. He went, said almost nothing, and left at half-time. He went again the next week. It was some months, and some therapy, before he played. He says that the turning point was allowing himself to be bad at it.`,
-    `"You need a reason to be depressed." Sometimes there is one, and sometimes there is not. It is real in both cases.
-
-"Being grateful will fix it." You can be grateful and unwell at the same time.
-
-"If I was really ill, I could not go to work." Many people hold up the outside for a long time while the inside goes dark.`,
-    'Ekers, D. et al. (2014). Behavioural activation for depression: an update of meta-analysis of effectiveness and sub group analysis. PLoS ONE, 9(6), e100100.',
-  ),
   'wellbeing-stress-overwhelm': topicDepth(
     `- Everything feels equally urgent
 - You begin five things and finish none

@@ -363,7 +363,7 @@ export const GROUPS_A: ExerciseGroup[] = [
     exercises: [
       {
         id: 'mood-activity-plan',
-        title: 'Plan one lifting activity a day',
+        title: 'Plan a few small things for this week',
         summary: 'Schedule small things that bring pleasure or a sense of achievement.',
         time: '7 min',
         basis: 'Behavioural activation (Martell, Jacobson)',

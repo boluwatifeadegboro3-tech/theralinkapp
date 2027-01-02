@@ -1,5 +1,6 @@
 import type { LibraryGuide, LibraryGuideCategory } from './libraryGuides';
 import { MERGED_READS } from '../lib/retired';
+import { LOW_MOOD_READS } from './lowMoodReads';
 import TOPIC_DETAILS from './wellbeingTopicDetails.json';
 
 type TopicDetail = { references?: string[]; summary: string; sections: { heading: string; body: string }[] };
@@ -1040,8 +1041,11 @@ function snippet(body: string, max = 158): string {
  * (/library/wellbeing-<area>-<topic>), so each specific experience can be found
  * by search on its own. Not listed in Library browsing; area reads remain the hub.
  */
+/** Topics whose full read lives in a set of its own. */
+const HAS_OWN_READ = new Set(LOW_MOOD_READS.map((guide) => guide.id));
+
 export const WELLBEING_TOPIC_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.flatMap(area =>
-  area.topics.filter(topic => !MERGED_READS[`wellbeing-${area.id}-${slug(topic.title)}`]).map(topic => {
+  area.topics.filter(topic => !MERGED_READS[`wellbeing-${area.id}-${slug(topic.title)}`] && !HAS_OWN_READ.has(`wellbeing-${area.id}-${slug(topic.title)}`)).map(topic => {
     const id = `wellbeing-${area.id}-${slug(topic.title)}`;
     const detail = DETAILS[id];
     const sections = [

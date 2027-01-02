@@ -50,7 +50,7 @@ const MODULE_READINGS: Record<string, string> = {
   'Understanding Emotions': 'wellbeing-emotional-regulation',
   'Recognizing Burnout Signs': 'burnout-rest',
   'Understanding Self-Worth': 'wellbeing-self-worth',
-  'Understanding Low Mood': 'wellbeing-low-mood',
+  'Understanding Low Mood': 'depression',
   'Understanding the Thought Loop': 'wellbeing-thought-patterns',
   'Understanding Loneliness': 'wellbeing-loneliness-connection',
   'Understanding Transitions': 'wellbeing-life-transitions',
