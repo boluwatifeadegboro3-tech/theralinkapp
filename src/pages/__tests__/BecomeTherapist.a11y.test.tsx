@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { axe } from 'jest-axe';
 
@@ -17,6 +17,9 @@ describe('BecomeTherapist', () => {
     expect(screen.getAllByRole('button', { name: /start your application/i }).length).toBe(2);
     expect(screen.getByText('Walk in prepared')).toBeInTheDocument();
     expect(screen.getByText('£0')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Is it really free for my clients?' }));
+    expect(screen.getByRole('link', { name: /therapist pricing/ })).toHaveAttribute('href', '/#pricing');
+    expect(document.querySelector('script[data-faq-ld]')?.textContent).not.toMatch(/<\/?(privacy|pricing|help)>/);
     expect(await axe(container)).toHaveNoViolations();
   });
 });

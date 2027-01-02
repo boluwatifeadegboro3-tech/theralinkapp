@@ -1,4 +1,4 @@
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -6,16 +6,12 @@ import { LazySection } from '@/components/LazySection';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { ClientLanding } from '@/components/landing/client/ClientLanding';
 import { TherapistLanding } from '@/components/landing/therapist/TherapistLanding';
-
-
-
 import { useTranslation } from 'react-i18next';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 import { tapStyle, tapScaleClass } from '@/components/landing/microInteractions';
 
 const Footer = lazyWithRetry(() => import('@/components/Footer').then(m => ({ default: m.Footer })), { firstScreenTextOnly: true });
-const LandingFAQ = lazyWithRetry(() => import('@/components/landing/LandingFAQ').then(m => ({ default: m.LandingFAQ })), { firstScreenTextOnly: true });
 
 const REFERRAL_CODE_KEY = 'theralink_referral_code';
 

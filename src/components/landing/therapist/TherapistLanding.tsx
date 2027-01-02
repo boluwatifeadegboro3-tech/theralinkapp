@@ -67,7 +67,7 @@ export function TherapistLanding({ onAudienceChange }: { onAudienceChange: (a: A
               {t('therapistLanding.subtitleShort', 'Notes, video sessions and payments in one place, with a short brief on each client before you meet.')}
             </p>
             <div style={{ '--i': 3 } as CSSProperties} className="tl-rise-in mt-7 flex flex-col gap-3 sm:flex-row">
-              <Link to="/therapist/onboarding" onClick={setIntent} className="inline-flex h-[54px] items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-forest hover:bg-white/90">
+              <Link to="/therapist/onboarding" onClick={setIntent} className="inline-flex h-[54px] items-center justify-center rounded-full bg-white px-7 text-base font-semibold text-[#1f4736] hover:bg-white/90">
                 {t('therapistLanding.create', 'Create free account')}
               </Link>
               <a href="#how-it-works" className="inline-flex h-[54px] items-center justify-center rounded-full border border-white/60 px-6 text-base font-semibold text-white hover:bg-white/10">
@@ -99,7 +99,7 @@ export function TherapistLanding({ onAudienceChange }: { onAudienceChange: (a: A
         <WhatTherapistsGet />
 
         <section id="pricing" aria-labelledby="th-landing-price" className="scroll-mt-20 pt-16 md:pt-28">
-          <Heading id="th-landing-price">{t('therapistLanding.priceTitle1', 'Simple pricing.')} <span className="italic font-light text-[#4b7a63]">{t('therapistLanding.priceTitle2', 'Free for your clients.')}</span></Heading>
+          <Heading id="th-landing-price">{t('therapistLanding.priceTitle1', 'Simple pricing.')} <span className="italic font-light text-[#4b7a63] dark:text-sage">{t('therapistLanding.priceTitle2', 'Free for your clients.')}</span></Heading>
           <ul className="tl-reveal mt-8 divide-y divide-border/70 rounded-[22px] border border-border/70 bg-card px-5 md:mt-10 md:grid md:grid-cols-3 md:divide-x md:divide-y-0 md:px-0">
             {plans.map((plan) => (
               <li key={plan.name} className="flex items-center justify-between gap-4 py-5 md:block md:p-8">
@@ -149,7 +149,7 @@ export function TherapistLanding({ onAudienceChange }: { onAudienceChange: (a: A
 
         <section aria-labelledby="th-landing-end" className="tl-reveal my-16 rounded-[28px] bg-forest px-6 py-12 text-center text-forest-foreground md:my-24 md:py-20">
           <h2 id="th-landing-end" className="font-display text-[28px] leading-tight md:text-[34px]">{t('therapistLanding.endTitle1', 'Spend your time on therapy,')} <span className="italic font-light text-white/80">{t('therapistLanding.endTitle2', 'not paperwork.')}</span></h2>
-          <Link to="/therapist/onboarding" onClick={setIntent} className="mx-auto mt-7 flex h-[54px] max-w-[340px] items-center justify-center rounded-full bg-white text-base font-semibold text-forest hover:bg-white/90">
+          <Link to="/therapist/onboarding" onClick={setIntent} className="mx-auto mt-7 flex h-[54px] max-w-[340px] items-center justify-center rounded-full bg-white text-base font-semibold text-[#1f4736] hover:bg-white/90">
             {t('therapistLanding.create', 'Create free account')}
           </Link>
           <p className="mt-4 text-[13.5px] opacity-80">{t('therapistLanding.endNote', 'Free to start · No card')}</p>

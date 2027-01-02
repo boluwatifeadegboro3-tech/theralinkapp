@@ -39,7 +39,7 @@ export function WhatTherapistsGet() {
   return (
     <section id="how-it-works" aria-labelledby="th-landing-get" className="scroll-mt-20 pt-16 md:pt-28">
       <h2 id="th-landing-get" className="tl-reveal font-display text-[36px] leading-[1.1] tracking-tight text-foreground md:text-[48px]">
-        {t('therapistLanding.ready1', 'Walk in prepared.')} <span className="italic font-light text-[#4b7a63]">{t('therapistLanding.ready2', 'Finish on time.')}</span>
+        {t('therapistLanding.ready1', 'Walk in prepared.')} <span className="italic font-light text-[#4b7a63] dark:text-sage">{t('therapistLanding.ready2', 'Finish on time.')}</span>
       </h2>
       <ul className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5">
         <li className={cn(CARD, 'bg-[#dfe9e2]')}>

@@ -155,33 +155,6 @@
     "q6": {
       "question": "Is Theralink a crisis service?",
       "answer": "No. Theralink supports clients between sessions but is not a replacement for therapy or emergency care, and no one monitors what clients write. If a connected client uses crisis language you get a note, but it is not a real-time alert. If you or a client is in crisis, please use <help>local emergency resources</help>."
-    },
-    "client": {
-      "subheading": "Everything you might be wondering before you start.",
-      "q1": {
-        "question": "Do I need to already be in therapy to use Theralink?",
-        "answer": "No. Theralink works whether or not you're currently seeing a therapist. It's a private space to check in with yourself and get support between life's harder moments."
-      },
-      "q2": {
-        "question": "Is it really free?",
-        "answer": "Yes. Everything in Theralink is free, including up to 100 replies a day from Thera, our AI companion. A therapist may charge for their sessions."
-      },
-      "q3": {
-        "question": "Is my information private?",
-        "answer": "Your check-ins and journal entries are encrypted. If you connect a therapist, they see your activity, and you can turn off anything you'd rather keep private. Read our full <privacy>privacy policy</privacy> for details."
-      },
-      "q4": {
-        "question": "Can I connect with my own therapist?",
-        "answer": "If your therapist uses Theralink, you can connect your accounts so they see your check-ins, writing and practices. You can turn off anything you'd rather keep private. If not, you can still use Theralink entirely on your own."
-      },
-      "q5": {
-        "question": "What if I need to talk to someone right now?",
-        "answer": "Theralink isn't a crisis service, and no one monitors it. If you or someone else is in immediate danger, please use <help>local emergency resources</help>. Theralink can help you find them for your country."
-      },
-      "q6": {
-        "question": "Can I delete my data?",
-        "answer": "Yes, at any time from Settings. Read our full <privacy>privacy policy</privacy> for details on how your data is stored and retained."
-      }
     }
   },
   "footer": {
@@ -411,38 +384,11 @@
     "peekVideo": "Video call"
   },
   "therapistLanding": {
-    "pc1Title": "Walk in already knowing",
-    "pc1Body": "Their week, summarised for you. No catch-up needed.",
-    "pc2Title": "Set it once",
-    "pc2Body": "Send a practice. Theralink reminds them, not you.",
-    "f1Title": "One place, not five",
-    "f1Body": "Notes, sessions, messages.",
-    "f2Title": "Be found",
-    "f2Body": "People looking for help can find you.",
-    "f3Title": "Reminders sent for you",
-    "f3Body": "Fewer missed sessions.",
-    "f4Title": "Secure by default",
-    "f4Body": "Encrypted. GDPR-aligned.",
-    "s1Title": "Create your profile",
-    "s1Body": "About 5 minutes.",
-    "s2Title": "Invite your clients",
-    "s2Body": "Send one link. Free for them.",
-    "s3Title": "Walk in prepared",
-    "s3Body": "They check in. You read the summary.",
     "p1": "Encrypted. Never used to train AI.",
     "p2": "AI summarises. It never diagnoses or decides.",
-    "p3": "You see only what clients choose to share.",
     "title1": "Know how their week went,",
     "title2": "before they sit down.",
-    "subtitle": "Your clients check in between sessions. You get a two-minute summary. Nothing extra for you to fill in.",
     "create": "Create free account",
-    "trust1": "Private and secure",
-    "trust2": "Free to start",
-    "trust3": "Worldwide",
-    "get1": "Less admin,",
-    "get2": "not more.",
-    "how1": "Ready in",
-    "how2": "minutes.",
     "trustTitle1": "Your judgement.",
     "trustTitle2": "Our safeguards.",
     "trustLink": "Trust Centre",
@@ -451,6 +397,43 @@
     "orgsBody": "Group practices and clinics.",
     "endTitle1": "Spend your time on therapy,",
     "endTitle2": "not paperwork.",
-    "endNote": "Free to start · No card"
+    "endNote": "Free to start · No card",
+    "say1": "What did we agree last time?",
+    "answer1": "One short page before each session: what you agreed, what has happened since, and what they want to talk about.",
+    "say2": "They said the week was fine.",
+    "answer2": "Clients check in between sessions and choose what you see. You read it in their own words.",
+    "say3": "I'll do my notes tonight.",
+    "answer3": "Write them beside the video call. What you agreed comes back to you before the next session.",
+    "planFree": "Free",
+    "planFreeShort": "Up to 3 clients",
+    "planStarter": "Starter",
+    "perMonth": "a month",
+    "planStarterShort": "Up to 10 clients",
+    "planPro": "Pro",
+    "planProShort": "Unlimited clients",
+    "p3Shared": "You see what clients choose to share, and you're told if someone may be in danger.",
+    "subtitleShort": "Notes, video sessions and payments in one place, with a short brief on each client before you meet.",
+    "licenceCheck": "We check your licence before you see clients.",
+    "talk1": "The work around the work",
+    "talk2": "takes your evenings.",
+    "priceTitle1": "Simple pricing.",
+    "priceTitle2": "Free for your clients.",
+    "priceLink": "See everything in each plan",
+    "ready1": "Walk in prepared.",
+    "ready2": "Finish on time.",
+    "before": "Before the session",
+    "beforeBody": "A short brief, ready when you are.",
+    "peekBrief": "A hard start to the week, then steadier. Said no at work for the first time.",
+    "between": "Between sessions",
+    "betweenBody": "See what they choose to share. Send a practice, and Theralink reminds them.",
+    "peekShared": "Shared with you",
+    "peekCheckIn": "Check-in",
+    "peekCheckInLine": "My voice shook, but I said it.",
+    "peekPractice": "Practice you sent",
+    "peekPracticeLine": "Done. It gave the day an end.",
+    "paid": "Paid before you meet",
+    "paidBody": "Clients pay when they book. The money goes to your own account.",
+    "peekBooked": "Session booked",
+    "peekPaid": "Paid"
   }
 }

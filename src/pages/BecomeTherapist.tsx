@@ -6,6 +6,7 @@ import { Heart, CheckCircle2, ArrowRight, Clock, Mail, Check, ClipboardList, Use
 import { TheralinkMark } from '@/components/TheralinkMark';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { TherapistFAQ } from '@/components/landing/therapist/TherapistFAQ';
 import { TheralinkLogo } from '@/components/TheralinkLogo';
 import { useAuth } from '@/lib/auth';
 import { supabase } from '@/integrations/supabase/client';
@@ -326,6 +327,8 @@ export default function BecomeTherapist() {
           </p>
           <p className="mt-3 text-center text-[11.5px] text-muted-foreground">{k('gbp', 'Prices in GBP. Cancel anytime.')}</p>
         </section>
+
+        <TherapistFAQ />
 
         {status === 'none' && (
           <section className="rounded-3xl bg-forest px-5 py-8 text-center text-forest-foreground">

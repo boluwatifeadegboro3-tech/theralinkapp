@@ -9,8 +9,8 @@ describe('TherapistLanding', () => {
     const onAudienceChange = vi.fn();
     const { container } = render(<TherapistLanding onAudienceChange={onAudienceChange} />);
     expect(screen.getByRole('heading', { level: 1, name: /Know how their week went, before they sit down/ })).toBeInTheDocument();
-    expect(screen.getByText(/where you run your practice and stay connected to clients between sessions/)).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: /What Theralink does for you/ })).toBeInTheDocument();
+    expect(screen.getByText('We check your license before you see clients.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Walk in prepared. Finish on time/ })).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: 'Create free account' })[0]).toHaveAttribute('href', '/therapist/onboarding');
     expect(screen.getByRole('button', { name: "I'm a therapist" })).toHaveAttribute('aria-pressed', 'true');
     fireEvent.click(screen.getByRole('button', { name: 'For me' }));
