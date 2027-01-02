@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { AudiencePicker } from '@/components/landing/AudiencePicker';
 import { WhatTherapistsGet } from './WhatTherapistsGet';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
-import workspaceHero from '@/assets/therapist-workspace-hero.webp';
+import therapyRoom from '@/assets/landing-therapy-room.webp';
 import { THERAPIST_PRICING } from '@/lib/therapistSubscription';
 
 type Audience = 'therapist' | 'client';
@@ -45,15 +45,15 @@ export function TherapistLanding({ onAudienceChange }: { onAudienceChange: (a: A
   const trust = [
     t('therapistLanding.p1', 'Encrypted. Never used to train AI.'),
     t('therapistLanding.p2', 'AI summarises. It never diagnoses or decides.'),
-    t('therapistLanding.p3', 'You see only what clients choose to share.'),
+    t('therapistLanding.p3Shared', "You see what clients choose to share, and you're told if someone may be in danger."),
   ];
 
   return (
     // A wrapper (not a fragment) so the app-wide 'fill the width' rule for main > div skips these bounded sections.
     <div ref={rootRef}>
-      <section aria-labelledby="th-landing-title" className="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden text-white md:min-h-[620px] lg:min-h-[680px]">
-        <img src={workspaceHero} alt="" width={1600} height={1000} fetchPriority="high" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-        <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.3)_40%,rgba(10,30,22,.9))]" />
+      <section aria-labelledby="th-landing-title" className="relative isolate flex bg-[#12291f] min-h-[calc(100svh-4rem)] flex-col overflow-hidden text-white md:min-h-[620px] lg:min-h-[680px]">
+        <img src={therapyRoom} alt="" width={1024} height={1280} fetchPriority="high" className="absolute inset-x-0 top-0 -z-10 h-[440px] w-full object-cover object-bottom md:inset-y-0 md:left-auto md:h-full md:w-[62%] md:object-[50%_30%]" />
+        <span aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[441px] bg-[linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.08)_35%,rgba(18,41,31,.6)_72%,#12291f)] md:inset-0 md:h-auto md:bg-[linear-gradient(90deg,#12291f_38%,rgba(18,41,31,.55)_58%,rgba(18,41,31,.1)_85%)]" />
         <span aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-b from-transparent to-[#12291f]" />
         <div className="mx-auto w-full max-w-6xl px-5 pt-6 md:px-8">
           <AudiencePicker active="therapist" onChange={onAudienceChange} />
@@ -74,6 +74,7 @@ export function TherapistLanding({ onAudienceChange }: { onAudienceChange: (a: A
                 {t('clientLanding.howItWorks', 'How it works')}
               </a>
             </div>
+            <p style={{ '--i': 4 } as CSSProperties} className="tl-rise-in mt-4 text-[14.5px] text-white/90">{t('therapistLanding.licenceCheck', 'We check your licence before you see clients.')}</p>
           </div>
         </div>
       </section>

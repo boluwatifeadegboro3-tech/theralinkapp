@@ -438,12 +438,13 @@
     "how2": "minutes.",
     "trustTitle1": "Your judgement.",
     "trustTitle2": "Our safeguards.",
-    "trustLink": "Trust Centre",
+    "trustLink": "Trust Center",
     "selfTitle": "Need support yourself?",
     "selfBody": "Theralink is for everyone.",
     "orgsBody": "Group practices and clinics.",
     "endTitle1": "Spend your time on therapy,",
     "endTitle2": "not paperwork.",
-    "endNote": "Free to start · No card"
+    "endNote": "Free to start · No card",
+    "licenceCheck": "We check your license before you see clients."
   }
 }

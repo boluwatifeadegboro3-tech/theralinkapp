@@ -1,7 +1,9 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { CheckCircle2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import lake from '@/assets/auth-forest-lake.webp';
+import meadow from '@/assets/landing-forest.webp';
 import path from '@/assets/topic-grounding.webp';
 import valley from '@/assets/home-valley.webp';
 
@@ -37,7 +39,7 @@ export function WhatTherapistsGet() {
   return (
     <section id="how-it-works" aria-labelledby="th-landing-get" className="scroll-mt-20 pt-16 md:pt-28">
       <h2 id="th-landing-get" className="tl-reveal font-display text-[36px] leading-[1.1] tracking-tight text-foreground md:text-[48px]">
-        {t('therapistLanding.get1', 'Less admin,')} <span className="italic font-light text-[#4b7a63]">{t('therapistLanding.get2', 'not more.')}</span>
+        {t('therapistLanding.ready1', 'Walk in prepared.')} <span className="italic font-light text-[#4b7a63]">{t('therapistLanding.ready2', 'Finish on time.')}</span>
       </h2>
       <ul className="mt-8 grid gap-4 md:mt-12 md:grid-cols-3 md:gap-5">
         <li className={cn(CARD, 'bg-[#dfe9e2]')}>
@@ -67,8 +69,15 @@ export function WhatTherapistsGet() {
         </li>
         <li style={{ '--i': 2 } as CSSProperties} className={CARD}>
           <img src={lake} alt="" loading="lazy" decoding="async" className="absolute inset-0 -z-10 h-full w-full object-cover" />
-          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,30,22,.82),rgba(10,30,22,.62)_42%,rgba(10,30,22,.05)_75%)]" />
+          <span aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(10,30,22,.82),rgba(10,30,22,.66)_45%,rgba(10,30,22,.3))]" />
           {words(t('therapistLanding.paid', 'Paid before you meet'), t('therapistLanding.paidBody', 'Clients pay when they book. The money goes to your own account.'), true)}
+          <Phone photo={meadow} title={t('therapistLanding.peekBooked', 'Session booked')}>
+            <div className="mb-4 mt-2.5 rounded-[14px] bg-white p-3">
+              <span className="block font-display text-[16px] leading-snug">Ella Morgan</span>
+              <span className="mt-0.5 block text-[12.5px] text-[#55625b]">{session}</span>
+              <span className="mt-2.5 flex items-center gap-1.5 border-t border-[#e7e1d8] pt-2.5 text-[13px] font-semibold text-[#1f4736]"><CheckCircle2 className="h-4 w-4" />{t('therapistLanding.peekPaid', 'Paid')}</span>
+            </div>
+          </Phone>
         </li>
       </ul>
     </section>
