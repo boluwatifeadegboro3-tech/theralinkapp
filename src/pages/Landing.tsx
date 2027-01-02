@@ -156,21 +156,7 @@ export default function Landing() {
 
       <main className="flex-1">
         {audience === 'therapist' ? (
-          <>
-            <TherapistLanding
-              onAudienceChange={setAudience}
-              faq={
-                <section id="faq" style={{ background: 'var(--ll-cream)', scrollMarginTop: '5rem' }}>
-                  <LazySection minHeight={400}>
-                    <Suspense fallback={<div className="h-96" aria-hidden="true" />}>
-                      <LandingFAQ audience="therapist" />
-                    </Suspense>
-                  </LazySection>
-                </section>
-              }
-            />
-          </>
-
+          <TherapistLanding onAudienceChange={setAudience} />
         ) : (
           <ClientLanding onAudienceChange={setAudience} />
         )}
