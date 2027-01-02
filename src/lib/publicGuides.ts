@@ -10,7 +10,7 @@ import { HUMAN_HELP_FIRST } from '../config/humanHelpFirst';
 import { LIBRARY_GUIDES, type LibraryGuide } from '../config/libraryGuides';
 import { WELLBEING_TOPIC_GUIDES } from '../config/humanWellbeingMap';
 import { SEARCH_PHRASE_GUIDES } from '../config/searchPhraseGuides';
-import { SITE_ORIGIN, renderRouteHtml } from './shareMeta';
+import { SITE_ORIGIN, hintBelowPageWords, renderRouteHtml } from './shareMeta';
 import { toLessonBlocks } from './lessonText';
 import { formatGuideDate, guideUpdated, relatedGuides } from './guideSeo';
 
@@ -83,5 +83,5 @@ export function renderGuideHtml(indexHtml: string, g: LibraryGuide): string {
   // The words are already here, so nothing covers them while the app loads.
   html = html.replace(/<div id="theralink-loader"[\s\S]*?<div class="tl-wordmark">[\s\S]*?<\/div>\s*<\/div>/, '');
   const text = JSON.stringify({ id: g.id, ...JSON.parse(guideTextJson(g)) }).replace(/</g, '\\u003c');
-  return html.replace('</head>', () => `<script type="application/ld+json">${guideJsonLd(g)}</script>\n<script type="application/json" id="guide-text">${text}</script>\n</head>`);
+  return hintBelowPageWords(html).replace('</head>', () => `<script type="application/ld+json">${guideJsonLd(g)}</script>\n<script type="application/json" id="guide-text">${text}</script>\n</head>`);
 }

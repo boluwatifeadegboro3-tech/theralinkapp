@@ -14,6 +14,7 @@ import * as guideTitles from "./src/config/guideTitles";
 import * as libraryLists from "./src/config/libraryLists";
 import { LIBRARY_LAST_REVIEWED } from "./src/lib/guideSeo";
 import { renderLandingHtml, LANDING_ROUTES } from "./src/lib/publicLandings";
+import { PUBLIC_PAGE_ROUTES, renderPublicPageHtml } from "./src/lib/publicPages";
 
 // Link-preview crawlers never run JavaScript, so give every public page its
 // own HTML copy with that page's title, description and URL already in it.
@@ -41,6 +42,16 @@ function publicPageSharePreviews(): Plugin {
         fs.writeFileSync(path.join(outDir, slug, "index.html"), page);
         fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
       }
+      // The other public pages carry their own words too, so a crawler that
+      // does not run the app reads the page instead of the loading screen.
+      for (const route of PUBLIC_PAGE_ROUTES) {
+        if (route === "/") continue;
+        const page = renderPublicPageHtml(html, route);
+        const slug = route.replace(/^\//, "");
+        fs.mkdirSync(path.join(outDir, slug), { recursive: true });
+        fs.writeFileSync(path.join(outDir, slug, "index.html"), page);
+        fs.writeFileSync(path.join(outDir, `${slug}.html`), page);
+      }
       // Public Library reads: full text baked in so search engines can read them.
       fs.mkdirSync(path.join(outDir, "library-text"), { recursive: true });
       for (const guide of PUBLIC_GUIDES) {
@@ -60,6 +71,8 @@ function publicPageSharePreviews(): Plugin {
         fs.writeFileSync(path.join(outDir, "library", old, "index.html"), page);
         fs.writeFileSync(path.join(outDir, "library", `${old}.html`), page);
       }
+      // Last, because every page above starts from the plain index.html.
+      fs.writeFileSync(path.join(outDir, "index.html"), renderPublicPageHtml(html, "/"));
       fs.writeFileSync(path.join(outDir, "sitemap.xml"), renderSitemap([...SITEMAP_ROUTES, ...PUBLIC_GUIDE_ROUTES], Object.fromEntries(PUBLIC_GUIDES.map((g) => [`/library/${g.id}`, g.updated ?? LIBRARY_LAST_REVIEWED]))));
     },
   };

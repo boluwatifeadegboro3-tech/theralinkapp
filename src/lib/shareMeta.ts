@@ -169,3 +169,16 @@ export function renderRouteHtml(html: string, route: string, meta: ShareMeta): s
   out = out.replace('</head>', `  <link rel="canonical" href="${url}" />\n  </head>`);
   return out;
 }
+
+/**
+ * The "taking longer than usual" hint is a hidden recovery aid, not what a
+ * page says. On pages that carry their own words it sits below them and out
+ * of search snippets, so a crawler reads the page first.
+ */
+export function hintBelowPageWords(html: string): string {
+  const hint = html.match(/<div id="tl-stuck-hint">[\s\S]*?<\/div>\s*/);
+  const entry = html.match(/<script type="module"[^>]*><\/script>/);
+  if (!hint || !entry || html.indexOf(hint[0]) > html.indexOf(entry[0])) return html;
+  const moved = hint[0].trim().replace('<div id="tl-stuck-hint">', '<div id="tl-stuck-hint" data-nosnippet>');
+  return html.replace(hint[0], '').replace(entry[0], () => `${moved}\n    ${entry[0]}`);
+}
