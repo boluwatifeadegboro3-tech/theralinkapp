@@ -270,8 +270,9 @@ Return ONLY JSON:
           ? parsed.suggestions.map((s: unknown) => clean(s)).filter((s: string) => s && s.length <= 40).slice(0, 4)
           : []),
       summary: done ? clean(parsed.summary) || null : null,
-      mood_int: num(parsed.mood_int),
-      stress_int: num(parsed.stress_int),
+      // Before they have answered anything there is nothing to rate: a guess here showed as a very low day.
+      mood_int: turns.length ? num(parsed.mood_int) : null,
+      stress_int: turns.length ? num(parsed.stress_int) : null,
       feeling_tags: strArr(parsed.feeling_tags, 5),
       themes: strArr(parsed.themes, 4),
       concerns,

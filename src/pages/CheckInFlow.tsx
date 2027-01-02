@@ -51,6 +51,9 @@ type Phase = 'chat' | 'closing' | 'scale' | 'result';
 type Concern = { id: string; label: string; evidence: string; covered: boolean };
 
 /** Used only when the conversation service is unavailable and no focus area is known. */
+/** How long the ending waits for steps written for this person before showing the ready-made ones. */
+const PERSONAL_STEPS_WAIT_MS = 30_000;
+
 const FALLBACK_QUESTIONS = [
   "What's been taking up the most space today?",
   'How has that been sitting with you?',
@@ -613,9 +616,10 @@ export default function CheckInFlow() {
   ) => {
     trackEligibleRef.current = (history?.recurringMoodWords?.length ?? 0) > 0;
     setPlanPersonalizing(true);
-    // The first steps wait for this, so it never takes long: after that the written steps show.
+    // The first steps wait for this. Steps written for the person usually take 10 to 20
+    // seconds; giving up at 12 threw most of them away. After this the written steps show.
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 12_000);
+    const timeout = setTimeout(() => controller.abort(), PERSONAL_STEPS_WAIT_MS);
 
     try {
       const { data, error } = await supabase.functions.invoke('personalize-checkin-next-steps', {

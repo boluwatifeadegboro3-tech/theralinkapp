@@ -12,6 +12,7 @@ import { verifyJwt } from "../_shared/auth.ts";
 import { scanLatestTurn } from "../_shared/risk-keywords.ts";
 import { buildCrisisReply } from "../_shared/crisis-reply.ts";
 import { LANGUAGE_NAMES, knownLanguage } from "../_shared/language-names.ts";
+import { therapistNote } from "./therapist-note.ts";
 
 // Real Toolkit exercise ids Thera may deep-link a suggestion chip to (see
 // "## Suggestion chips" in SYSTEM_PROMPT below). Kept in sync with the
@@ -359,15 +360,18 @@ serve(async (req) => {
     // right after the response is sent, so an un-awaited write here could
     // silently never land. A write failure is logged, not thrown — it must
     // never block the crisis-resource reply itself.
-    let hasConnectedTherapist = false;
+    // Read for every message, not only a crisis: Thera must not speak of "your
+    // therapist" or "your next session" to someone who has neither.
+    const { data: therapistLink, error: therapistLinkError } = await supabase
+      .from("therapist_clients")
+      .select("id")
+      .eq("client_user_id", authenticatedUserId)
+      .eq("status", "active")
+      .limit(1);
+    const hasConnectedTherapist = !!therapistLink?.length;
+    // A failed read is not "no therapist": then Thera says nothing either way.
+    const therapistKnown = !therapistLinkError;
     if (isCrisis) {
-      const { data: link } = await supabase
-        .from("therapist_clients")
-        .select("id")
-        .eq("client_user_id", authenticatedUserId)
-        .eq("status", "active")
-        .limit(1);
-      hasConnectedTherapist = !!link?.length;
 
       const { error: riskFlagError } = await supabase.from("risk_flags").insert({
         user_id: authenticatedUserId,
@@ -914,6 +918,7 @@ Threads running through their recent check-ins: ${distinct.join(", ")}. Referenc
     }
 
     let systemPrompt = SYSTEM_PROMPT + ADAPTIVE_PROMPT + userContext;
+    systemPrompt += therapistNote(hasConnectedTherapist, therapistKnown);
     // What they did in Moments is remembered only while AI memory is on.
     let rememberMoments = true;
     try { rememberMoments = consentAllows(await getAiConsent(supabase, authenticatedUserId), "memory"); } catch (_) { rememberMoments = false; }

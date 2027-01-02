@@ -1,6 +1,7 @@
 import { NOT_SURE_RULE, gatherStory } from "../_shared/person-story.ts";
 import { nextStepsInput } from "../_shared/guidance-input.ts";
 import { opusText } from "../_shared/opus.ts";
+import { wholeSentences } from "./whole-sentences.ts";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 // Personalize the rule-based check in next-step plan using the user's own words.
 // Keeps routes/tools/timing fixed for app steps; rewrites title/detail.
@@ -169,6 +170,7 @@ Rules for the in-app steps you were given:
 Rules for ADDED real-life steps:
 - Give every concern a concrete real-life step addressing the actual situation: what to prepare, decide, find out, ask, say, change, or arrange. Do not substitute walking, drinking water or breathing for solving work, money, family or relationship problems.
 - Write it so they could start without thinking: what exactly, with whom or where, for how long, and the first words if something has to be said or written.
+- Its "detail" is at most three short sentences and under 60 words, so it is read in one look.
 - ${NOT_SURE_RULE}
 - Where a catalogue activity genuinely fits, pair it with the real-life step for that concern. Never force an irrelevant app activity. Ask for context instead of inventing people, resources, money or motives.
 - Every concern must be covered by at least one step. Put that concern's id in the step's "concern" field. Add as many steps as needed for complete coverage; do not silently drop a concern.
@@ -219,7 +221,7 @@ ${isAlternativeRound ? `- The user already tried the step ids in the JSON exclud
           id: String(s.id ?? `real_${Math.random().toString(36).slice(2, 8)}`),
           when: ["Right now", "Today", "Tonight", "When you are ready"].includes(s.when) ? s.when : "Today",
           title: String(s.title).slice(0, 80),
-          detail: String(s.detail).slice(0, 200),
+          detail: wholeSentences(String(s.detail), 420),
           cta: "Mark as done",
           route: "",
           tool: "real_life",
@@ -236,7 +238,7 @@ ${isAlternativeRound ? `- The user already tried the step ids in the JSON exclud
           id: String(s.id ?? `app_${dest.key}`),
           when: ["Right now", "Today", "Tonight", "When you are ready"].includes(s.when) ? s.when : "When you are ready",
           title: String(s.title).slice(0, 80),
-          detail: String(s.detail).slice(0, 200),
+          detail: wholeSentences(String(s.detail), 420),
           cta: dest.kind === "read" ? "Open" : "Start",
           route: dest.route,
           tool: dest.key,
