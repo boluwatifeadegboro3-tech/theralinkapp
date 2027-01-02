@@ -71,3 +71,16 @@ test('a part of the profile', async ({ page }) => {
   await open(page, '/therapist?view=profile&section=identity', CASELOAD);
   await menuAsksFirst(page, page.getByLabel('Short bio'));
 });
+
+test('Back from the brief stays back, however it was opened', async ({ page }) => {
+  await open(page, '/therapist', CASELOAD);
+  await expect(menu(page, 'Messages')).toBeVisible({ timeout: 20000 });
+  await page.evaluate(() => { history.pushState({}, '', '/therapist?tab=sessionPrep&client=client-1'); dispatchEvent(new PopStateEvent('popstate')); });
+  await expect(page).toHaveURL(/wtab=brief/, { timeout: 20000 });
+  await expect(page).not.toHaveURL(/tab=sessionPrep/);
+  await page.getByRole('button', { name: 'Back', exact: true }).locator('visible=true').first().click();
+  await expect(page).toHaveURL(/wtab=prep/);
+  // It used to open the brief again straight away.
+  await page.waitForTimeout(800);
+  await expect(page).toHaveURL(/wtab=prep/);
+});

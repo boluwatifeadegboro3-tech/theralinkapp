@@ -1,3 +1,4 @@
+import { clientPagePath } from '@/lib/clientPagePath';
 import { isListedPractice } from '@/lib/retired';
 import { usePageMeta } from '@/hooks/usePageMeta';
 import { PAGE_META } from '@/config/pageMeta';
@@ -956,7 +957,10 @@ export default function Therapist() {
               activeClients={activeClients}
               assignments={assignments}
               sessionsThisWeek={sessionsThisWeek}
-              onSelectClient={(client) => setSelectedClient(client)}
+              onSelectClient={(client) => {
+                // The example has nothing of its own to read, so it opens on the filled-in page.
+                if (client.is_demo) navigate(clientPagePath(client.client_user_id)); else setSelectedClient(client);
+              }}
               onInviteClick={() => setInviteOpen(true)}
               onAddExampleClient={() => setExampleClientOpen(true)}
               onOpenView={(v) => goToView(v)}

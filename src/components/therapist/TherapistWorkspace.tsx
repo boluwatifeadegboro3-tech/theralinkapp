@@ -215,6 +215,8 @@ export function TherapistWorkspace({
     writeParams.current((previous) => {
       if (previous.get('view') === 'workspace' && previous.get('client') === selectedClientId && previous.get('wtab') === activeTab) return previous;
       const next = new URLSearchParams(previous);
+      // The link that opened this page is used up: left in the address it opened the brief again on every Back.
+      next.delete('tab');
       next.set('view', 'workspace');
       next.set('client', selectedClientId);
       next.set('wtab', activeTab);
@@ -484,13 +486,13 @@ export function TherapistWorkspace({
       {/* What the client chose to share, then what the therapist sent them */}
       {activeTab === 'shared' && selectedClientId && (
         <div className="space-y-10">
-          <ClientSharedEntries
-            key={`shared-${selectedClientId}`}
-            clientId={selectedClientId}
-            clientName={selectedClient?.profile.nickname || undefined}
-          />
           {!selectedClient?.is_external && (
             <>
+              <ClientSharedEntries
+                key={`shared-${selectedClientId}`}
+                clientId={selectedClientId}
+                clientName={selectedClient?.profile.nickname || undefined}
+              />
               <ClientCheckups key={`checkups-${selectedClientId}`} clientId={selectedClientId} />
               <ClientHelpAndSteps key={`help-${selectedClientId}`} clientId={selectedClientId} />
             </>
