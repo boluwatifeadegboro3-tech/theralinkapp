@@ -3,7 +3,7 @@ import { PART_PHOTO, type ClientSection } from './ClientTiles';
 
 /** The top of one part of a client's page: whose it is, and which part, on that part's own photo. */
 export function PartPhoto({ part, name, title, headingRef, second = false, children }: { part: ClientSection; name: string; title: string; headingRef?: Ref<HTMLHeadingElement>; /** The page already has its main heading. */ second?: boolean; children?: ReactNode }) {
-  const Heading = second ? 'h2' : 'h1';
+  const Heading = second ? 'h3' : 'h1';
   return (
     <div className="on-photo relative isolate -mx-5 overflow-hidden text-white md:mx-0 md:rounded-[28px]">
       <img src={PART_PHOTO[part]} alt="" className="absolute inset-0 -z-10 h-full w-full object-cover" />
