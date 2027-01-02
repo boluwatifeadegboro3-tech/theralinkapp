@@ -41,8 +41,7 @@ describe("SessionNotesHistory accessibility", () => {
     const { container } = render(
       <SessionNotesHistory therapistId="t1" clientId="c1" />,
     );
-    // Every note starts folded; tapping it opens it.
-    fireEvent.click(await screen.findByText("Follow-up"));
+    // The newest note is already open.
     expect(await screen.findByText("Discussed coping strategies.")).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByText(/delete note/i)[0]);

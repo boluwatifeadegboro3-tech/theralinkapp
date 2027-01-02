@@ -64,7 +64,7 @@ async function menuAsksFirst(page: Page, box: ReturnType<Page['getByLabel']>) {
 
 test('a client note', async ({ page }) => {
   await open(page, '/therapist?tab=workspace&client=client-1&wtab=clinical', CASELOAD);
-  await menuAsksFirst(page, page.getByRole('textbox', { name: 'What they said' }));
+  await menuAsksFirst(page, page.getByRole('textbox', { name: 'What you talked about' }));
 });
 
 test('a part of the profile', async ({ page }) => {

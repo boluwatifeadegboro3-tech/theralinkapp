@@ -7,6 +7,7 @@ import { useToast } from '@/hooks/use-toast';
 import { BrandLoader } from '@/components/BrandLoader';
 import type { Database } from '@/integrations/supabase/types';
 import { useSay } from '@/i18n/plain';
+import { format } from '@/lib/dateFormat';
 
 type Goal = Pick<Database['public']['Tables']['therapist_plan_goals']['Row'], 'id' | 'title' | 'status' | 'progress_note' | 'target_date' | 'achieved_at'>;
 export type GoalStatus = 'working' | 'achieved' | 'paused';
@@ -131,9 +132,15 @@ export function PlanGoals({ therapistId, clientId, readOnly = false }: { therapi
                     <button type="button" aria-expanded={expanded} aria-controls={`goal-${g.id}`} onClick={() => setOpen(expanded ? null : g.id)}
                       className="flex min-h-14 min-w-0 flex-1 items-start justify-between gap-3 py-4 pr-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
                       <span className="min-w-0">
-                        <span className="block break-words text-[16px] font-medium leading-snug text-foreground">{g.title}</span>
-                        {(status === 'paused' || g.progress_note) && !expanded && (
-                          <span className="mt-1 block text-[14px] leading-relaxed text-muted-foreground">{[status === 'paused' && say('Paused'), g.progress_note].filter(Boolean).join(' · ')}</span>
+                        <span className="block break-words font-display text-[20px] leading-snug text-foreground">{g.title}</span>
+                        {/* What has happened is always said, so a goal is never only a line of text. */}
+                        {!expanded && (
+                          <span className="mt-1 block text-[15.5px] leading-relaxed text-muted-foreground">
+                            {[
+                              status === 'achieved' && g.achieved_at ? say('Achieved on {{date}}', { date: format(new Date(g.achieved_at), 'd MMMM') }) : say(STATUS_LABEL[status]),
+                              g.progress_note ?? (status === 'working' ? say('Tap to add what has happened so far') : null),
+                            ].filter(Boolean).join('. ')}
+                          </span>
                         )}
                       </span>
                       <ChevronDown className={`mt-1 h-4 w-4 shrink-0 text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />

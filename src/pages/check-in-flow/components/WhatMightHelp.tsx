@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { BrandLoader } from '@/components/BrandLoader';
 import { useSay } from '@/i18n/plain';
 import type { NextStep, NextStepsPlan } from '@/lib/checkin/nextSteps';
+import { CheckInReminder } from '@/components/checkin/CheckInReminder';
 import { WordChoices } from '@/components/checkin/RatingSteps';
 import { FEEL_NOW_OPTIONS } from '../constants';
 import { optionLabel } from '../logic';
@@ -134,6 +135,9 @@ export function WhatMightHelp({ plan, shaping, loadingOthers, doneIds, feedback,
           {sessionRow}
         </div>
       </div>
+
+      {/* Not while someone has just said that nothing is helping. */}
+      {!busy && !notShifting && <CheckInReminder quiet className="mt-7" />}
 
       {main || busy ? (
         <button type="button" onClick={onDone} className="mx-auto mt-4 flex min-h-11 items-center px-4 text-[16px] font-semibold text-forest underline-offset-4 hover:underline dark:text-foreground">

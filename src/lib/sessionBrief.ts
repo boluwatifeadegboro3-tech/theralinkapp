@@ -194,17 +194,23 @@ export interface GuideBrief {
   /** Each day they shared something on. Empty for briefs saved before days were added. */
   days?: { day: string; text: string; felt: string }[];
   points: BriefPoint[];
+  /** What the client added to the topics or keeps coming back to. Empty for briefs saved before this was added. */
+  theirs?: { title: string; about: string; source: string }[];
+  /** Where Theralink suggests focusing, each with one thing that could be sent. Empty for earlier briefs. */
+  focus?: { title: string; why: string; /** An exercise id from the Toolkit, or none. */ send: string | null }[];
   fromLast: { status: string; agreed: string; since: string }[];
   helped: { what: string; said: string; source: string }[];
   changed: { tag: string; text: string }[];
   recordOnly: boolean;
 }
 
-type GuideKey = 'since' | 'days' | 'points' | 'fromLast' | 'helped' | 'changed';
+type GuideKey = 'since' | 'days' | 'points' | 'theirs' | 'focus' | 'fromLast' | 'helped' | 'changed';
 const GUIDE_HEADINGS: Record<string, GuideKey> = {
   'since last session': 'since',
   'their days': 'days',
   'points to talk about': 'points',
+  'what they want to talk about': 'theirs',
+  'where to focus': 'focus',
   'from last session': 'fromLast',
   'what helped this week': 'helped',
   "what's changed": 'changed',
@@ -214,6 +220,8 @@ const GUIDE_HEADINGS: Record<string, GuideKey> = {
 const GUIDE_EMPTY = [
   /^nothing shared since/i,
   /^no days to show/i,
+  /^they haven'?t added anything/i,
+  /^nothing more to suggest/i,
   /^nothing was recorded as agreed/i,
   /^they didn'?t say what helped/i,
   /^nothing has clearly changed/i,
@@ -268,7 +276,17 @@ export function parseGuideBrief(raw: string | null | undefined): GuideBrief | nu
     return { day: (day ?? '').trim(), text: (what ?? '').trim(), felt: (felt ?? '').trim() };
   }).filter((d) => d.day && d.text);
 
+  const lines = (key: GuideKey) => (sections.get(key) ?? []).filter((l) => l.startsWith('- ')).map((l) => l.slice(2).split(/\s+\|\s+/).map((x) => x.trim()));
+  const theirs = lines('theirs').map(([title = '', about = '', source = '']) => ({ title: unquote(title), about, source }))
+    .filter((x) => x.title && !isEmpty(x.title)).slice(0, 5);
+  const focus = lines('focus').map(([title = '', ...rest]) => {
+    const send = rest.find((x) => /^send:/i.test(x));
+    return { title, why: rest.filter((x) => x !== send).join(' '), send: send?.replace(/^send:\s*/i, '').trim() || null };
+  }).filter((x) => x.title && !isEmpty(x.title)).slice(0, 3);
+
   return {
+    theirs,
+    focus,
     since: isEmpty(since) ? '' : since,
     days,
     points: points.filter((p) => p.title && !isEmpty(p.title)).slice(0, 5),

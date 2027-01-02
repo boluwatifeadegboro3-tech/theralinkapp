@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, Feather, PenLine, Repeat } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { useSay } from '@/i18n/plain';
+import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from '@/lib/dateFormat';
 import { toolEntryPreview, toolRouteInfo } from '@/lib/toolRoutes';
@@ -21,7 +23,7 @@ type Filter = 'all' | SharedEntryGroup;
 
 const PAGE = 20;
 
-export function ClientSharedEntries({ clientId, clientName, onSeen }: { clientId: string; clientName?: string; /** Called once this visit is recorded, so the tab's New count can clear. */ onSeen?: () => void }) {
+export function ClientSharedEntries({ clientId, clientName, onSeen, onAddTopic, onWriteNote }: { clientId: string; clientName?: string; /** Puts one entry on the list for the next session; answers whether it was saved. */ onAddTopic?: (text: string) => Promise<boolean>; /** Starts a note from one entry. */ onWriteNote?: (text: string) => void; /** Called once this visit is recorded, so the tab's New count can clear. */ onSeen?: () => void }) {
   const { t } = useTranslation('therapist');
   const sharingPending = useSharingPending(clientId);
   const [rows, setRows] = useState<SharedEntryRow[] | null>(null);
@@ -100,7 +102,7 @@ export function ClientSharedEntries({ clientId, clientName, onSeen }: { clientId
   return (
     <section aria-labelledby="shared-entries-title" className="space-y-3">
       <div className="px-1">
-        <h2 id="shared-entries-title" className="font-display text-[23px] leading-tight text-foreground">
+        <h2 id="shared-entries-title" className="font-display text-[26px] leading-tight text-foreground">
           {t('sharedEntries.title', 'Shared with you')}
         </h2>
         <p className="mt-1 text-[13.5px] text-muted-foreground">
@@ -151,19 +153,20 @@ export function ClientSharedEntries({ clientId, clientName, onSeen }: { clientId
           {visible.length === 0 ? (
             <p className="px-1 text-sm text-muted-foreground">{t('sharedEntries.noneOfType', 'Nothing of this kind yet.')}</p>
           ) : (
-            <ul className="overflow-hidden rounded-[18px] border border-card-border bg-card">
-              {visible.map((r, i) => {
+            <ul className="space-y-3">
+              {visible.map((r) => {
                 const key = `${r.kind}-${r.id}`;
                 return (
                   <SharedRow
                     key={key}
                     row={r}
-                    first={i === 0}
                     isNew={!!newSince && new Date(r.created_at).getTime() > new Date(newSince).getTime()}
                     expanded={open === key}
                     onToggle={() => setOpen(open === key ? null : key)}
                     clientId={clientId}
                     clientName={name}
+                    onAddTopic={onAddTopic}
+                    onWriteNote={onWriteNote}
                   />
                 );
               })}
@@ -187,8 +190,9 @@ export function ClientSharedEntries({ clientId, clientName, onSeen }: { clientId
   );
 }
 
-function SharedRow({ row, first, isNew, expanded, onToggle, clientId, clientName }: {
-  row: SharedEntryRow; first: boolean; isNew: boolean; expanded: boolean; onToggle: () => void; clientId: string; clientName: string;
+function SharedRow({ row, isNew, expanded, onToggle, clientId, clientName, onAddTopic, onWriteNote }: {
+  onAddTopic?: (text: string) => Promise<boolean>; onWriteNote?: (text: string) => void;
+  row: SharedEntryRow; isNew: boolean; expanded: boolean; onToggle: () => void; clientId: string; clientName: string;
 }) {
   // Tool names and previews come from the dashboard, tools and moments texts.
   const { t } = useTranslation(['therapist', 'dashboard', 'tools', 'moments']);
@@ -209,57 +213,64 @@ function SharedRow({ row, first, isNew, expanded, onToggle, clientId, clientName
       : row.reflection_text?.trim() || null;
   const tags = (row.feeling_tags ?? []).filter(Boolean).slice(0, 5);
 
+  const when = `${typeLabel}, ${format(new Date(row.created_at), 'EEEE d MMMM, HH:mm')}`;
+  const say = useSay();
+  const [topic, setTopic] = useState<'ready' | 'saving' | 'added'>('ready');
+  // What they wrote, or the name of what they did, then where it is from.
+  const asText = (max: number) => {
+    const words = (row.kind === 'tool' ? title ?? body : body)?.replace(/\s+/g, ' ').trim();
+    const short = words && words.length > max ? `${words.slice(0, max - 1).trimEnd()}…` : words;
+    return [short ? (row.kind === 'tool' ? short : `“${short}”`) : typeLabel, when].join('\n');
+  };
+  const addTopic = async () => {
+    if (!onAddTopic || topic !== 'ready') return;
+    setTopic('saving');
+    setTopic((await onAddTopic(asText(118))) ? 'added' : 'ready');
+  };
+
   return (
-    <li className={first ? '' : 'border-t border-border/60'}>
+    <li className="overflow-hidden rounded-[22px] border border-card-border bg-card">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={expanded}
-        className="flex w-full gap-3 px-4 py-3.5 text-left transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        className="flex w-full gap-3.5 px-5 py-5 text-left transition-colors hover:bg-muted/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
-      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest" aria-hidden="true">
+      <span className="mt-0.5 hidden h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-pale text-forest sm:flex" aria-hidden="true">
         <Icon className="h-4 w-4" />
       </span>
       <span className="block min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] uppercase tracking-[0.06em] text-muted-foreground">
-          <span>{typeLabel} · {format(new Date(row.created_at), 'EEE d MMM, HH:mm')}</span>
-          {isNew && (
-            <span className="rounded-full bg-sage-pale px-2 py-0.5 text-[10.5px] font-semibold normal-case tracking-normal text-forest">
-              {t('sharedEntries.new', 'New')}
-            </span>
-          )}
-          {row.before_connection && (
-            <span className="rounded-full bg-muted px-2 py-0.5 text-[10.5px] normal-case tracking-normal text-foreground/80">
-              {t('sharedEntries.beforeConnecting', 'Before connecting')}
-            </span>
-          )}
+        <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[14px] text-muted-foreground">
+          <span>{when}</span>
+          {isNew && <span className="font-semibold text-[#7a3a1e] dark:text-[#e8b79d]">{t('sharedEntries.new', 'New')}</span>}
+          {row.before_connection && <span className="rounded-full bg-muted px-2.5 py-0.5 text-[13px] text-foreground/80">{t('sharedEntries.beforeConnecting', 'Before connecting')}</span>}
         </span>
-        {title && <span className="block mt-0.5 text-[15px] font-semibold leading-snug text-foreground">{title}</span>}
-        {expanded ? null : body ? (
-          <span className="mt-0.5 line-clamp-3 whitespace-pre-line break-words text-[14px] leading-relaxed text-foreground/85">
+        {title && <span className="mt-1 block font-display text-[20px] leading-snug text-foreground">{title}</span>}
+        {body ? (
+          <span className={`mt-1 whitespace-pre-line break-words ${row.kind === 'tool' ? 'text-[16px] leading-relaxed text-foreground' : 'font-display text-[20px] leading-snug text-foreground'} ${expanded ? 'hidden' : 'line-clamp-3'}`}>
             {row.kind === 'tool' ? body : `“${body}”`}
           </span>
         ) : group === 'checkins' && tags.length === 0 ? (
-          <span className="block mt-0.5 text-[14px] text-muted-foreground">{t('sharedEntries.checkinNoWords', 'Checked in without a note.')}</span>
+          <span className="mt-1 block text-[16px] text-muted-foreground">{t('sharedEntries.checkinNoWords', 'Checked in without a note.')}</span>
         ) : null}
-        {!expanded && tags.length > 0 && (
-          <span className="mt-2 flex flex-wrap gap-1.5">
-            {tags.map((tag) => (
-              <span key={tag} className="rounded-full bg-muted px-2.5 py-0.5 text-[12px] text-foreground/80">{tag}</span>
-            ))}
-          </span>
-        )}
+        {tags.length > 0 && <span className="mt-1.5 block text-[15px] text-muted-foreground">{say('Felt: {{words}}', { words: tags.join(', ') })}</span>}
       </span>
-      <ChevronDown className={`mt-1 h-4 w-4 shrink-0 self-start text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
+      <ChevronDown className={`mt-1 h-5 w-5 shrink-0 self-start text-muted-foreground transition-transform ${expanded ? 'rotate-180' : ''}`} aria-hidden="true" />
       </button>
       {expanded && (
-        <div className="space-y-6 border-t border-border/40 px-4 pb-5 pt-4 sm:pl-[60px]">
+        <div className="space-y-6 border-t border-border/60 px-5 pb-6 pt-5">
           {row.before_connection && (
-            <p className="text-[12.5px] text-muted-foreground">
+            <p className="text-[14px] text-muted-foreground">
               {t('sharedEntryDetail.beforeConnecting', 'From before you connected. {{name}} chose to share it.', { name: clientName })}
             </p>
           )}
           <SharedEntryDetailBody clientId={clientId} clientName={clientName} row={row} />
+          {(onAddTopic || onWriteNote) && (
+            <div className="flex flex-wrap gap-3">
+              {onAddTopic && <Button variant="outline" className="h-12 rounded-full px-6" disabled={topic !== 'ready'} onClick={() => void addTopic()}>{topic === 'added' ? say('Added to topics') : say('Add to topics')}</Button>}
+              {onWriteNote && <Button variant="outline" className="h-12 rounded-full px-6" onClick={() => onWriteNote(asText(600))}>{say('Write a note on this')}</Button>}
+            </div>
+          )}
         </div>
       )}
     </li>

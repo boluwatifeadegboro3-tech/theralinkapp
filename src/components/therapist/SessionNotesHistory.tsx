@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useSay } from '@/i18n/plain';
 import { ChevronDown, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -36,6 +37,7 @@ interface SessionNotesHistoryProps {
 }
 
 export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: SessionNotesHistoryProps) => {
+  const say = useSay();
   const { t } = useTranslation('therapist');
   const [notes, setNotes] = useState<SessionNote[]>([]);
   const [loading, setLoading] = useState(true);
@@ -67,6 +69,8 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
       })) as SessionNote[];
 
       setNotes(parsedNotes);
+      // The newest is open to read; the rest open with a tap.
+      setExpandedNotes(new Set(parsedNotes.slice(0, 1).map((n) => n.id)));
     } catch (error) {
       console.error('Error fetching session notes:', error);
     } finally {
@@ -124,12 +128,12 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
     A: t('sessionNotes.soap.aShort', 'Assessment'),
     P: t('sessionNotes.soap.p', 'Plan'),
   };
-  const kicker = 'text-[10.5px] font-bold uppercase tracking-[0.12em] text-sage';
+  const kicker = 'text-[15px] font-semibold text-foreground';
 
   const header = (
     <div className="flex items-baseline justify-between gap-3 px-1">
-      <h2 id="past-notes-title" className="font-display text-[23px] leading-tight text-foreground">
-        {t('sessionNotes.pastLead', 'Past')} <span className="italic font-light text-sage">{t('sessionNotes.pastTail', 'notes')}</span>
+      <h2 id="past-notes-title" className="font-display text-[26px] leading-tight text-foreground">
+        {say('Earlier notes')}
       </h2>
       {notes.length > 0 && <span className="text-[13px] text-muted-foreground">{t('sessionNotes.noteCount', { count: notes.length, defaultValue: '{{count}} notes' })}</span>}
     </div>
@@ -148,7 +152,7 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
     return (
       <section aria-labelledby="past-notes-title" className="space-y-2.5">
         {header}
-        <p className="rounded-[18px] border border-card-border bg-card px-4 py-5 text-center text-sm text-muted-foreground">{t('sessionNotes.noNotes')}</p>
+        <p className="rounded-[22px] border border-card-border bg-card px-4 py-5 text-center text-sm text-muted-foreground">{t('sessionNotes.noNotes')}</p>
       </section>
     );
   }
@@ -158,20 +162,19 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
       <section aria-labelledby="past-notes-title" className="space-y-2.5">
         {header}
         {notes.map((note, index) => {
-          // Every past note starts folded; tap one to read it.
           const isExpanded = expandedNotes.has(note.id);
           const sections = parseNoteSections(note.note_content);
           const date = new Date(note.session_date);
           return (
-            <Collapsible key={note.id} open={isExpanded} onOpenChange={() => toggleExpanded(note.id)} className="overflow-hidden rounded-[18px] border border-card-border bg-card">
+            <Collapsible key={note.id} open={isExpanded} onOpenChange={() => toggleExpanded(note.id)} className="overflow-hidden rounded-[22px] border border-card-border bg-card">
               <CollapsibleTrigger asChild>
                 <button type="button" className="flex w-full items-center gap-3 px-4 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring">
                   <span aria-hidden="true" className="w-11 shrink-0 rounded-xl bg-muted py-1 text-center text-[11px] text-muted-foreground">
                     <span className="block font-display text-[19px] leading-none text-foreground">{format(date, 'd')}</span>{format(date, 'MMM')}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-[15px] font-semibold text-foreground">{getSessionTypeLabel(note.session_type)}<span className="sr-only">, {format(date, 'd MMMM yyyy')}</span></span>
-                    {note.key_themes.length > 0 && <span className="block truncate text-[12.5px] text-muted-foreground">{note.key_themes.join(' · ')}</span>}
+                    <span className="block font-display text-[19px] leading-snug text-foreground">{getSessionTypeLabel(note.session_type)}<span className="sr-only">, {format(date, 'd MMMM yyyy')}</span></span>
+                    {note.key_themes.length > 0 && <span className="block truncate text-[14.5px] text-muted-foreground">{note.key_themes.join(' · ')}</span>}
                   </span>
                   <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${isExpanded ? 'rotate-180' : ''}`} aria-hidden="true" />
                 </button>
@@ -185,24 +188,24 @@ export const SessionNotesHistory = ({ therapistId, clientId, refreshTrigger }: S
                     <div key={i}>
                       {(section.soapKey || section.heading) && <h3 className={kicker}>{section.soapKey ? soapHeading[section.soapKey] : section.heading}</h3>}
                       {section.blocks.map((block, j) => block.kind === 'list' ? (
-                        <ul key={j} className="mt-1 list-disc space-y-0.5 pl-5 text-[14px] leading-relaxed text-foreground">
+                        <ul key={j} className="mt-1 list-disc space-y-0.5 pl-5 text-[16px] leading-relaxed text-foreground">
                           {block.lines.map((line, k) => <li key={k}>{line}</li>)}
                         </ul>
                       ) : (
-                        <p key={j} className="mt-1 text-[14px] leading-relaxed text-foreground">{block.lines.join(' ')}</p>
+                        <p key={j} className="mt-1 text-[16px] leading-relaxed text-foreground">{block.lines.join(' ')}</p>
                       ))}
                     </div>
                   ))}
                   {note.action_items.length > 0 && (
                     <div>
-                      <h3 className={kicker}>{t('sessionNotes.practiceHeading', 'Practice for the client')}</h3>
-                      <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[14px] leading-relaxed text-foreground">
+                      <h3 className={kicker}>{say('What you agreed')}</h3>
+                      <ul className="mt-1 list-disc space-y-0.5 pl-5 text-[16px] leading-relaxed text-foreground">
                         {note.action_items.map((item, idx) => <li key={idx}>{item}</li>)}
                       </ul>
                     </div>
                   )}
                   {note.next_session_focus && (
-                    <p className="rounded-xl bg-sage-pale/60 px-3 py-2 text-[13.5px] text-foreground">
+                    <p className="rounded-[14px] bg-sage-pale px-4 py-3 text-[16px] leading-relaxed text-foreground">
                       <span className="font-semibold">{t('sessionNotes.focusNextTime', 'Focus next time')}:</span> {note.next_session_focus}
                     </p>
                   )}

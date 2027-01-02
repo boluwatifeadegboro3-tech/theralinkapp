@@ -3,12 +3,15 @@ import { axe } from "jest-axe";
 import { render, screen } from "@/test/test-utils";
 
 const mockUser = vi.hoisted(() => ({ id: "client-1" }));
+const fee = vi.hoisted(() => ({ value: { amount: 0, currency: "gbp", chargeable: false } }));
+vi.mock("@/hooks/useSavedSessionFee", () => ({ useSavedSessionFee: () => ({ fee: fee.value, loading: false, failed: false, reload: vi.fn() }) }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: () => ({
       select: () => ({
         eq: () => ({
+          maybeSingle: () => Promise.resolve({ data: { therapist_user_id: "t-1" }, error: null }),
           eq: () => ({
             gt: () => ({
               order: () =>

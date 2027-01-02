@@ -138,15 +138,16 @@ export default function TherapistProfilePage() {
 
   const [therapist, setTherapist] = useState<DiscoverableTherapist | null>(null);
   // Missing fees are unknown; amount 0 is an explicit free-session choice.
-  const [publicFee, setPublicFee] = useState<{ amount: number; currency: string } | null | undefined>(undefined);
+  const [feeRead, setFeeRead] = useState<{ of: string; fee: { amount: number; currency: string } | null } | null>(null);
+  // Undefined while it is being read, or when it could not be: nothing is said about the price then.
+  const publicFee = feeRead && feeRead.of === id ? feeRead.fee : undefined;
   useEffect(() => {
     if (!id) return;
     let active = true;
-    setPublicFee(undefined);
     (supabase as any).rpc('get_public_session_fee', { p_therapist_id: id }).then(({ data, error }: any) => {
-      if (!active) return;
+      if (!active || error) return;
       const row = Array.isArray(data) ? data[0] : data;
-      setPublicFee(error ? undefined : row ? { amount: Number(row.amount), currency: String(row.currency) } : null);
+      setFeeRead({ of: id, fee: row ? { amount: Number(row.amount), currency: String(row.currency) } : null });
     });
     return () => { active = false; };
   }, [id]);
@@ -405,7 +406,7 @@ export default function TherapistProfilePage() {
 
   const facts: { value: string; label: string }[] = [];
   if (listedFee?.amount) facts.push({ value: formatSessionFee(listedFee), label: t.session_length_minutes ? tr('profilePage.minutesValue', { minutes: t.session_length_minutes }) : tr('profilePage.perSession') });
-  else facts.push({ value: publicFee === undefined ? say("We couldn't load your fee.") : listedFee?.amount === 0 ? say('Sessions are now free to book') : say('Ask about fees'), label: tr('profilePage.perSession') });
+  else if (publicFee !== undefined) facts.push({ value: listedFee?.amount === 0 ? say('Sessions are now free to book') : say('Ask about fees'), label: tr('profilePage.perSession') });
   if (t.public_years_experience) facts.push({ value: tr('therapistProfileView.yearsShort', { count: t.public_years_experience }), label: tr('profilePage.experience') });
   if (t.accreditation_body) facts.push({ value: t.accreditation_body, label: say('registered') });
 

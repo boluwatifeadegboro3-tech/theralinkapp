@@ -6,6 +6,9 @@ import { BrandLoader } from '@/components/BrandLoader';
 import { LoadFailed } from '@/components/common/LoadFailed';
 import { EmptyProgressState } from '@/components/growth/EmptyProgressState';
 import { LookBackLinks } from '@/components/growth/LookBackLinks';
+import { AddToDay } from '@/components/growth/AddToDay';
+import { CheckInReminder } from '@/components/checkin/CheckInReminder';
+import { useDayStory } from '@/hooks/useDayStory';
 import { useProgressMonth } from '@/hooks/useProgressMonth';
 import { dateLanguage } from '@/lib/dateFormat';
 import { historyKindLabel } from '@/lib/historyEntry';
@@ -118,6 +121,7 @@ export function MonthPage({ month, now, onMonth, onDay }: { month: string; now: 
         {offerHelp(days) && <Link to="/get-help" className="-mt-1 mb-3 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('You can talk to someone now')}</Link>}
         {helped && <Line label={say('What helped')} more={helped.times > 1 ? say('Times you said it helped: {{number}}', { number: helped.times }) : null}>{say(helped.name)}</Line>}
       </div>
+      <CheckInReminder folded className="lg:col-span-2" />
       <section className="lg:col-span-2">
         <h2 id="look-closer" className="mb-3 font-display text-[24px] text-foreground">{say('Look closer')}</h2>
         <TopicTiles labelledBy="look-closer" items={[
@@ -167,6 +171,7 @@ function DayEntry({ e, feelings }: { e: MonthEntry; feelings: boolean }) {
 export function DayPage({ day, onDay }: { day: string; onDay: (key: string) => void }) {
   const say = useSay();
   const { data, isError, refetch } = useProgressMonth(day.slice(0, 7));
+  const { data: told } = useDayStory(day, data?.days.get(day));
   const language = dateLanguage();
   const date = dateOfDay(day).toLocaleDateString(language, { weekday: 'long', day: 'numeric', month: 'long' });
   if (isError && !data) return <LoadFailed onRetry={() => void refetch()} />;
@@ -178,12 +183,15 @@ export function DayPage({ day, onDay }: { day: string; onDay: (key: string) => v
   const did = it ? didThatDay(it) : [];
   const helped = did.filter((d) => d.helped);
   const others = did.filter((d) => !d.helped);
+  /** Where each thing that helped opens again, when it still has a place to go. */
+  const againAt = (name: string) => whatHelped((it?.actions ?? []).filter((a) => nameOf(a.title, a.source) === name))?.route ?? null;
+  const beforeKey = told?.before ? dayKeyOf(new Date(told.before.at)) : null;
+  const beforeDate = beforeKey ? dateOfDay(beforeKey).toLocaleDateString(language, { day: 'numeric', month: 'long' }) : '';
   const list = (items: { name: string }[]) => items.map((d) => say(d.name)).join(', ');
   const short = [
     feelings.length > 0 && `${say('You felt')}: ${feelings.join(', ')}.`,
     it?.slept && say(NIGHT[it.slept]),
     others.length > 0 && `${say('What you did')}: ${list(others)}.`,
-    helped.length > 0 && `${say('What helped')}: ${list(helped)}.`,
   ].filter((x): x is string => !!x);
   // An entry with nothing in it but feelings is already said in short.
   const shown = order.filter((x) => x.action || x.entry.words || x.entry.turns?.length || x.entry.after);
@@ -205,10 +213,14 @@ export function DayPage({ day, onDay }: { day: string; onDay: (key: string) => v
         {title && <p className="text-[16px]">{date}</p>}
         <h1 className="font-display text-[36px] leading-tight text-background sm:text-[42px]">{title ?? date}</h1>
       </header>
-      {short.length > 0 ? (
+      {short.length > 0 || told ? (
         <section aria-labelledby="day-short" className="on-photo mt-5 rounded-[22px] bg-[#1f4636] px-6 py-5 text-white">
           <h2 id="day-short" className="font-sans text-[15px] font-semibold text-white/90">{say('The day in short')}</h2>
-          <div className="mt-2 space-y-1.5">{short.map((line) => <p key={line} className="break-words font-display text-[20px] leading-snug text-white">{line}</p>)}</div>
+          {told ? (
+            <div className="mt-2.5 space-y-3">{told.story.split(/\n+/).filter(Boolean).map((line, i) => <p key={i} className="break-words font-display text-[20px] leading-[1.6] text-white">{line}</p>)}</div>
+          ) : (
+            <div className="mt-2 space-y-1.5">{short.map((line) => <p key={line} className="break-words font-display text-[20px] leading-snug text-white">{line}</p>)}</div>
+          )}
         </section>
       ) : shown.length === 0 && (
         <p className="mt-5 text-[16px] text-muted-foreground">{it ? say('You checked in and wrote nothing else.') : say('Nothing saved on this day.')}</p>
@@ -229,6 +241,31 @@ export function DayPage({ day, onDay }: { day: string; onDay: (key: string) => v
           ))}
         </ol>
       )}
+      {told?.before && beforeKey && (
+        <section aria-labelledby="day-before" className="mt-5 rounded-[22px] bg-[#f1dccd] px-5 py-5 text-[#2b1a11] sm:px-6">
+          <h2 id="day-before" className="font-sans text-[15px] font-semibold text-[#7a3a1e]">{say('This came up before')}</h2>
+          <p className="mt-2 break-words text-[17px] leading-relaxed text-[#2b1a11]">{told.before.line}</p>
+          <p className="mt-2 break-words font-display text-[18px] italic leading-relaxed text-[#4a342a]">“{told.before.quote}”</p>
+          <button type="button" onClick={() => onDay(beforeKey)} className="mt-2 inline-flex min-h-11 items-center text-[16px] font-semibold text-[#7a3a1e] underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{say('Open {{date}}', { date: beforeDate })}</button>
+        </section>
+      )}
+      {helped.length > 0 && (
+        <section aria-labelledby="day-helped" className="mt-5 rounded-[22px] bg-sage-pale px-5 py-5 sm:px-6">
+          <h2 id="day-helped" className="font-sans text-[15px] font-semibold text-forest">{say('What helped')}</h2>
+          <ul className="mt-1 divide-y divide-foreground/10">
+            {helped.map((d) => {
+              const to = againAt(d.name);
+              return (
+                <li key={d.name} className="flex flex-wrap items-center justify-between gap-3 py-2.5">
+                  <span className="min-w-0 font-display text-[19px] leading-snug text-foreground">{say(d.name)}</span>
+                  {to && <Link to={to} aria-label={`${say('Do it again')}: ${say(d.name)}`} className="inline-flex min-h-11 items-center rounded-full border border-forest px-5 text-[15px] font-semibold text-forest hover:bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">{say('Do it again')}</Link>}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      {it && <AddToDay key={day} day={day} date={date} />}
       {it && (it.felt === 'hard' || it.entries.some((e) => e.risk)) && <Link to="/get-help" className="mt-4 inline-flex min-h-11 items-center text-[16px] font-semibold text-forest hover:underline dark:text-foreground">{say('You can talk to someone now')}</Link>}
       {(earlier || later) && (
         <div className="mt-6 flex justify-between gap-4">
