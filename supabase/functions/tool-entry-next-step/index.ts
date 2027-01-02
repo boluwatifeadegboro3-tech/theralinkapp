@@ -49,7 +49,7 @@ function flatten(entry: unknown, depth = 0): string {
 // What the "ready to use" part should be for each kind of writing, so the
 // person gets something practical back from what they wrote.
 const READY_HINTS: Record<string, string> = {
-  after_argument_step: "one calm opening line they could use to reconnect or repair, from what they wrote. label: \"A way to open the conversation\"",
+  after_argument_step: "one calm opening line they could use to reconnect or repair, from what they wrote. If what they wrote shows fear of this person, do not write words to say: tell them to talk to someone who knows about this, through Get help now. label: \"A way to open the conversation\"",
   all_or_nothing_middle: "one \"middle\" version of the task they wrote about, something between perfect and nothing. label: \"Your middle option\"",
   ashamed_kind_words: "one kind sentence they could say to themselves, as they would to a friend, from what they wrote. label: \"Words to keep\"",
   ask_for_help_words: "a short, plain message asking for the help they named, ready to send. label: \"Your request, ready to send\"",
@@ -57,14 +57,14 @@ const READY_HINTS: Record<string, string> = {
   disappointing_people_check: "one honest, kind sentence they could say to the person, from what they wrote. label: \"What you could say\"",
   dreading_one_step: "the single first step of the thing they dread, small enough to start now. label: \"Your first step\"",
   ex_unsent_message: "one short sentence they can keep for themselves instead of sending, from what they wrote. label: \"A sentence to keep for you\"",
-  ex_whole_picture: "one honest reminder of why the relationship ended, from what they wrote. label: \"A reminder for hard moments\"",
+  ex_whole_picture: "one honest reminder that keeps the whole picture in view: what was not good, or how little they really know about this person, from what they wrote. Never assume that they were ever together. label: \"A reminder for hard moments\"",
   exam_nerves_focus: "a short study plan for the next hour (max 3 items), from what they wrote. label: \"Your next hour\"",
   fear_of_failure_step: "one small, brave step and what \"good enough\" looks like, from what they wrote. label: \"Your brave step\"",
   feeling_stuck_step: "one tiny move that gets things going again, from what they wrote. label: \"Your tiny move\"",
   guilty_repair: "one sentence to make amends, or one repair action, from what they wrote. label: \"A way to put it right\"",
   heartbreak_kind_thing: "one kind thing to do for themselves today, from what they wrote. label: \"Something kind for today\"",
   homesick_connection: "a short message to someone from home, ready to send, from what they wrote. label: \"A message home\"",
-  jealous_wish: "one small step towards what the jealousy shows they want, from what they wrote. label: \"A step towards what you want\"",
+  jealous_wish: "one small step towards what the jealousy shows they want, from what they wrote. If they wrote about fear of losing someone, give one calm sentence they could say instead, that accuses nobody and never suggests checking a phone. label: \"A step towards what you want\"",
   life_figured_out_values: "one small action this week that fits the value they named. label: \"One step that fits you\"",
   not_enough_done_list: "a short list (max 3) of what they did manage, from what they wrote. label: \"What you did do\"",
   overthinking_rest: "one way to rest the mind tonight, from what they wrote. label: \"Rest for your mind\"",
@@ -87,6 +87,7 @@ const READY_HINTS: Record<string, string> = {
   faraway_anchors: 'one short sentence they can repeat that names where they are and that they are here now. label: "A sentence to come back to"',
   moment_ground_complete: 'one short plan for the next ten minutes, from what they wrote. label: "Your next ten minutes"',
   anxious_write: 'one action for the worry, or a set worry time, from what they wrote. label: "What to do with the worry"',
+  no_reply: "what they will go back to doing while they wait, from what they wrote. Never guess why the other person has not answered, and never say that everything is fine. If they are worried that someone is in danger, tell them to reach that person, or someone near them, now. label: \"While you wait\"",
   switch_off_work: 'their note for tomorrow, from what they wrote: the thing that is still at work, the first step and when. End with the evening thing they chose, if they wrote one. Never tell them to do any of it tonight. label: "Written down for tomorrow"',
   about_to_snap: 'one calm sentence they could say when they go back, from the need they wrote. It begins with "I", blames nobody, and never repeats an insult from the message they did not send. Never advise shouting, hitting something or sending that message. If they may be afraid of the other person, do not write words to say to them; suggest Get help now. label: "Words for when you go back"',
   waiting_for_news: 'their plan for the wait, from what they wrote: the day they will know, who they will ring if not, and when they will look. Never guess what the answer will be. label: "Your plan for the wait"',

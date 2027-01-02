@@ -71,6 +71,7 @@ const MomentCustom = lazyWithRetry(() => import("./pages/moments/CustomMoment"))
 const MomentAshamed = lazyWithRetry(() => import("./pages/moments/extraMoments").then((m) => ({ default: m.AshamedMoment })));
 const MomentHeartbreak = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.HeartbreakMoment })));
 const MomentJealous = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.JealousMoment })));
+const MomentNoReply = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.NoReplyMoment })));
 const MomentHomesick = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.HomesickMoment })));
 const MomentExamNerves = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.ExamNervesMoment })));
 const MomentAfterArgument = lazyWithRetry(() => import("./pages/moments/reliefMoments").then((m) => ({ default: m.AfterArgumentMoment })));
@@ -401,6 +402,7 @@ const router = createBrowserRouter(
         { path: "/moments/message-my-ex", element: <MomentMessageMyEx /> },
         { path: "/moments/thinking-about-them", element: <MomentThinkingAboutThem /> },
         { path: "/moments/jealous", element: <MomentJealous /> },
+        { path: "/moments/no-reply", element: <MomentNoReply /> },
         { path: "/moments/homesick", element: <MomentHomesick /> },
         { path: "/moments/exam-nerves", element: <MomentExamNerves /> },
         { path: "/moments/after-argument", element: <MomentAfterArgument /> },

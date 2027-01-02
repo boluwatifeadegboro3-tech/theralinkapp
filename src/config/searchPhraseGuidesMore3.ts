@@ -8,29 +8,6 @@ import { SEARCH_HELP } from './searchPhraseGuidesMore1';
 
 export const SEARCH_PHRASE_GUIDES_3: LibraryGuide[] = [
   {
-    id: 'how-to-stop-thinking-about-someone',
-    category: 'relationships',
-    title: 'How to stop thinking about someone',
-    summary: 'When someone is on your mind all day, after a breakup, a crush or a falling-out: why it happens and how to loosen the loop.',
-    minutes: 6,
-    references: ['Wegner, D. M. (1994). Ironic processes of mental control. Psychological Review, 101(1), 34–52.', 'Fisher, H. E. (2004). Why We Love. Henry Holt.'],
-    tryIt: { label: 'Try the "Thinking about them" Moment', to: '/moments/thinking-about-them' },
-    sections: [
-      { heading: 'Why you cannot just stop', body: 'Trying hard not to think about someone tends to make them come up more. Research on thought suppression shows this clearly. The aim is to let the thoughts come and go without feeding them.' },
-      { heading: 'Cut the cues', body: '- Mute or archive their profiles for now.\n- Move photos and messages out of easy reach.\n- Change small routines that remind you of them, like a playlist or route.' },
-      { heading: 'Give the thoughts a time', body: 'Set 15 minutes a day to think, write or feel about them. When they come up at other times, note "later" and return to what you were doing.' },
-      { heading: 'Notice what you miss', body: 'Often we miss what someone gave us more than the person: feeling wanted, routine, excitement, being understood. Naming it shows you what to look for elsewhere.' },
-      { heading: 'Fill the space', body: 'Make plans with friends, start something new, move your body. The mind needs something else to attach to.' },
-      { heading: 'A small step for today', body: 'Mute their account and write one sentence: "What I miss is..."' },
-      { heading: 'When to look for more support', body: `If you cannot function, sleep or eat for weeks, or thoughts about someone feel obsessive or frightening, talk to a GP, doctor or therapist. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'Why can\'t I stop thinking about someone?', a: 'Trying not to think about someone often makes the thoughts stronger. Reducing reminders and giving the thoughts a set time helps more than fighting them.' },
-      { q: 'How long does it take to stop thinking about an ex?', a: 'It varies, often weeks to months. Cutting reminders and filling the space with other people and activities usually speeds it up.' },
-      { q: 'Is it normal to think about someone all the time?', a: 'Early in a crush or soon after a breakup, it is very common. If it lasts months and stops you functioning, talking to someone can help.' },
-    ],
-  },
-  {
     id: 'how-to-deal-with-fear-of-failure',
     category: 'pressure-and-overload',
     title: 'How to deal with fear of failure',

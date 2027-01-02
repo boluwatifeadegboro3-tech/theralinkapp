@@ -8,28 +8,6 @@ import { SEARCH_HELP } from './searchPhraseGuidesMore1';
 
 export const SEARCH_PHRASE_GUIDES_2: LibraryGuide[] = [
   {
-    id: 'how-to-stop-feeling-jealous',
-    category: 'emotions',
-    title: 'How to stop feeling jealous',
-    summary: 'Jealousy is a normal feeling with useful information inside it. How to understand it, and act on it without damaging relationships.',
-    minutes: 6,
-    references: ['Leahy, R. L., & Tirch, D. D. (2008). Cognitive behavioral therapy for jealousy. International Journal of Cognitive Therapy, 1(1), 18–32.', 'Gilbert, P. (2009). The Compassionate Mind. Constable.'],
-    tryIt: { label: 'Try the "I feel jealous" Moment', to: '/moments/jealous' },
-    sections: [
-      { heading: 'Jealousy is information', body: 'Jealousy usually points to something you value or fear losing: closeness, attention, security, or a goal you want for yourself. The feeling is not wrong. What matters is what you do with it.' },
-      { heading: 'In a relationship', body: '- Notice the story: "They are texting someone, so they are leaving me."\n- Check the evidence for and against it.\n- Say the need, not the accusation: "I have felt a bit disconnected. Can we spend an evening together?"\n- Avoid checking their phone. It rarely brings peace and often damages trust.' },
-      { heading: 'Of a friend or colleague', body: 'Ask what they have that you want. Is it a promotion, a relationship, confidence? That tells you something about your own goals. Turn it into one small step towards it.' },
-      { heading: 'When it is about old wounds', body: 'Strong jealousy can be fed by past experiences of being let down or left. If the reaction is much bigger than the situation, that history may be part of it, and it is worth gentle attention.' },
-      { heading: 'A small step for today', body: 'Finish this sentence: "I feel jealous because I want..." Then write one small thing you can do about it.' },
-      { heading: 'When to look for more support', body: `If jealousy leads to checking, controlling or arguments, or it takes over your days, a therapist can help. If someone else's jealousy makes you feel unsafe or controlled, seek support. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'Is it normal to feel jealous in a relationship?', a: 'Some jealousy is normal. It becomes a problem when it leads to checking, controlling or constant arguments.' },
-      { q: 'How do I stop being jealous of my friends?', a: 'Ask what exactly you want that they have, and take one step towards it yourself. Jealousy often points to your own goals.' },
-      { q: 'Why am I so jealous for no reason?', a: 'Strong jealousy can be fed by past experiences of being let down, or by low self-worth. A therapist can help you work through it.' },
-    ],
-  },
-  {
     id: 'how-to-manage-anger',
     category: 'emotions',
     title: 'How to manage anger',

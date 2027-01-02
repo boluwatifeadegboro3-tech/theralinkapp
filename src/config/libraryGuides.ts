@@ -34,6 +34,7 @@ import { SLEEP_READS } from './sleepReads';
 import { WORRY_READS } from './worryReads';
 import { LOW_MOOD_READS } from './lowMoodReads';
 import { STRESS_READS } from './stressReads';
+import { RELATIONSHIP_READS } from './relationshipReads';
 import { GUIDE_DEPTH_1 } from './libraryDepth1';
 import { GUIDE_DEPTH_2 } from './libraryDepth2';
 import { GUIDE_DEPTH_3 } from './libraryDepth3';
@@ -162,39 +163,6 @@ export const LIBRARY_GUIDE_CATEGORIES: LibraryGuideCategory[] = [
 ];
 
 export const LIBRARY_GUIDES: LibraryGuide[] = [
-  {
-    id: 'conflict-without-damage',
-    category: 'relationships',
-    subtopic: "Conflict and communication",
-    title: "Arguing without damaging the relationship",
-    summary: "Disagreement is normal. What matters is how you come back to each other afterwards.",
-    minutes: 4,
-    sections: [
-      { heading: "Pause when flooded", body: "When your heart is racing, it is hard to listen. Taking a twenty minute break and coming back is a skill, not avoidance." },
-      { heading: "Start softly", body: "Begin with how you feel and what you need, rather than what the other person always does." },
-      { heading: "Repair attempts", body: "A small joke, a touch or saying I am sorry, that came out wrong can turn a conversation around." },
-      { heading: "Aim to understand first", body: "You do not have to agree to say I can see why that hurt you." },
-    ],
-    tryIt: { label: "Open Communication scripts", to: '/tools?tool=communication-templates' },
-    talkPrompt: "I keep having the same argument with someone close to me. Can you help me think it through?",
-    references: ["Gottman, J. M. & Silver, N. (2015). The Seven Principles for Making Marriage Work. Harmony."],
-  },
-  {
-    id: 'feeling-disconnected',
-    category: 'relationships',
-    subtopic: "Closeness and distance",
-    title: "When you feel distant from someone you love",
-    summary: "Drifting apart often happens slowly, through busy weeks rather than one big event.",
-    minutes: 4,
-    sections: [
-      { heading: "Notice bids", body: "People reach out in small ways, a comment or a look. Turning towards these moments builds closeness." },
-      { heading: "Name it gently", body: "Saying I miss us lately opens a door without blame." },
-      { heading: "Small rituals", body: "A regular walk, meal or ten minutes of real talk can matter more than grand gestures." },
-    ],
-    tryIt: { label: "Explore your attachment style", to: '/tools?tool=attachment-styles' },
-    talkPrompt: "I feel disconnected from someone I care about. Can we talk about it?",
-    references: ["Gottman, J. M. & DeClaire, J. (2001). The Relationship Cure. Crown."],
-  },
   {
     id: 'family-tension',
     category: 'relationships',
@@ -455,25 +423,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'attachment-relationships',
-    category: 'relationships',
-    title: 'How early bonds shape adult relationships',
-    summary: 'Attachment styles, where they come from, and how to recognise your own pattern.',
-    minutes: 6,
-    sections: [
-      { heading: 'Where attachment comes from', body: 'As infants, we learn whether the people around us are reliably available. That early experience builds a template, called an attachment style, for what to expect from closeness as adults. It is a pattern, not a diagnosis, and it can shift with new relationships and reflection.' },
-      { heading: 'The four broad patterns', body: 'Secure: comfortable with closeness and with being alone. Anxious: craves closeness but worries about rejection or abandonment. Avoidant: values independence and can feel crowded by closeness. Disorganised: wants closeness but also fears it, often after inconsistent or frightening early care.' },
-      { heading: 'Patterns are not a life sentence', body: 'Attachment research describes these as tendencies, not fixed traits. A steady relationship, therapy, or simply noticing your own pattern in the moment can move it towards security over time.' },
-      { heading: 'Noticing your pattern in real time', body: 'Ask what you tend to do when a relationship feels uncertain: reach out more, pull away, or feel both at once. Naming the pattern, without judging it, is usually the first step to responding differently.' },
-    ],
-    tryIt: { label: 'Explore your attachment style', to: '/tools?tool=attachment-styles' },
-    references: [
-      'Bowlby, J. (1969). Attachment and Loss, Vol. 1: Attachment. Hogarth Press.',
-      'Ainsworth, M. D. S. et al. (1978). Patterns of Attachment. Lawrence Erlbaum.',
-      'Mikulincer, M. & Shaver, P. R. (2007). Attachment in Adulthood: Structure, Dynamics, and Change. Guilford Press.',
-    ],
-  },
-  {
     id: 'self-esteem-evidence',
     category: 'self-esteem',
     title: 'Building self-esteem on evidence, not affirmations',
@@ -622,45 +571,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Lazarus, R. S. (1991). Emotion and Adaptation. Oxford University Press.',
       'Novaco, R. W. (1976). The functions and regulation of the emotion of anger. American Journal of Psychiatry, 133(10), 1124 to 1128.',
       'Lerner, H. G. (1985). The Dance of Anger: A Woman\'s Guide to Changing the Patterns of Intimate Relationships. Harper & Row.',
-    ],
-  },
-  {
-    id: 'breakup-or-divorce',
-    category: 'relationships',
-    subtopic: 'Breakups and endings',
-    title: 'After a breakup or divorce',
-    summary: 'Why the end of a relationship can feel like grief, relief and a loss of self all at once, and what tends to actually help.',
-    minutes: 6,
-    sections: [
-      { heading: 'More than one loss at once', body: 'A breakup or divorce is rarely just the loss of a person. It is often also the loss of an imagined future, daily routines, shared friends, and a role, "someone\'s partner", that had quietly become part of how you saw yourself. Feeling the size of this, even for a relationship you are relieved to leave, is common, not a sign you are overreacting.' },
-      { heading: 'Why it can feel like grief, even when it is a relief', body: 'Studies of couples separating, including in low-stakes moments like an airport goodbye, find the same attachment-related distress researchers see in other kinds of loss: protest, searching, a pull back towards the person even when the relationship was not working. Relief and grief showing up together is a known pattern, not a contradiction.' },
-      { heading: 'Rebuilding a sense of self, on purpose', body: 'Research on self-concept after a breakup finds that people often describe themselves in fewer, less clear terms right afterwards, something researchers call a loss of self-concept clarity. Deliberately reconnecting with interests, friendships and routines that predate the relationship, rather than waiting to "feel like yourself" first, is one of the more consistent ways people rebuild that clarity.' },
-      { heading: 'A timeline that is not a straight line', body: 'Tracking people\'s mood after a breakup over weeks and months shows real ups and downs rather than a steady climb back to normal. A hard day two months in does not mean you have gone backwards. It is part of how adjustment to this kind of loss normally looks.' },
-    ],
-    tryIt: { label: 'Try the Self-soothing kit', to: '/tools?tool=self-soothing' },
-    references: [
-      'Fraley, R. C. & Shaver, P. R. (1998). Airport separations: a naturalistic study of adult attachment dynamics in separating couples. Journal of Personality and Social Psychology, 75(5), 1198 to 1212.',
-      'Slotter, E. B., Gardner, W. L. & Finkel, E. J. (2010). Who am I without you? The influence of romantic breakup on the self-concept. Personality and Social Psychology Bulletin, 36(2), 147 to 160.',
-      'Sbarra, D. A. & Emery, R. E. (2005). The emotional sequelae of nonmarital relationship dissolution: analysis of change and intraindividual variability over time. Personal Relationships, 12(2), 213 to 232.',
-    ],
-  },
-  {
-    id: 'trust-after-being-let-down',
-    category: 'relationships',
-    title: 'Trust after being let down',
-    summary: 'Why one broken trust can make everyone feel riskier, and how trust tends to actually get rebuilt.',
-    minutes: 5,
-    sections: [
-      { heading: 'Trust is a bet, not just a feeling', body: 'Researchers who study trust across different fields converge on a similar definition: a willingness to be vulnerable to someone else\'s actions, based on a positive expectation of them. Being let down does not just hurt in the moment, it updates that expectation, which is exactly why it can make trusting the next person feel riskier too.' },
-      { heading: 'Why it generalises further than it should', body: 'One person\'s broken trust can quietly turn into a wider belief, "people always let you down", that then gets applied to people who have not actually done anything to deserve it. It can help to separate what actually happened from the broader story you are now telling yourself about everyone, not just the one person involved.' },
-      { heading: 'Trust rebuilds in small, testable pieces', body: 'Research on repairing trust, including after a specific violation, finds that it is rebuilt gradually, through small, consistent actions that match what someone says, rather than restored all at once by an apology or a promise. The same applies to trusting new people: small, low-stakes tests tend to work better than deciding to trust fully right away.' },
-      { heading: 'Staying open without ignoring the evidence', body: 'Healthy caution after being let down is different from deciding, in advance, that everyone will do the same thing. The aim is to keep noticing actual evidence as it comes in, good and bad, rather than either assuming the worst every time or forcing yourself back to full trust before it is earned.' },
-    ],
-    tryIt: { label: 'Open Rejection reframe', to: '/tools?tool=rejection-reframe' },
-    references: [
-      'Rousseau, D. M., Sitkin, S. B., Burt, R. S. & Camerer, C. (1998). Not so different after all: a cross-discipline view of trust. Academy of Management Review, 23(3), 393 to 404.',
-      'Lewicki, R. J. & Bunker, B. B. (1996). Developing and maintaining trust in work relationships. In Kramer, R. M. & Tyler, T. R. (eds.), Trust in Organizations. Sage.',
-      'Simpson, J. A. (2007). Psychological foundations of trust. Current Directions in Psychological Science, 16(5), 264 to 268.',
     ],
   },
   {
@@ -875,6 +785,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   ...WORRY_READS,
   ...LOW_MOOD_READS,
   ...STRESS_READS,
+  ...RELATIONSHIP_READS,
   ...DEEP_GUIDES,
   ...CLINICAL_GUIDES,
   ...WELLBEING_MAP_GUIDES,
@@ -1009,28 +920,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'why-breakups-hurt',
-    category: 'relationships',
-    subtopic: 'Breakups and endings',
-    title: 'Why a breakup hurts so much',
-    summary: 'Why the end of a relationship can feel physical, and what tends to help in the first weeks.',
-    minutes: 5,
-    sections: [
-      { heading: 'It hurts in the body too', body: 'Brain imaging studies show that being rejected by someone you love activates areas linked with physical pain, craving and reward. The ache in your chest, poor sleep and loss of appetite are real effects, not overreacting.' },
-      { heading: 'Like withdrawal', body: 'A close partner becomes part of how your body regulates stress. When they are gone, the mind keeps reaching for them: checking their profile, replaying memories, wanting to talk. That pull fades with time and distance.' },
-      { heading: 'Many feelings at once', body: 'Sadness, anger, relief, guilt and hope can all show up in the same day. Even if you chose to end it, you can still grieve what you hoped the relationship would be.' },
-      { heading: 'What helps early on', body: 'Keep the basics steady: sleep, food, movement and daylight. Let a few people know what is happening. Limit what keeps the wound open, such as checking their social media. Expect waves rather than a straight line.' },
-      { heading: 'When to get more support', body: 'If after several weeks you cannot function at work or at home, feel hopeless, or have thoughts of harming yourself, talk to a doctor or therapist. If you feel unsafe, get help now.' },
-    ],
-    tryIt: { label: "Open I'm heartbroken", to: '/moments/heartbreak' },
-    talkPrompt: 'My relationship has ended and I am finding it really hard.',
-    references: [
-      'Fisher, H. E., Brown, L. L., Aron, A., Strong, G. & Mashek, D. (2010). Reward, addiction, and emotion regulation systems associated with rejection in love. Journal of Neurophysiology, 104(1), 51 to 60.',
-      'Kross, E., Berman, M. G., Mischel, W., Smith, E. E. & Wager, T. D. (2011). Social rejection shares somatosensory representations with physical pain. Proceedings of the National Academy of Sciences, 108(15), 6270 to 6275.',
-      'Sbarra, D. A. & Hazan, C. (2008). Coregulation, dysregulation, self-regulation: an integrative analysis and empirical agenda for understanding adult attachment, separation, loss, and recovery. Personality and Social Psychology Review, 12(2), 141 to 167.',
-    ],
-  },
-  {
     id: 'wanting-to-text-your-ex',
     category: 'relationships',
     subtopic: 'Breakups and endings',
@@ -1049,28 +938,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     references: [
       'Bowen, S. & Marlatt, A. (2009). Surfing the urge: brief mindfulness-based intervention for college student smokers. Psychology of Addictive Behaviors, 23(4), 666 to 671.',
       'Marshall, T. C. (2012). Facebook surveillance of former romantic partners: associations with postbreakup recovery and personal growth. Cyberpsychology, Behavior, and Social Networking, 15(10), 521 to 526.',
-    ],
-  },
-  {
-    id: 'rebuilding-after-a-breakup',
-    category: 'relationships',
-    subtopic: 'Breakups and endings',
-    title: 'Rebuilding yourself after a breakup',
-    summary: 'Small, steady ways to feel more like yourself again, at your own pace.',
-    minutes: 5,
-    sections: [
-      { heading: 'Who am I without us?', body: 'After a long relationship, routines, friends and even your sense of self can be shared. Feeling a bit lost is common, and research links a clearer sense of who you are with feeling better after a breakup.' },
-      { heading: 'Notice what is still yours', body: 'Make a short list of things you enjoyed before or during the relationship that are still yours: interests, people, places, values. Pick one to reconnect with this week.' },
-      { heading: 'Make sense of it, kindly', body: 'Writing about the relationship and what you learned, without blaming yourself or them, can help you move from going over it to understanding it. Short sessions work better than hours of replaying.' },
-      { heading: 'Build new small routines', body: 'Fill the gaps the relationship left with small, regular things: a weekly call with a friend, a walk at the same time each day, a class. Routines give the week shape while feelings settle.' },
-      { heading: 'Dating again, when you are ready', body: 'There is no right timeline. You might be ready when you can think about the past relationship without it taking over your day, and when you want to meet someone rather than needing to fill a gap.' },
-    ],
-    tryIt: { label: "Open I can't stop thinking about them", to: '/moments/thinking-about-them' },
-    talkPrompt: 'I want to start feeling like myself again after my breakup.',
-    references: [
-      'Slotter, E. B., Gardner, W. L. & Finkel, E. J. (2010). Who am I without you? The influence of romantic breakup on the self-concept. Personality and Social Psychology Bulletin, 36(2), 147 to 160.',
-      'Larson, G. M. & Sbarra, D. A. (2015). Participating in research on romantic breakups promotes emotional recovery via changes in self-concept clarity. Social Psychological and Personality Science, 6(4), 399 to 406.',
-      'Lewandowski, G. W. & Bizzoco, N. M. (2007). Addition through subtraction: growth following the dissolution of a low quality relationship. The Journal of Positive Psychology, 2(1), 40 to 54.',
     ],
   },
 ];
@@ -1118,7 +985,7 @@ for (const guide of LIBRARY_GUIDES) {
 }
 
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide) || WORRY_READS.includes(guide) || LOW_MOOD_READS.includes(guide) || STRESS_READS.includes(guide)) continue;
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide) || WORRY_READS.includes(guide) || LOW_MOOD_READS.includes(guide) || STRESS_READS.includes(guide) || RELATIONSHIP_READS.includes(guide)) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(

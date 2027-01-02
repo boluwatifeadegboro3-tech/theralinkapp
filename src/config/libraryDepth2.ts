@@ -68,36 +68,6 @@ Write your prediction down before a step and check it afterwards. The gap betwee
       'Craske, M. G. et al. (2014). Maximizing exposure therapy: an inhibitory learning approach. Behaviour Research and Therapy, 58, 10 to 23.',
     ],
   },
-  'attachment-relationships': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Attachment theory began with John Bowlby and Mary Ainsworth's work on how infants respond to separation from caregivers. Later researchers, including Cindy Hazan and Phillip Shaver, showed that similar patterns appear in adult romantic relationships.
-
-Research usually describes attachment on two dimensions rather than fixed types. Attachment anxiety is worry about rejection and a strong need for reassurance. Attachment avoidance is discomfort with closeness and a strong pull towards independence. Everyone sits somewhere on both.
-
-Attachment patterns are fairly stable, but they do change. Long-term studies show people can become more secure through supportive relationships and through therapy. This is sometimes called "earned security".`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "My attachment style is fixed for life." Patterns can shift with new experiences and reflection.
-- "Anxious and avoidant people should never be together." These pairings can be hard, but with awareness and communication many work well.
-- "Secure people never feel insecure." Secure people still feel worried at times. They are usually better at saying so and asking for reassurance directly.
-- "It's all my parents' fault." Early care matters, but temperament, later relationships and life events shape attachment too.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- When I feel distant from someone I love, do I tend to move closer or pull away?
-- What do I most fear in a close relationship?
-- What helps me feel secure with another person?
-- What would I like a partner or friend to understand about how I react under stress?`,
-      },
-    ],
-    extraReferences: [
-      'Hazan, C. & Shaver, P. (1987). Romantic love conceptualized as an attachment process. Journal of Personality and Social Psychology, 52(3), 511 to 524.',
-      'Mikulincer, M. & Shaver, P. R. (2016). Attachment in Adulthood (2nd ed.). Guilford Press.',
-    ],
-  },
   'grief-has-no-timeline': {
     sections: [
       {
@@ -213,35 +183,6 @@ Research on continuing bonds shows that staying connected to the person who died
     ],
     extraReferences: [
       'Klass, D., Silverman, P. R. & Nickman, S. (1996). Continuing Bonds: New Understandings of Grief. Taylor & Francis.',
-    ],
-  },
-  'trust-after-being-let-down': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `Research on trust describes it as a willingness to be vulnerable based on expectations about how another person will behave. It is built from repeated experiences of someone being reliable, honest and caring, and it can be damaged quickly by a single serious breach.
-
-Rebuilding trust after a betrayal, such as infidelity, takes time, and there is no fixed timetable. It usually depends on the person who broke trust taking responsibility, being open, and showing consistent change over time. Apologies alone are rarely enough without changed behaviour.
-
-Being let down repeatedly, especially in childhood, can make it harder to trust anyone. This is a protective response, not a character flaw, and it can soften with safe relationships and support.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "If I forgive, I have to trust them again." Forgiveness and trust are different. You can let go of resentment without giving someone access to hurt you again.
-- "Trusting again means pretending it didn't happen." Rebuilt trust usually includes honest talk about what happened.
-- "I should be able to trust everyone equally." Trust is earned and can differ between people.
-- "Being cautious means I'm damaged." Caution after being hurt is understandable.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- What would this person need to do, consistently, for me to feel safer?
-- Have they shown any of that so far?
-- Who in my life has been reliable, and what do they do that helps?
-- Am I avoiding closeness with everyone because of one person?`,
-      },
-    ],
-    extraReferences: [
-      'Rempel, J. K., Holmes, J. G. & Zanna, M. P. (1985). Trust in close relationships. Journal of Personality and Social Psychology, 49(1), 95 to 112.',
     ],
   },
   'fear-of-failure': {
@@ -530,38 +471,6 @@ Grounding techniques, such as using the senses, naming the date and noticing you
     ],
     extraReferences: [
       'Ehlers, A. & Clark, D. M. (2000). A cognitive model of posttraumatic stress disorder. Behaviour Research and Therapy, 38(4), 319 to 345.',
-    ],
-  },
-  'healthy-vs-unhealthy-relationships': {
-    sections: [
-      {
-        heading: 'What the research says',
-        body: `John Gottman's research on couples found that healthy relationships are not those without conflict, but those where partners repair after arguments, show regular appreciation and treat each other with respect. He identified criticism, contempt, defensiveness and stonewalling as strong predictors of relationship breakdown.
-
-Evan Stark's work on coercive control showed that abuse is often a pattern of controlling behaviour rather than isolated incidents: monitoring, isolating someone from friends and family, controlling money, and making threats. Coercive control is now a criminal offence in several countries.
-
-Research shows abuse happens across all ages, genders, sexualities, cultures and income levels. It is never the fault of the person experiencing it.`,
-      },
-      {
-        heading: 'Common myths',
-        body: `- "If they don't hit me, it isn't abuse." Emotional, financial and controlling behaviour can be abuse too.
-- "Jealousy shows how much they love me." Intense jealousy and checking up on you are signs of control, not love.
-- "Healthy couples never argue." All couples argue. What matters is how they argue and repair.
-- "I would just leave if it were bad." Leaving can be hard and sometimes dangerous. Support services can help plan safely.`,
-      },
-      {
-        heading: 'Questions to ask yourself',
-        body: `- Do I feel safe and respected in this relationship?
-- Can I see friends and family freely?
-- Can I disagree without fear?
-- If a friend described this relationship to me, what would I think?
-
-If you feel afraid of a partner, a domestic abuse helpline can talk things through confidentially.`,
-      },
-    ],
-    extraReferences: [
-      'Gottman, J. M. & Silver, N. (1999). The Seven Principles for Making Marriage Work. Crown.',
-      'Stark, E. (2007). Coercive Control: How Men Entrap Women in Personal Life. Oxford University Press.',
     ],
   },
   'self-esteem-evidence': {
