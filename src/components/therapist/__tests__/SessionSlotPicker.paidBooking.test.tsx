@@ -5,12 +5,14 @@ const mockUser = vi.hoisted(() => ({ id: "client-1" }));
 const invoke = vi.hoisted(() => vi.fn(() => Promise.resolve({ data: { url: "https://checkout.stripe.com/x" }, error: null })));
 const rpc = vi.hoisted(() => vi.fn());
 const role = vi.hoisted(() => ({ value: "client" }));
+const fee = vi.hoisted(() => ({ value: { amount: 60, currency: "gbp", chargeable: true } as { amount: number; currency: string; chargeable: boolean } | null }));
+vi.mock("@/hooks/useSavedSessionFee", () => ({ useSavedSessionFee: () => ({ fee: fee.value, loading: false, failed: false, reload: vi.fn() }) }));
 vi.mock("@/lib/auth", () => ({ useAuth: () => ({ user: mockUser, userRole: role.value }) }));
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     rpc,
     functions: { invoke },
-    from: () => ({ select: () => ({ eq: () => ({ eq: () => ({ gt: () => ({ order: () => Promise.resolve({
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: () => Promise.resolve({ data: { therapist_user_id: "t-1" }, error: null }), eq: () => ({ gt: () => ({ order: () => Promise.resolve({
       data: [{ id: "p1", slot_1: new Date(Date.now() + 86400000).toISOString(), slot_2: null, slot_3: null,
         duration_minutes: 50, message: null, status: "pending", created_at: new Date().toISOString(),
         therapist_client_id: "tc-1", session_fee: 60, fee_currency: "gbp" }], error: null }) }) }) }) }) }),
@@ -42,5 +44,11 @@ describe("SessionSlotPicker paid booking", () => {
     await waitFor(() => expect(rpc).toHaveBeenCalledWith("accept_session_slot_proposal", { p_proposal_id: "p1", p_slot_index: 1 }));
     expect(invoke).not.toHaveBeenCalledWith("book-paid-session", expect.anything());
     role.value = "client";
+  });
+
+  it("asks about fees and books nothing while the therapist has not set a price", async () => {
+    fee.value = null;
+    render(<SessionSlotPicker therapistClientId="tc-1" />);
+    expect(await screen.findByRole("button", { name: /ask about fees/i })).toBeDisabled();
   });
 });

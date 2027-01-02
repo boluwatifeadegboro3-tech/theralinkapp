@@ -34,15 +34,16 @@ export function SessionSlotPicker({ therapistClientId }: SessionSlotPickerProps)
   const say = useSay();
   const { user, userRole } = useAuth();
   // Admin accounts book without paying; the booking rules enforce the same on the server.
-  const [therapistId, setTherapistId] = useState<string | null>(null);
+  const [owner, setOwner] = useState<{ of: string; id: string | null } | null>(null);
   useEffect(() => {
     let active = true;
-    setTherapistId(null);
-    void supabase.from('therapist_clients').select('therapist_user_id').eq('id', therapistClientId).maybeSingle().then(({ data, error }) => { if (active && !error) setTherapistId(data?.therapist_user_id ?? null); });
+    void supabase.from('therapist_clients').select('therapist_user_id').eq('id', therapistClientId).maybeSingle().then(({ data, error }) => { if (active && !error) setOwner({ of: therapistClientId, id: data?.therapist_user_id ?? null }); });
     return () => { active = false; };
   }, [therapistClientId]);
+  const therapistId = owner?.of === therapistClientId ? owner.id : null;
   const saved = useSavedSessionFee(therapistId);
-  const canBook = !!therapistId && !saved.loading && !saved.failed && sessionBookingAllowed(saved.fee);
+  const feeKnown = !!therapistId && !saved.loading && !saved.failed;
+  const canBook = feeKnown && sessionBookingAllowed(saved.fee);
   const needsPayment = (p: SlotProposal) => !!p.session_fee && userRole !== 'admin';
   const { t } = useTranslation('therapist');
   const [proposals, setProposals] = useState<SlotProposal[]>([]);
@@ -201,7 +202,7 @@ export function SessionSlotPicker({ therapistClientId }: SessionSlotPickerProps)
             <ul className="mt-2 divide-y divide-border">
               {slots.map(([index, time]) => {
                 const when = format(new Date(time as string), 'EEE d MMM, HH:mm');
-                const act = !canBook ? say('Ask about fees') : pays ? say('Pay & book') : t('scheduling.acceptSlot');
+                const act = feeKnown && !canBook ? say('Ask about fees') : pays ? say('Pay & book') : t('scheduling.acceptSlot');
                 return (
                   <li key={index} className="flex items-center justify-between gap-3 py-3">
                     <span className="min-w-0 text-[16px] font-semibold text-foreground">{when}</span>
