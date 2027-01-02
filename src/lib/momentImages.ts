@@ -51,6 +51,8 @@ export const MOMENT_IMAGES: Record<string, string> = {
   'cant-sleep': sleep,
   'bad-dream': mistyRiver,
   'waiting-for-news': calmLakeImg,
+  'switch-off-work': sunriseHillsImg,
+  'about-to-snap': stones,
   numb,
   anxious: anxiety,
   overthinking,

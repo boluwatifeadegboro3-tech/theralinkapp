@@ -3,7 +3,7 @@ import { useMomentState, useMomentNavigate } from '@/hooks/useMomentState';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, ArrowLeft, MessageCircle } from 'lucide-react';
+import { Plus, ArrowLeft, Check, Glasses, Hand, Heart, HandHeart, MessageCircle, Mail, PenLine, Users } from 'lucide-react';
 import { theraFromMoment } from '@/lib/momentContinuity';
 import { AnimatePresence } from 'framer-motion';
 import { SoftTransition } from '@/components/transitions/SoftTransition';
@@ -17,27 +17,103 @@ import { toast } from '@/hooks/use-toast';
 import { noteGuestWritingNotSaved } from '@/hooks/useMomentWritingSave';
 import { noticeWriting } from '@/lib/crisisWatch';
 import { saveToolEntry } from '@/lib/toolEntry';
+import { GuidedStepsMoment, type GuidedStep } from '@/components/moments/GuidedStepsMoment';
+import { clearActiveActivity } from '@/lib/activeActivity';
+import { useSay } from '@/i18n/plain';
+import { Button } from '@/components/ui/button';
 
-type Step = 'offload' | 'thinking' | 'plan' | 'parked';
+type Step = 'feet' | 'offload' | 'thinking' | 'plan' | 'wait' | 'body' | 'parked';
+
+const KINDS = ['Too many things to do', 'Too many people need me', 'Too much going on inside me', 'Too much noise around me', "I don't know, just everything"];
+const PEOPLE = 1, INSIDE = 2, NOISE = 3;
+
+const SETTLE: GuidedStep = { icon: Hand, label: 'Put both feet on the floor', body: 'Lean back so that the chair holds you. Let your breath out slowly, three times. Nothing else has to happen in this minute.', waitForTap: true };
+const BODY: GuidedStep = { icon: Heart, label: 'One thing for your body', body: 'Pick one and do it now.', kind: 'choice', field: 'for_my_body', single: true, options: ['Drink a glass of water', 'Eat something', 'Go outside for five minutes', 'Lie down for ten'] };
+const END_NOTE = 'Everything is still there, but you are only doing one thing. If most days are like this, something has to be taken off you. "Stress, and how to bring it down" in the Library shows where to begin. If you can\'t go on, open Get help now.';
+
+/** What helps depends on what there is too much of; lists have their own screens below. */
+const BRANCHES: Record<number, GuidedStep[]> = {
+  [PEOPLE]: [
+    SETTLE,
+    { icon: Users, label: 'Who needs what?', body: 'Write each name, and what they need today. Not what they may need. Often it is less than it feels like.', kind: 'write', field: 'who_needs_what' },
+    { icon: Mail, label: 'Who comes first, and who can wait?', body: 'Choose one person to begin with. Send the others one line.', copyText: "I've seen this. I'll get back to you tomorrow.", waitForTap: true },
+    BODY,
+  ],
+  [INSIDE]: [
+    SETTLE,
+    { icon: HandHeart, label: 'Name it, and let it be there', body: 'Say what is there, one word at a time: angry, afraid, sad, tired. You are not trying to make it go. Put your hand where you feel it most, and wait a minute.', durationSeconds: 60 },
+    { icon: PenLine, label: 'What set it off?', body: 'Write the last thing that happened before it became too much. Just one line.', kind: 'write', field: 'set_off', notAPlan: true },
+    BODY,
+  ],
+  [NOISE]: [
+    SETTLE,
+    { icon: Glasses, label: 'Make it quieter', body: 'Go somewhere with less sound or light, if you can. A toilet, a staircase, outside. If you want more, "Too much noise and light" is its own Moment.', waitForTap: true },
+    BODY,
+  ],
+};
 
 const SAGE = 'hsl(var(--sage))';
 const INK = 'hsl(var(--forest))';
 
+const OPTION = 'flex min-h-12 w-full items-center gap-3 rounded-2xl border-[1.5px] px-4 py-3 text-left text-[15px] font-semibold text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest';
+const CARD = 'rounded-3xl border border-card-border bg-card px-5 py-6 text-center shadow-soft';
+const MAIN_BUTTON = 'h-14 w-full rounded-full text-[16px]';
+
+/** Asks first what there is too much of, because a list does not help everyone. */
 export default function Overwhelmed() {
-  const { t, i18n } = useTranslation('moments');
+  const { t } = useTranslation('moments');
+  const say = useSay();
   usePageMeta({
     title: t('overwhelmed.pageMeta.title').replace(/\.\s*Theralink$/, ''),
     description:
-      'Name the loudest thing, write down everything else that is piling up, and let Theralink help you pick one small thing to start with.',
+      'Find out what kind of too much it is, put it down, and let Theralink help you pick one small thing to start with.',
   });
+  const [searchParams] = useSearchParams();
+  const [kind, setKind] = useMomentState<number | null>('kind', null);
+  const branch = kind === null ? undefined : BRANCHES[kind];
+
+  if (kind === null && searchParams.get('reflect') !== '1') {
+    return (
+      <MomentChrome hero={{ title: say('Everything is too much'), kicker: t('overwhelmed.resumeTitle', "I'm overwhelmed") }}>
+        <div className={CARD}>
+          <h2 className="font-display text-[23px] leading-tight text-foreground">{say('What kind of too much is it?')}</h2>
+          <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{say("You don't have to sort out all of it.")}</p>
+          <div className="mt-5 grid gap-2">
+            {KINDS.map((label, i) => (
+              <button key={label} type="button" className={`${OPTION} border-border bg-background hover:border-forest/40`} onClick={() => { clearActiveActivity('overwhelmed'); setKind(i); }}>{say(label)}</button>
+            ))}
+          </div>
+        </div>
+      </MomentChrome>
+    );
+  }
+  if (branch) {
+    return (
+      <GuidedStepsMoment
+        momentId="overwhelmed" route="/moments/overwhelmed" resumeTitle="Everything is too much" toolType="moment_overwhelmed" savesOnlyWriting
+        headingPlain="When everything" headingEmphasis="is too much" subtitle="" howItWorks=""
+        steps={branch} endNote={() => say(END_NOTE)}
+      />
+    );
+  }
+  return <ListFlow />;
+}
+
+/** Write it all down, get one place to start, and let the rest wait. */
+function ListFlow() {
+  const { t, i18n } = useTranslation('moments');
+  const say = useSay();
   const navigate = useMomentNavigate();
   const { user } = useAuth();
   const [guestEnded, setGuestEnded] = useState<GuestAnswer | null>(null);
   const [searchParams] = useSearchParams();
 
-  const [step, setStep] = useMomentState<Step>('step', 'offload');
+  const [step, setStep] = useMomentState<Step>('step', 'feet');
   const [items, setItems] = useMomentState<string[]>('items', ['']);
   const [plan, setPlan] = useMomentState<{ pick: string; step: string; why: string } | null>('plan', null);
+  const [canWait, setCanWait] = useMomentState<string[]>('canWait', []);
+  const [forBody, setForBody] = useMomentState<string | null>('forBody', null);
+  const others = [...new Set(items.map((x) => x.trim()).filter((x) => x && x !== plan?.pick))];
   const savingRef = useRef(false);
   const savedRef = useRef<{ id: string | null; entry: Record<string, string> } | null>(null);
 
@@ -74,11 +150,11 @@ export default function Overwhelmed() {
   };
 
   /** Adds what they were given to start with to the same saved entry. */
-  const saveStep = async (next: { pick: string; step: string }) => {
+  const saveStep = async (next: { pick: string; step: string }, waiting: string[] = []) => {
     const saved = savedRef.current;
     if (!user?.id || !saved?.id) return;
     await supabase.from('user_tool_entries')
-      .update({ entry_data: { ...saved.entry, start_with: next.pick, next_step: next.step } })
+      .update({ entry_data: { ...saved.entry, start_with: next.pick, next_step: next.step, ...(waiting.length ? { can_wait: waiting.join('\n') } : {}) } })
       .eq('id', saved.id).eq('user_id', user.id)
       .then(() => undefined, () => undefined);
   };
@@ -153,12 +229,15 @@ export default function Overwhelmed() {
     <MomentChrome
       strongCrisisLink={guestEnded === 'worse'}
       hero={guestEnded ? undefined : {
-        title: step === 'plan' ? t('overwhelmed.planHeading')
+        title: step === 'feet' ? say('Everything is too much')
+          : step === 'wait' || step === 'body' ? t('overwhelmed.planHeading')
+          : step === 'plan' ? t('overwhelmed.planHeading')
           : step === 'parked' ? t('overwhelmed.parkedHeading')
           : <>{t('overwhelmed.offloadHeadingPlain')} <em>{t('overwhelmed.offloadHeadingEmphasis')}</em>{t('overwhelmed.offloadHeadingTail')}</>,
-        kicker: t('overwhelmed.kickerTwo', "I'm overwhelmed · 2 short steps"),
-        step: step === 'plan' || step === 'parked' ? 2 : 1,
-        total: 2,
+        kicker: t('overwhelmed.resumeTitle', "I'm overwhelmed"),
+        compact: step !== 'feet',
+        step: { feet: 1, offload: 2, thinking: 2, plan: 3, wait: 4, body: 5, parked: 5 }[step],
+        total: 5,
       }}
     >
       <div className="pb-2">
@@ -181,6 +260,16 @@ export default function Overwhelmed() {
       </div>
 
       <AnimatePresence mode="wait">
+      {step === 'feet' && (
+        <SoftTransition key="feet" intent="crisis">
+          <div className={CARD}>
+            <h2 className="font-display text-[23px] leading-tight text-foreground">{say(SETTLE.label)}</h2>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{say(SETTLE.body)}</p>
+          </div>
+          <Button size="lg" className={`mt-6 ${MAIN_BUTTON}`} onClick={() => setStep('offload')}>{t('newMoments.next', 'Next')}</Button>
+        </SoftTransition>
+      )}
+
       {step === 'offload' && (
         <SoftTransition key="offload" intent="crisis">
           <div className="space-y-2 mt-4">
@@ -263,20 +352,20 @@ export default function Overwhelmed() {
           <div className="mt-7 flex flex-col items-center gap-3">
             <button
               type="button"
-              onClick={() => setStep('parked')}
+              onClick={() => setStep(others.length ? 'wait' : 'body')}
               className="w-full px-5 py-3.5 rounded-full text-[14px] font-medium transition-opacity hover:opacity-90"
               style={{ background: INK, color: 'hsl(var(--cream))' }}
             >
               {t('overwhelmed.okayStartThere')}
             </button>
             {(() => {
-              const others = items.map((x) => x.trim()).filter(Boolean);
-              if (others.length < 2) return null;
+              const all = items.map((x) => x.trim()).filter(Boolean);
+              if (all.length < 2) return null;
               return (
                 <div className="mt-2 w-full text-center">
                   <p className="text-[13px] font-semibold text-foreground">{t('overwhelmed.ratherAnother', 'Rather start with another?')}</p>
                   <div className="mt-2 flex flex-wrap justify-center gap-2">
-                    {others.map((item) => {
+                    {all.map((item) => {
                       const on = item === plan.pick;
                       return (
                         <button
@@ -310,11 +399,45 @@ export default function Overwhelmed() {
         </SoftTransition>
       )}
 
+      {step === 'wait' && (
+        <SoftTransition key="wait" intent="crisis">
+          <div className={CARD}>
+            <h2 className="font-display text-[23px] leading-tight text-foreground">{say('What can wait until tomorrow?')}</h2>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{say('Tap everything that will be all right until tomorrow.')}</p>
+            <div className="mt-5 grid gap-2" role="group" aria-label={say('What can wait until tomorrow?')}>
+              {others.map((item) => {
+                const on = canWait.includes(item);
+                return (
+                  <button key={item} type="button" aria-pressed={on} className={`${OPTION} ${on ? 'border-forest bg-forest/[0.06]' : 'border-border bg-background'}`} onClick={() => setCanWait(on ? canWait.filter((x) => x !== item) : [...canWait, item])}>
+                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-[1.5px] ${on ? 'border-forest bg-forest text-primary-foreground' : 'border-border'}`} aria-hidden="true">{on && <Check className="h-3.5 w-3.5" strokeWidth={3} />}</span>
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+          <Button size="lg" className={`mt-6 ${MAIN_BUTTON}`} onClick={() => { if (plan && canWait.length) void saveStep(plan, canWait.filter((x) => others.includes(x))); setStep('body'); }}>{t('newMoments.next', 'Next')}</Button>
+        </SoftTransition>
+      )}
+
+      {step === 'body' && (
+        <SoftTransition key="body" intent="crisis">
+          <div className={CARD}>
+            <h2 className="font-display text-[23px] leading-tight text-foreground">{say(BODY.label)}</h2>
+            <p className="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">{say(BODY.body)}</p>
+            <div className="mt-5 grid gap-2" role="group" aria-label={say(BODY.label)}>
+              {BODY.options?.map((option) => (
+                <button key={option} type="button" aria-pressed={forBody === option} className={`${OPTION} ${forBody === option ? 'border-forest bg-forest/[0.06]' : 'border-border bg-background'}`} onClick={() => setForBody(option)}>{say(option)}</button>
+              ))}
+            </div>
+          </div>
+          <Button size="lg" className={`mt-6 ${MAIN_BUTTON}`} onClick={() => setStep('parked')}>{t('newMoments.finish', 'Finish this Moment')}</Button>
+        </SoftTransition>
+      )}
+
       {step === 'parked' && (
         <SoftTransition key="parked" intent="crisis" className="flex-1 flex flex-col items-center justify-center text-center">
-          {!guestEnded && <p className="text-[13px]" style={{ color: 'hsl(var(--ink-soft))' }}>
-            {t('overwhelmed.parkedBody')}
-          </p>}
+          {!guestEnded && <div role="note" className="mx-auto mb-6 w-full max-w-md rounded-2xl border border-card-border bg-card px-4 py-3.5 text-left text-[15px] leading-relaxed text-foreground">{say(END_NOTE)}</div>}
           <MomentReflection momentId="overwhelmed" onGuestEnd={(answer) => { setGuestEnded(answer); window.scrollTo(0, 0); }} engaged={items.some((s) => !!s.trim())} theraRef={items.map((s) => s.trim()).filter(Boolean).join('\n')} />
         </SoftTransition>
       )}

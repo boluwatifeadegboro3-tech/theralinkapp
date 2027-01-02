@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { MERGED_READS } from '@/lib/retired';
+import { STRESS_READS } from '../stressReads';
 import { LIBRARY_GUIDES } from '../libraryGuides';
 import { HUMAN_WELLBEING_MAP, WELLBEING_MAP_GUIDES } from '../humanWellbeingMap';
 
 /** Areas whose overview, and some topics, gave way to fuller reads. */
-const merged = (id: string) => MERGED_READS[`wellbeing-${id}`];
+const merged = (id: string) =>
+  MERGED_READS[`wellbeing-${id}`] ?? STRESS_READS.find((read) => read.id === `wellbeing-${id}`)?.id;
 
 describe('human wellbeing coverage', () => {
   it('contains all 36 life areas, each with more than three substantive themes', () => {

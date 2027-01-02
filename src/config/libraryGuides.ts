@@ -33,6 +33,7 @@ import { REMAINING_REWRITES_6 } from './libraryGuidesClinical24';
 import { SLEEP_READS } from './sleepReads';
 import { WORRY_READS } from './worryReads';
 import { LOW_MOOD_READS } from './lowMoodReads';
+import { STRESS_READS } from './stressReads';
 import { GUIDE_DEPTH_1 } from './libraryDepth1';
 import { GUIDE_DEPTH_2 } from './libraryDepth2';
 import { GUIDE_DEPTH_3 } from './libraryDepth3';
@@ -211,54 +212,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     references: ["Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press."],
   },
   {
-    id: 'work-stress',
-    category: 'work-and-money',
-    subtopic: "Work and study stress",
-    title: "When work or study feels like too much",
-    summary: "Stress at work or study is a signal about demands and resources, not a sign that you are failing.",
-    minutes: 4,
-    sections: [
-      { heading: "Demands and control", body: "Stress rises when demands are high and you have little say. Look for one small area you can influence." },
-      { heading: "Recover between efforts", body: "Short breaks and clear finishing times help more than pushing through for hours." },
-      { heading: "Talk to someone", body: "A manager, tutor or colleague may not know how stretched you are until you tell them." },
-    ],
-    tryIt: { label: "Try Getting unstuck", to: '/tools?tool=task-deescalator' },
-    talkPrompt: "Work or study is really stressing me out. Can you help me sort through it?",
-    references: ["Karasek, R. (1979). Job demands, job decision latitude, and mental strain. Administrative Science Quarterly, 24(2), 285 to 308."],
-  },
-  {
-    id: 'exam-and-deadline-anxiety',
-    category: 'work-and-money',
-    subtopic: "Work and study stress",
-    title: "Exams, deadlines and performance anxiety",
-    summary: "Some nerves help you focus. Too much makes it hard to think. There are ways to bring it down.",
-    minutes: 4,
-    sections: [
-      { heading: "Your body is getting ready", body: "A racing heart before an exam is your body preparing. Slow breathing out tells it you are safe enough." },
-      { heading: "Plan in small pieces", body: "Break revision or a project into short blocks with clear endings." },
-      { heading: "One result is not your worth", body: "A grade or review is information about one moment, not a verdict on you." },
-    ],
-    tryIt: { label: 'Open Park the worry', to: '/tools?tool=park-the-worry' },
-    talkPrompt: "I am anxious about an exam or a deadline. Can we talk it through?",
-    references: ["Putwain, D. W. (2008). Deconstructing test anxiety. Emotional and Behavioural Difficulties, 13(2), 141 to 155."],
-  },
-  {
-    id: 'switching-off-after-work',
-    category: 'work-and-money',
-    subtopic: "Work and study stress",
-    title: "Switching off after work or study",
-    summary: "When your mind keeps working after you stop, rest never quite arrives.",
-    minutes: 4,
-    sections: [
-      { heading: "Close the day", body: "Write down what is unfinished and the first step for tomorrow. Your mind can let go once it is on paper." },
-      { heading: "A clear ending", body: "Change clothes, take a short walk or tidy your space to mark the end of the day." },
-      { heading: "Protect some hours", body: "Choose times when messages wait. Most things can." },
-    ],
-    tryIt: { label: "Check your energy", to: '/tools?tool=energy-audit' },
-    talkPrompt: "I cannot switch off from work or study. Can you help?",
-    references: ["Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221."],
-  },
-  {
     id: 'body-image',
     category: 'body-image-and-eating',
     subtopic: "Body image",
@@ -307,65 +260,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     tryIt: { label: "Try the Self-soothing kit", to: '/tools?tool=self-soothing' },
     talkPrompt: "I have been having a hard time around food and my feelings. Can we talk gently about it?",
     references: ["Tylka, T. L. (2006). Development and psychometric evaluation of a measure of intuitive eating. Journal of Counseling Psychology, 53(2), 226 to 240."],
-  },
-  {
-    id: 'too-much-to-do',
-    category: 'pressure-and-overload',
-    subtopic: 'Overwhelm and too much to do',
-    title: 'When everything feels like too much',
-    summary: 'Overwhelm is a signal that your load is bigger than your capacity right now, not proof you are failing.',
-    minutes: 4,
-    sections: [
-      { heading: 'What overwhelm does', body: 'When too many demands pile up, the brain struggles to hold them all at once. Thinking narrows, everything feels equally urgent, and starting anything becomes hard.' },
-      { heading: 'Get it out of your head', body: 'Write every task down in one place. A list you can see takes less effort to carry than one you keep rehearsing.' },
-      { heading: 'Make it smaller', body: 'Break one task into steps so small they feel almost too easy. The first step only needs to be possible, not impressive.' },
-      { heading: 'One thing, then pause', body: 'Choose a single step, do it, and stop to notice that it is done before picking the next.' },
-    ],
-    tryIt: { label: 'Break a task into small steps', to: '/tools?tool=task-deescalator' },
-    talkPrompt: 'I feel overwhelmed by everything I have to do. Can you help me make it feel more manageable?',
-    references: [
-      'Allen, D. (2001). Getting Things Done. Viking.',
-      'Masicampo, E. J. & Baumeister, R. F. (2011). Consider it done! Plan making can eliminate the cognitive effects of unfulfilled goals. Journal of Personality and Social Psychology, 101(4), 667 to 683.',
-    ],
-  },
-  {
-    id: 'what-is-urgent',
-    category: 'pressure-and-overload',
-    subtopic: 'Overwhelm and too much to do',
-    title: 'Working out what is genuinely urgent',
-    summary: 'Under pressure everything feels urgent. A few honest questions can show what truly needs you today.',
-    minutes: 4,
-    sections: [
-      { heading: 'Urgent is not the same as important', body: 'Urgent means it has a real deadline soon. Important means it matters to you or someone you care about. Many things feel urgent only because they are loud.' },
-      { heading: 'Ask three questions', body: 'What happens if this waits until tomorrow? Who is actually affected? Is the deadline real, or one I set for myself?' },
-      { heading: 'Sort, do not judge', body: 'Put each task in one of four groups: do today, schedule, ask someone else, or let go. Letting go is a valid choice.' },
-      { heading: 'Protect one block', body: 'Give the truly urgent task one protected block of time, then let yourself stop.' },
-    ],
-    tryIt: { label: 'Plan a focus block', to: '/tools?tool=focus-block' },
-    talkPrompt: 'Everything feels urgent and I can\'t tell what to do first. Can you help me sort it?',
-    references: [
-      'Covey, S. R. (1989). The 7 Habits of Highly Effective People. Free Press.',
-      'Zhu, M., Yang, Y. & Hsee, C. K. (2018). The mere urgency effect. Journal of Consumer Research, 45(3), 673 to 690.',
-    ],
-  },
-  {
-    id: 'decision-fatigue',
-    category: 'pressure-and-overload',
-    subtopic: 'Overwhelm and too much to do',
-    title: 'When every decision feels heavy',
-    summary: 'Making many choices in a day wears down your ability to make the next one. That is tiredness, not weakness.',
-    minutes: 4,
-    sections: [
-      { heading: 'Why choices tire you', body: 'Each decision uses attention. After many, even small choices like what to eat can feel impossible.' },
-      { heading: 'Decide once', body: 'Set simple defaults for repeated choices, such as a usual breakfast or a fixed time for emails, so you are not deciding them again each day.' },
-      { heading: 'Good enough is allowed', body: 'For most choices, picking an option that meets your needs is enough. Searching for the perfect one costs more than it gives.' },
-      { heading: 'Choose when you are fresher', body: 'Leave bigger decisions for a time when you are rested, if you can.' },
-    ],
-    tryIt: { label: 'Set a few small goals', to: '/tools?tool=micro-goals' },
-    talkPrompt: 'I\'m struggling to make decisions and feel worn out by it. Can we talk it through?',
-    references: [
-      'Schwartz, B. et al. (2002). Maximizing versus satisficing. Journal of Personality and Social Psychology, 83(5), 1178 to 1197.',
-    ],
   },
   {
     id: 'unrealistic-expectations',
@@ -424,25 +318,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
     references: [
       'Festinger, L. (1954). A theory of social comparison processes. Human Relations, 7(2), 117 to 140.',
       'Hayes, S. C., Strosahl, K. D. & Wilson, K. G. (2012). Acceptance and Commitment Therapy (2nd ed.). Guilford Press.',
-    ],
-  },
-  {
-    id: 'rest-without-guilt',
-    category: 'pressure-and-overload',
-    subtopic: 'Rest, guilt and burnout',
-    title: 'Resting without guilt',
-    summary: 'Rest is not a reward you have to earn. It is part of what makes everything else possible.',
-    minutes: 4,
-    sections: [
-      { heading: 'Productivity guilt', body: 'If you feel guilty when you stop, you may have learned that your worth depends on what you get done. That belief is common and it can be unlearned.' },
-      { heading: 'Rest is maintenance', body: 'Bodies and minds need recovery to function. Rest prevents burnout rather than causing you to fall behind.' },
-      { heading: 'Notice the guilt, rest anyway', body: 'You do not have to wait for the guilt to go before you rest. Let it be there and rest anyway.' },
-      { heading: 'Different kinds of rest', body: 'Sleep is one kind. Others include quiet, time outside, fun, connection, and a break from screens.' },
-    ],
-    tryIt: { label: 'Check your energy', to: '/tools?tool=energy-audit' },
-    talkPrompt: 'I feel guilty whenever I try to rest. Can you help me with that?',
-    references: [
-      'Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221.',
     ],
   },
   {
@@ -558,26 +433,6 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
       'Linehan, M. M. (2014). DBT Skills Training Manual (2nd ed.). Guilford Press.',
       'Lieberman, M. D. et al. (2007). Putting feelings into words: affect labeling disrupts amygdala activity. Psychological Science, 18(5), 421 to 428.',
       'Siegel, D. J. (1999). The Developing Mind. Guilford Press.',
-    ],
-  },
-  {
-    id: 'burnout-rest',
-    alsoIn: [{ category: 'pressure-and-overload', subtopic: 'Rest, guilt and burnout' }],
-    category: 'burnout',
-    title: 'Burnout and real rest',
-    summary: 'What burnout is, and the different kinds of rest that refill you.',
-    minutes: 5,
-    sections: [
-      { heading: 'What burnout is', body: 'Burnout is described as exhaustion, growing distance or cynicism about work or caring, and a sense of being less effective. It builds from long periods of demand without enough recovery.' },
-      { heading: 'Recovery is active', body: 'Research on recovery from work points to four things: psychological detachment, relaxation, mastery (learning something unrelated), and control over your own time.' },
-      { heading: 'Different kinds of rest', body: 'Sleep is only one. Others include sensory rest (less noise and screens), social rest (time with people who ask nothing of you), and creative rest (time in nature or with art).' },
-      { heading: 'Start with one boundary', body: 'A fixed finishing time, a phone free first hour, or a protected lunch break are small, testable changes.' },
-    ],
-    tryIt: { label: 'Try the energy audit', to: '/tools?tool=energy-audit' },
-    references: [
-      'Maslach, C. & Leiter, M. P. (2016). Understanding the burnout experience. World Psychiatry, 15(2), 103 to 111.',
-      'Sonnentag, S. & Fritz, C. (2007). The Recovery Experience Questionnaire. Journal of Occupational Health Psychology, 12(3), 204 to 221.',
-      'World Health Organization (2019). Burn-out an "occupational phenomenon": ICD-11.',
     ],
   },
   {
@@ -1019,6 +874,7 @@ export const LIBRARY_GUIDES: LibraryGuide[] = [
   ...SLEEP_READS,
   ...WORRY_READS,
   ...LOW_MOOD_READS,
+  ...STRESS_READS,
   ...DEEP_GUIDES,
   ...CLINICAL_GUIDES,
   ...WELLBEING_MAP_GUIDES,
@@ -1262,7 +1118,7 @@ for (const guide of LIBRARY_GUIDES) {
 }
 
 for (const guide of LIBRARY_GUIDES) {
-  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide) || WORRY_READS.includes(guide) || LOW_MOOD_READS.includes(guide)) continue;
+  if (guide.id.startsWith('wellbeing-') || GUIDE_REWRITES[guide.id] || CLINICAL_GUIDES.includes(guide) || SLEEP_READS.includes(guide) || WORRY_READS.includes(guide) || LOW_MOOD_READS.includes(guide) || STRESS_READS.includes(guide)) continue;
   const depth = THEME_DEPTH[guide.category];
   if (!depth || guide.sections.some((sec) => sec.heading === 'In everyday life')) continue;
   guide.sections.push(

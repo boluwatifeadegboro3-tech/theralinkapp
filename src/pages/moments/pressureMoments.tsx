@@ -1,8 +1,9 @@
 import { AlarmClock, CirclePause, Compass, Eye, Footprints, Hand, Heart, ListChecks, ListX, Megaphone, MessageCircleHeart, MessageSquare, Minimize2, PenLine, Scale, ShieldAlert, Sofa, Sprout, Undo2, Users } from 'lucide-react';
 import { GuidedStepsMoment } from '@/components/moments/GuidedStepsMoment';
 import { usePageMeta } from '@/hooks/usePageMeta';
+import { useSay } from '@/i18n/plain';
 
-type Def = Parameters<typeof GuidedStepsMoment>[0] & { meta: { title: string; description: string } };
+type Def = Parameters<typeof GuidedStepsMoment>[0] & { meta: { title: string; description: string }; /** Shown before "How are you now?". */ closing?: string };
 
 /** Help-first Moments for everyday pressure: calm the body, one practical step, then optional writing. */
 export const PRESSURE_MOMENTS: Record<string, Def> = {
@@ -48,12 +49,20 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: 'Rest is not a reward for finishing everything. It is part of how you keep going.',
     howItWorks: 'Guilt about rest is a habit, not a fact. Noticing it and resting anyway teaches your mind that rest is safe.',
     steps: [
-      { icon: Heart, label: 'Notice the guilt', body: 'Say: "I notice I feel guilty for resting." Just name it.', doneLabel: 'I said it', waitForTap: true },
-      { icon: Sofa, label: 'Choose real rest', body: 'Pick any that fit.', kind: 'choice', field: 'rest_choice', options: ['Sit or lie comfortably', 'Listen to something quiet', 'Have a drink or step outside'] },
-      { icon: PenLine, label: 'Your permission', body: 'Write yourself permission to rest.', kind: 'write', field: 'permission', placeholder: 'I can pause now. What would support me is…' },
-      { icon: AlarmClock, label: 'Set a time and rest', body: 'Set a timer for twenty minutes and rest. The list will still be there.', doneLabel: "I'm resting", waitForTap: true },
+      {
+        icon: Megaphone, label: 'What does the guilt say?', body: 'Pick any that fit.', kind: 'choice', field: 'guilt_says',
+        options: ['There is still so much to do', 'Others have it harder', "I haven't earned it", "Someone thinks I'm lazy"],
+        optionKeywords: [['to do', 'list', 'tasks', 'work', 'housework', 'unfinished'], ['others', 'worse', 'harder', 'everyone else'], ['earn', 'deserve', 'not done enough'], ['lazy', 'judge', 'they think', 'people think']],
+      },
+      { icon: PenLine, label: 'There is still so much to do', body: 'Write the three things that are calling the loudest. They are on paper now, and they will be there in twenty minutes.', kind: 'write', field: 'waiting', onlyFor: [0], notAPlan: true },
+      { icon: Scale, label: 'Others have it harder', body: 'That may be true. Your being tired does not help any of them. Who would you be easier to be with if you had rested?', onlyFor: [1], waitForTap: true, notAPlan: true },
+      { icon: Heart, label: "I haven't earned it", body: 'Nobody has to earn sleep or water. Rest is the same kind of thing. What would you say to a friend who had had your week?', onlyFor: [2], waitForTap: true, notAPlan: true },
+      { icon: MessageSquare, label: "Someone thinks I'm lazy", body: "Did they say it, or are you guessing? If they said it, you can answer later. You don't have to win that talk before you are allowed to sit down.", onlyFor: [3], waitForTap: true, notAPlan: true },
+      { icon: Compass, label: 'What kind of tired are you?', body: 'Pick any that fit.', kind: 'choice', field: 'kind_of_tired', options: ['My body is tired: lie down', 'My head is full: go outside, or do something with your hands', "I've had enough of people: be alone", "I've been alone: ring somebody"] },
+      { icon: AlarmClock, label: 'Twenty minutes', body: "Theralink keeps the time. If the guilt comes, say \"There you are\", and stay where you are. You don't need to enjoy it. You only need to stay.", durationSeconds: 1200, keepsTime: true },
       ],
-    finishLabel: 'I am going to rest', doneText: "Rest is a need, not a reward.",
+    closing: 'You rested, and nothing fell down. It gets easier each time you do it. If you are tired however much you rest, talk to a doctor.',
+    finishLabel: '', doneText: '',
   },
   'feeling-stuck': {
     meta: { title: 'Feeling stuck', description: 'When you feel stuck in life or in a task: get moving physically, see one option and take one small step.' },
@@ -105,19 +114,21 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
     subtitle: 'The voice that says you are not doing enough rarely counts what you have done.',
     howItWorks: 'Noticing what you have done balances the list of what you have not. Deciding what is enough gives you a finish line.',
     steps: [
-      { icon: ListX, label: 'Stop adding to the list', body: 'Close the list for a moment. Nothing new goes on it until you have finished this.' },
-      { icon: PenLine, label: 'Your done list', body: 'Write three things you did today. Getting up counts.', kind: 'write', field: 'done', placeholder: 'Today I…' },
       {
-        icon: Scale, label: "Set today's enough", body: 'Pick any that fit. One or two things are enough for today.', kind: 'choice', field: 'enough_today',
-        options: ['Meet a basic need', 'Choose one essential task', 'Let a non-urgent task wait'],
-        optionTags: ['For a basic need', 'For one task', 'For letting things wait'],
-        optionKeywords: [['eat', 'drink', 'shower', 'sleep', 'rest', 'basic'], ['task', 'one thing', 'essential', 'must', 'deadline'], ['wait', 'later', 'tomorrow', 'not urgent', 'can wait']],
+        icon: CirclePause, label: 'Where does it come from today?', body: 'Pick any that fit.', kind: 'choice', field: 'comes_from',
+        options: ['I got less done than I planned', 'I compared myself with someone', 'Someone said something', "I can't do as much as I used to", "It's just always there"],
+        optionKeywords: [['planned', 'list', 'less done', 'behind', 'unfinished'], ['compare', 'everyone else', 'they have', 'instagram', 'others'], ['said', 'told me', 'comment', 'criticised', 'boss'], ['used to', 'ill', 'tired', 'pain', 'energy', 'before'], ['always', 'never enough']],
       },
-      { icon: Sofa, label: 'Do it now', body: 'Eat, drink, wash or rest. Do it now, then come back.', onlyFor: [0], doneLabel: 'Done', waitForTap: true },
-      { icon: ListChecks, label: 'The one task', body: 'Write the one thing that matters today. When it is done, today is enough.', kind: 'write', field: 'one_task', placeholder: 'Today my one thing is…', onlyFor: [1] },
-      { icon: AlarmClock, label: 'What can wait', body: 'Write what can wait, and until when.', kind: 'write', field: 'can_wait', placeholder: '… can wait until…', onlyFor: [2] },
+      { icon: ListChecks, label: 'What did you do today?', body: 'Write three things. What nobody saw counts too: getting up, waiting on the phone, not shouting. Leave out the word "only".', kind: 'write', field: 'done', placeholder: 'Today I…' },
+      { icon: ListX, label: 'I got less done than I planned', body: 'Was it a plan for the day that you had, or for a day without interruptions? Cross out what there was never room for.', onlyFor: [0], waitForTap: true, notAPlan: true },
+      { icon: Eye, label: 'I compared myself with someone', body: "You saw their best moment, and compared it with your whole day. What don't you know about theirs?", onlyFor: [1], waitForTap: true, notAPlan: true },
+      { icon: MessageSquare, label: 'Someone said something', body: 'Write what they actually said, word for word. Is there one useful thing in it? Keep that, and leave the rest with them.', kind: 'write', field: 'they_said', onlyFor: [2], notAPlan: true },
+      { icon: Scale, label: "I can't do as much as I used to", body: 'The same things cost more now. Measure with the energy that you had today, and not with the energy that you used to have.', onlyFor: [3], waitForTap: true, notAPlan: true },
+      { icon: PenLine, label: 'What is enough for today?', body: 'Write one or two things. On a hard day it may be a shower and something warm to eat. If you have already done them, today is finished.', kind: 'write', field: 'enough_today' },
+      { icon: Heart, label: 'Say it', body: "Out loud, or just with your lips: \"That is enough for today.\" Your mind may object. It doesn't have to agree.", doneLabel: 'I said it', waitForTap: true },
       ],
-    finishLabel: 'That is enough for today', doneText: "Your worth is not measured by the length of your completed list.",
+    closing: 'The day is allowed to be finished. If you often feel worthless, whatever you do, tell a doctor or therapist. That can be helped.',
+    finishLabel: '', doneText: '',
   },
   "disappointing-people": {
     meta: { title: "Scared of disappointing people", description: "When you fear letting someone down: calm the worry, check the facts and decide what is yours to carry." },
@@ -234,7 +245,8 @@ export const PRESSURE_MOMENTS: Record<string, Def> = {
 };
 
 export function PressureMoment({ id }: { id: keyof typeof PRESSURE_MOMENTS }) {
-  const { meta, ...props } = PRESSURE_MOMENTS[id];
+  const say = useSay();
+  const { meta, closing, ...props } = PRESSURE_MOMENTS[id];
   usePageMeta(meta);
-  return <GuidedStepsMoment {...props} />;
+  return <GuidedStepsMoment {...props} endNote={closing ? () => say(closing) : undefined} />;
 }

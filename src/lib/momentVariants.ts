@@ -28,6 +28,7 @@ const v = (label: string, body: string, extra: Omit<StepVariant, 'label' | 'body
 export const MOMENT_VARIANTS: Record<string, (StepVariant[] | undefined)[]> = {
   // Reviewed by a clinician word for word, so it never changes between visits.
   panicky: Array.from({ length: 12 }, () => []),
+  'about-to-snap': Array.from({ length: 8 }, () => []),
   'fear-of-failure': [
     undefined,
     [v('What are you really afraid of?', 'Finish the sentence: "If this goes wrong, I am scared it means…" Then ask: is that really true?'),
@@ -46,16 +47,6 @@ export const MOMENT_VARIANTS: Record<string, (StepVariant[] | undefined)[]> = {
      v('How firm?', 'You can be warm and firm at the same time.', { options: ['Warm and firm', 'Short and simple', 'A no with an alternative'] })],
     [v('Your words', 'Write it as you would say it out loud.', { placeholder: 'I appreciate you asking, but…' }),
      v('Draft your message', 'Keep it short. You do not owe a long explanation.', { placeholder: 'Thanks, I am not able to…' })],
-  ],
-  'rest-guilt': [
-    [v('Name the voice', 'Whose voice says you have not earned rest? Notice it, without arguing.'),
-     v('Rest is a need', 'Say: "Rest is how I keep going, not a reward I have to earn."')],
-    [v('What kind of tired?', 'Body tired, mind tired, or people tired? Choose rest that matches.'),
-     v('Real rest, not scrolling', 'Pick something that actually restores you: a nap, a bath, a walk, quiet music.')],
-    [v('How long?', 'Choose a length you can protect.', { options: ['Fifteen minutes', 'Half an hour', 'The rest of the evening'] }),
-     v('Protect it', 'What will help you rest without interruption?', { options: ['Phone in another room', 'Tell someone I am resting', 'Set a gentle alarm'] })],
-    [v('Your permission slip', 'Write it as if to a friend who needs rest.', { placeholder: 'You are allowed to rest because…' }),
-     v('After resting', 'What will rest make easier later today?', { placeholder: 'After resting I will be able to…' })],
   ],
   'feeling-stuck': [
     [v('Change the scene', 'Stand up, open a window, or move to another room for one minute.'),
@@ -76,15 +67,6 @@ export const MOMENT_VARIANTS: Record<string, (StepVariant[] | undefined)[]> = {
      v('Make it easier', 'Which change would help most?', { options: ['Plan when I will do it', 'Tell someone my plan', 'Make it more enjoyable'] })],
     [v('Your next attempt', 'When and how will you start again?', { placeholder: 'I will start again on… by…' }),
      v('Plan for the hard part', 'What usually gets in the way, and what will you do then?', { placeholder: 'If… happens, I will…' })],
-  ],
-  'not-enough': [
-    undefined,
-    [v('What you carried', 'Name three things you handled today, including the invisible ones like worry or care.'),
-     v('Count the small things', 'Meals, messages, getting dressed, looking after someone. They all count.')],
-    [v('Good enough for today', 'What would make today good enough?', { options: ['One task done', 'Looking after myself', 'Resting without guilt'] }),
-     v('Let something wait', 'Which can safely wait until tomorrow?', { options: ['A non-urgent message', 'Tidying', 'A task with no deadline'] })],
-    [v('Proof you did enough', 'Write a short list of what you did today.', { placeholder: 'Today I managed to…' }),
-     v('What you would tell a friend', 'If a friend did what you did today, what would you say to them?', { placeholder: 'I would tell them…' })],
   ],
   'disappointing-people': [
     undefined,

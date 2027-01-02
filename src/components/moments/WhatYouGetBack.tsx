@@ -90,6 +90,14 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     worth_knowing: "You cannot keep everyone happy all the time. Disappointing someone is not the same as hurting them.",
     this_week: "Notice one time you said yes only to avoid disappointing someone.",
   },
+  switch_off_work: {
+    worth_knowing: 'A task you have written down with its next step is easier for the mind to let go of. That is why a clear last line at work helps the evening.',
+    this_week: 'Before you stop work, write the first thing you will do tomorrow.',
+  },
+  about_to_snap: {
+    worth_knowing: 'Anger fades sooner when your body calms down than when you let it out. Twenty minutes apart is often enough to talk.',
+    this_week: 'Agree with the people at home what you will say when you need a minute, before you need it.',
+  },
   waiting_for_news: {
     worth_knowing: 'Waiting can be harder than bad news, because there is nothing to do yet. It helps to know when the answer can come and when you will look.',
     this_week: 'Look only at the times you chose, and ask about it once if the day has passed.',

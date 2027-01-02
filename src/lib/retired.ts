@@ -27,6 +27,24 @@ export const MERGED_READS: Record<string, string> = {
   'wellbeing-low-mood': 'depression',
   'wellbeing-low-mood-sadness-emptiness-and-numbness': 'why-do-i-feel-numb',
   'how-to-get-motivated-when-depressed': 'low-mood-action',
+  'what-is-urgent': 'too-much-to-do',
+  'not-knowing-where-to-start': 'too-much-to-do',
+  'how-to-stop-feeling-overwhelmed': 'too-much-to-do',
+  'wellbeing-stress-overwhelm-too-much-to-hold-at-once': 'too-much-to-do',
+  'wellbeing-stress-overwhelm-accumulated-stress-and-lack-of-downtime': 'wellbeing-stress-overwhelm',
+  'wellbeing-stress-overwhelm-decision-fatigue-and-constant-urgency': 'decision-fatigue',
+  'wellbeing-stress-overwhelm-work-study-and-family-pressure': 'work-stress',
+  'how-to-handle-exam-stress': 'exam-and-deadline-anxiety',
+  'resting-without-earning': 'rest-without-guilt',
+  'guilt-unfinished-tasks': 'rest-without-guilt',
+  'learning-to-slow-down': 'rest-without-guilt',
+  'why-do-i-feel-guilty-resting': 'rest-without-guilt',
+  'wellbeing-perfectionism-rest-guilt-and-all-or-nothing-effort': 'rest-without-guilt',
+  'burnout-and-exhaustion': 'burnout-rest',
+  'wellbeing-burnout-recovery': 'burnout-rest',
+  'how-to-deal-with-burnout': 'burnout-rest',
+  'wellbeing-burnout-recovery-recognising-depletion': 'burnout-rest',
+  'wellbeing-burnout-recovery-work-study-and-social-exhaustion': 'burnout-rest',
   'wellbeing-sleep-rest': 'sleep',
   'wellbeing-sleep-rest-difficulty-falling-asleep': 'sleep',
   'wellbeing-sleep-rest-night-waking-and-racing-thoughts': 'racing-mind-at-night',
@@ -47,6 +65,7 @@ export const RETIRED_PRACTICES = new Set([
   'Five Senses Reset', // 5-4-3-2-1 Grounding
   'Savouring a Good Moment', // Savour a Moment
   'Wind-Down for Sleep', // Wind-Down Hour
+  'Short Muscle Relaxation', // Progressive Muscle Relaxation
 ]);
 
 export const isListedPractice = (practice: { name: string }): boolean => !RETIRED_PRACTICES.has(practice.name);

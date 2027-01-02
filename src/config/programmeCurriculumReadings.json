@@ -2283,18 +2283,18 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
           },
           {
-            "guideId": "work-stress",
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "stress-and-your-body",
             "sectionIndex": 1
           }
         ]
@@ -2303,8 +2303,8 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -2316,15 +2316,15 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           }
         ]
       },
@@ -2332,8 +2332,8 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2341,15 +2341,15 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -2361,8 +2361,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2370,19 +2370,19 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "work-stress",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
           }
         ]
       }
@@ -2406,23 +2406,23 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           }
         ]
       },
@@ -2430,8 +2430,8 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -2443,15 +2443,15 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           }
         ]
       },
@@ -2459,8 +2459,8 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2468,15 +2468,15 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -2488,8 +2488,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2497,19 +2497,19 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "work-stress",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
           }
         ]
       }
@@ -2533,19 +2533,19 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           }
         ]
       },
@@ -2553,8 +2553,8 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -2566,15 +2566,15 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           }
         ]
       },
@@ -2582,8 +2582,8 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2591,15 +2591,15 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -2611,8 +2611,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2620,19 +2620,19 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
-          },
-          {
-            "guideId": "work-stress",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
           }
         ]
       }
@@ -2647,27 +2647,27 @@
         "title": "Transitioning Your Attention",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
-            "guideId": "work-stress",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 1
           },
           {
@@ -2680,24 +2680,24 @@
         "title": "Grounding Your Presence",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           }
         ]
       },
@@ -2709,8 +2709,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2718,18 +2718,18 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "work-stress",
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "stress-and-your-body",
             "sectionIndex": 1
           }
         ]
@@ -2749,24 +2749,24 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "work-stress",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 1
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "work-stress",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "work-stress",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           }
         ]
       },
@@ -2774,20 +2774,20 @@
         "title": "Finding Your Inner Resource",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "learning-to-slow-down",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
@@ -2795,11 +2795,11 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           }
         ]
       },
@@ -2812,31 +2812,31 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "switching-off-after-work",
             "sectionIndex": 2
           },
           {
-            "guideId": "work-stress",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           }
         ]
       }
@@ -2855,20 +2855,20 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "work-stress",
+            "guideId": "stress-and-your-body",
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2876,7 +2876,7 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -2884,8 +2884,8 @@
         "title": "Mindful Release Techniques",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "switching-off-after-work",
@@ -2897,14 +2897,14 @@
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "work-stress",
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "stress-and-your-body",
             "sectionIndex": 1
           }
         ]
@@ -2913,32 +2913,32 @@
         "title": "Creating a Mental Boundary",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "work-stress",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "switching-off-after-work",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "switching-off-after-work",
             "sectionIndex": 3
           },
           {
             "guideId": "work-stress",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 1
           },
           {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "switching-off-after-work",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "work-stress",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 0
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 6
           }
         ]
       }
@@ -3514,8 +3514,8 @@
         "title": "Understand: Notice the day in your body",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3527,7 +3527,7 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -3539,8 +3539,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3557,15 +3557,15 @@
         "readings": [
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "learning-to-slow-down",
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3581,8 +3581,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3609,8 +3609,8 @@
         "title": "Understand: A longer breath out",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3618,7 +3618,7 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3630,16 +3630,16 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
             "sectionIndex": 0
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3655,16 +3655,16 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3680,8 +3680,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3712,8 +3712,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3721,7 +3721,7 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -3729,8 +3729,8 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3750,8 +3750,8 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3759,7 +3759,7 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3775,16 +3775,16 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
             "sectionIndex": 3
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3812,7 +3812,7 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -3824,8 +3824,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 2
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3842,11 +3842,11 @@
         "readings": [
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -3862,8 +3862,8 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3895,11 +3895,11 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 2
+            "sectionIndex": 4
           }
         ]
       },
@@ -3907,16 +3907,16 @@
         "title": "Gently Letting Go of the Day's Grip",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
             "sectionIndex": 2
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -3924,7 +3924,7 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -3960,16 +3960,16 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
             "sectionIndex": 3
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 3
+            "guideId": "wellbeing-stress-overwhelm",
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -4006,8 +4006,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-attention-neurodivergence",
@@ -4026,8 +4026,8 @@
         "title": "Acknowledging the Body's Language",
         "readings": [
           {
-            "guideId": "learning-to-slow-down",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 2
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
@@ -4035,11 +4035,11 @@
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-stress-overwhelm",
-            "sectionIndex": 0
+            "sectionIndex": 2
           }
         ]
       },
@@ -7856,27 +7856,27 @@
         "readings": [
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -7885,31 +7885,31 @@
         "readings": [
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -7918,22 +7918,22 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -7943,27 +7943,27 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -7972,31 +7972,31 @@
         "readings": [
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -8005,31 +8005,31 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
           }
         ]
       },
@@ -8038,31 +8038,31 @@
         "readings": [
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           }
         ]
       },
@@ -8071,7 +8071,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "healthy-boundaries",
@@ -8079,22 +8079,22 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
+            "guideId": "burnout-rest",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -8104,23 +8104,23 @@
         "readings": [
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           }
         ]
       },
@@ -8129,30 +8129,30 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -8173,14 +8173,14 @@
           },
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -8189,12 +8189,12 @@
         "title": "Energy Is Not Just Physical",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "healthy-boundaries",
@@ -8202,14 +8202,14 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -8218,24 +8218,24 @@
         "title": "High-Cost Activities (Obvious Drains)",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           }
         ]
       },
@@ -8243,28 +8243,28 @@
         "title": "Hidden Energy Drains (The Real Problem)",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           }
         ]
       },
@@ -8272,24 +8272,24 @@
         "title": "Emotional Labour and Energy Loss",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -8297,28 +8297,28 @@
         "title": "Energy Leaks from Unfinished Business",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "rest-without-guilt",
             "sectionIndex": 1
           },
           {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 4
           }
         ]
       },
@@ -8327,27 +8327,27 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -8355,16 +8355,16 @@
         "title": "Energy Mismanagement vs Overcommitment",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "healthy-boundaries",
@@ -8381,30 +8381,30 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "rest-without-guilt",
+            "guideId": "burnout-rest",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -8413,7 +8413,15 @@
         "title": "The Energy Audit as an Ongoing Practice",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
@@ -8421,15 +8429,7 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -8450,15 +8450,15 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -8467,27 +8467,27 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -8500,27 +8500,27 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 4
           },
           {
             "guideId": "healthy-boundaries",
@@ -8532,20 +8532,20 @@
         "title": "How Micro Breaks Regulate the Nervous System",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -8553,19 +8553,19 @@
         "title": "Attention Recovery and Micro Breaks",
         "readings": [
           {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
             "guideId": "burnout-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -8574,24 +8574,24 @@
         "title": "Micro Breaks for Emotional Load",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "work-stress",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -8600,23 +8600,23 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-rest",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           }
         ]
       },
@@ -8624,23 +8624,23 @@
         "title": "Timing Micro Breaks Correctly",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -8650,23 +8650,23 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           }
         ]
       },
@@ -8674,16 +8674,8 @@
         "title": "Micro Breaks as a Daily Practice",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
@@ -8694,12 +8686,20 @@
             "sectionIndex": 1
           },
           {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       }
@@ -8718,20 +8718,20 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -8747,15 +8747,15 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -8764,24 +8764,24 @@
         "title": "Boundaries as Energy Protection",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           }
         ]
       },
@@ -8794,60 +8794,10 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          }
-        ]
-      },
-      {
-        "title": "Emotional Boundaries",
-        "readings": [
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "healthy-boundaries",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
-          }
-        ]
-      },
-      {
-        "title": "Performance Boundaries",
-        "readings": [
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "healthy-boundaries",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
             "sectionIndex": 3
           },
           {
@@ -8855,8 +8805,58 @@
             "sectionIndex": 0
           },
           {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
+          }
+        ]
+      },
+      {
+        "title": "Emotional Boundaries",
+        "readings": [
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "healthy-boundaries",
+            "sectionIndex": 2
+          },
+          {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 7
+          }
+        ]
+      },
+      {
+        "title": "Performance Boundaries",
+        "readings": [
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "healthy-boundaries",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 4
           }
         ]
       },
@@ -8864,19 +8864,19 @@
         "title": "Saying No Without Over-Explaining",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -8885,12 +8885,12 @@
         "title": "Boundaries and Relationships",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "healthy-boundaries",
@@ -8901,7 +8901,7 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -8910,24 +8910,24 @@
         "title": "Maintaining Boundaries Under Pressure",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           }
         ]
       },
@@ -8935,24 +8935,24 @@
         "title": "Boundaries as Self-Respect",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       }
@@ -8968,31 +8968,31 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
           }
         ]
       },
@@ -9001,15 +9001,15 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
@@ -9017,11 +9017,11 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           }
         ]
       },
@@ -9030,15 +9030,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 4
           },
           {
             "guideId": "rest-without-guilt",
@@ -9046,7 +9038,15 @@
           },
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "rest-without-guilt",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           },
           {
             "guideId": "healthy-boundaries",
@@ -9059,30 +9059,30 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "rest-without-guilt",
             "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -9092,31 +9092,31 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -9125,30 +9125,30 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -9158,27 +9158,27 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           }
         ]
       },
@@ -9187,30 +9187,30 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
             "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -9220,27 +9220,27 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "rest-without-guilt",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
           }
         ]
       },
@@ -9249,31 +9249,31 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       }
@@ -9289,27 +9289,27 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           }
         ]
       },
@@ -9321,12 +9321,12 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
@@ -9334,7 +9334,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           }
         ]
       },
@@ -9346,16 +9346,16 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -9368,22 +9368,22 @@
           },
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -9392,7 +9392,7 @@
         "title": "Stopping Before Exhaustion",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
@@ -9400,16 +9400,16 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
             "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           }
         ]
       },
@@ -9422,22 +9422,22 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -9450,24 +9450,24 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
+            "guideId": "work-stress",
+            "sectionIndex": 1
+          },
+          {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 7
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           }
         ]
       },
@@ -9475,8 +9475,8 @@
         "title": "Productivity Without Self-Pressure",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
@@ -9487,12 +9487,12 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           }
         ]
       },
@@ -9500,23 +9500,23 @@
         "title": "Recovery Is Part of Productivity",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "rest-without-guilt",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -9529,23 +9529,23 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -9561,32 +9561,32 @@
         "title": "Why Recovery Is Not a One-Time Event",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
+            "guideId": "burnout-rest",
+            "sectionIndex": 0
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -9594,24 +9594,24 @@
         "title": "What Recovery Actually Means",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           }
         ]
       },
@@ -9619,24 +9619,24 @@
         "title": "Why Recovery Feels Unproductive (But Is Not)",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
             "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 2
           }
         ]
       },
@@ -9644,24 +9644,24 @@
         "title": "Recovery Happens in States, Not Activities",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
-          },
-          {
             "guideId": "burnout-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -9669,28 +9669,28 @@
         "title": "Micro-Recovery vs Deep Recovery",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
             "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
           }
         ]
       },
@@ -9698,20 +9698,20 @@
         "title": "Recovery Requires Consistency, Not Perfection",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "work-stress",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -9719,20 +9719,20 @@
         "title": "Why Recovery Can Feel Uncomfortable at First",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -9740,28 +9740,28 @@
         "title": "Recovery and Identity",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "rest-without-guilt",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
           }
         ]
       },
@@ -9769,32 +9769,32 @@
         "title": "Building Recovery Into Daily Life",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -9802,28 +9802,28 @@
         "title": "Recovery as a Long-Term Practice",
         "readings": [
           {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
             "guideId": "burnout-rest",
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       }
@@ -9839,18 +9839,14 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
             "sectionIndex": 2
           },
           {
@@ -9858,11 +9854,15 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -9871,24 +9871,24 @@
         "title": "The Three Components of Self-Compassion",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
             "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           }
         ]
       },
@@ -9896,27 +9896,27 @@
         "title": "Self-Compassion vs. Self-Pity",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "sectionIndex": 5
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
             "sectionIndex": 0
           }
         ]
@@ -9925,28 +9925,28 @@
         "title": "Managing Perfectionism and People-Pleasing",
         "readings": [
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           }
         ]
       },
@@ -9955,27 +9955,27 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
-            "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           },
           {
             "guideId": "healthy-boundaries",
             "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           }
         ]
       }
@@ -9990,24 +9990,24 @@
         "title": "Prioritizing Restorative Movement",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
           }
         ]
       },
@@ -10015,28 +10015,28 @@
         "title": "Nourishing Your Body for Recovery",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -10044,28 +10044,28 @@
         "title": "The Power of Meaningful Social Connection",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "burnout-rest",
+            "sectionIndex": 5
+          },
+          {
+            "guideId": "rest-without-guilt",
             "sectionIndex": 3
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "sectionIndex": 7
           }
         ]
       },
@@ -10073,20 +10073,12 @@
         "title": "Engaging in Restorative Hobbies and Interests",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
@@ -10094,7 +10086,15 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 1
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "stress-and-your-body",
+            "sectionIndex": 4
           }
         ]
       },
@@ -10102,24 +10102,24 @@
         "title": "Creating a 'Resource Toolkit'",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 4
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       }
@@ -13920,7 +13920,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -13944,7 +13944,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
@@ -13965,7 +13965,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
@@ -13986,7 +13986,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
@@ -13998,7 +13998,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14011,11 +14011,11 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
@@ -14043,7 +14043,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-low-mood-energy-motivation-and-getting-through-the-day",
@@ -14060,7 +14060,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14068,7 +14068,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "depression",
@@ -14089,11 +14089,11 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           }
         ]
       },
@@ -14102,7 +14102,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14110,7 +14110,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           },
           {
             "guideId": "depression",
@@ -14172,7 +14172,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 0
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-emotional-regulation",
@@ -14217,7 +14217,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
@@ -14288,7 +14288,7 @@
         "readings": [
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 3
+            "sectionIndex": 5
           },
           {
             "guideId": "wellbeing-low-mood-losing-enjoyment-and-feeling-disconnected",
@@ -14300,7 +14300,7 @@
           },
           {
             "guideId": "burnout-rest",
-            "sectionIndex": 2
+            "sectionIndex": 7
           }
         ]
       }
@@ -14632,7 +14632,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -14691,7 +14691,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-study-learning",
@@ -15078,11 +15078,11 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-study-learning",
@@ -15103,11 +15103,11 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15128,11 +15128,11 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-study-learning",
@@ -15153,11 +15153,11 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15178,11 +15178,11 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15203,11 +15203,11 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15215,7 +15215,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-study-learning",
@@ -15228,11 +15228,11 @@
         "readings": [
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 1
+            "sectionIndex": 2
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 2
+            "sectionIndex": 3
           },
           {
             "guideId": "wellbeing-digital-life",
@@ -15530,7 +15530,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           }
         ]
       },
@@ -15564,7 +15564,7 @@
           },
           {
             "guideId": "rest-without-guilt",
-            "sectionIndex": 3
+            "sectionIndex": 4
           },
           {
             "guideId": "wellbeing-study-learning",
@@ -33710,20 +33710,20 @@
         "title": "Understand: It doesn't always look dramatic",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -33731,15 +33731,15 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
@@ -33747,8 +33747,8 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -33756,24 +33756,24 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           }
         ]
       },
@@ -33781,16 +33781,16 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "struggling-to-ask-for-help",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -33813,11 +33813,11 @@
         "title": "Understand: Subtract instead of adding",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
@@ -33829,8 +33829,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
           }
         ]
       },
@@ -33838,11 +33838,11 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
@@ -33850,12 +33850,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -33863,24 +33863,24 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           }
         ]
       },
@@ -33888,16 +33888,16 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "struggling-to-ask-for-help",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -33908,8 +33908,8 @@
             "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           }
         ]
       }
@@ -33924,20 +33924,20 @@
         "title": "Understand: You are allowed to be tired",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -33945,11 +33945,11 @@
         "title": "Notice the pattern",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
@@ -33957,12 +33957,12 @@
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -33970,24 +33970,24 @@
         "title": "Practise one useful response",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           },
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           }
         ]
       },
@@ -33995,20 +33995,20 @@
         "title": "Carry it into real life",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "struggling-to-ask-for-help",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           },
           {
             "guideId": "struggling-to-ask-for-help",
@@ -34027,28 +34027,28 @@
         "title": "The subtle language of stress",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 0
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
             "sectionIndex": 3
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
             "guideId": "struggling-to-ask-for-help",
             "sectionIndex": 3
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
           }
         ]
       },
@@ -34056,20 +34056,20 @@
         "title": "When empathy becomes exhaustion",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 2
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
           }
         ]
       },
@@ -34077,20 +34077,20 @@
         "title": "The illusion of endless capacity",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
             "sectionIndex": 2
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           }
         ]
       }
@@ -34105,19 +34105,19 @@
         "title": "The tyranny of the 'shoulds'",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
@@ -34125,8 +34125,8 @@
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           }
         ]
       },
@@ -34134,31 +34134,31 @@
         "title": "Permission to be imperfect",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
+          },
+          {
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 1
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
           },
           {
             "guideId": "struggling-to-ask-for-help",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
-          },
-          {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
             "sectionIndex": 3
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
+          },
+          {
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           }
         ]
@@ -34167,15 +34167,15 @@
         "title": "The power of strategic withdrawal",
         "readings": [
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 1
+            "guideId": "burnout-rest",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
@@ -34183,8 +34183,8 @@
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 0
+            "guideId": "burnout-rest",
+            "sectionIndex": 1
           }
         ]
       }
@@ -34199,23 +34199,23 @@
         "title": "Reclaiming your time: The non-negotiables",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "burnout-and-exhaustion",
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
+          },
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "burnout-rest",
+            "sectionIndex": 6
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -34224,19 +34224,19 @@
         "title": "The healing power of self-compassion",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "rest-without-guilt",
+            "sectionIndex": 7
+          },
+          {
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
             "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
-          },
-          {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           }
         ]
@@ -34245,20 +34245,20 @@
         "title": "Cultivating sustainable rhythms",
         "readings": [
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "burnout-rest",
             "sectionIndex": 0
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
-            "sectionIndex": 3
+            "guideId": "wellbeing-burnout-recovery-returning-without-recreating-the-overload",
+            "sectionIndex": 2
           },
           {
-            "guideId": "wellbeing-burnout-recovery",
+            "guideId": "work-stress",
             "sectionIndex": 1
           },
           {
-            "guideId": "burnout-and-exhaustion",
-            "sectionIndex": 2
+            "guideId": "burnout-rest",
+            "sectionIndex": 3
           }
         ]
       }

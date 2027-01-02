@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { STRESS_READS } from '../stressReads';
 import { LIBRARY_GUIDES } from '../libraryGuides';
 import { MERGED_READS } from '@/lib/retired';
 import { HUMAN_WELLBEING_MAP } from '../humanWellbeingMap';
@@ -9,7 +10,7 @@ const words = (id: string) => {
 };
 
 /** Areas whose overview gave way to a fuller read. */
-const AREAS = HUMAN_WELLBEING_MAP.filter((a) => !MERGED_READS[`wellbeing-${a.id}`]);
+const AREAS = HUMAN_WELLBEING_MAP.filter((a) => !MERGED_READS[`wellbeing-${a.id}`] && !STRESS_READS.some((read) => read.id === `wellbeing-${a.id}`));
 
 describe('Library depth', () => {
   it('has no thin reads', () => {

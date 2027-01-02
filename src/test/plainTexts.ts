@@ -10,7 +10,7 @@ import { AREA_SHORT } from '@/config/libraryThemes';
  */
 type Fields = { fields?: string[]; calls?: Record<string, number[]>; consts?: string[]; /** Every sentence in the file is shown. */ all?: true };
 
-const STEP_FIELDS = ['label', 'body', 'placeholder', 'doneLabel', 'options', 'optionTags', 'resumeTitle'];
+const STEP_FIELDS = ['label', 'body', 'placeholder', 'doneLabel', 'options', 'optionTags', 'resumeTitle', 'copyText', 'closing'];
 const CONTENT: Record<string, Fields> = {
   'src/components/therapist/GuideBriefView.tsx': { consts: ['TAG_WORDS'] },
   'src/components/checkin/CheckInReminder.tsx': { fields: ['label'] },
@@ -83,7 +83,7 @@ for (const file of readdirSync('src/components/tools/new-exercises').filter((f) 
   CONTENT[`src/components/tools/new-exercises/${file}`] = { fields: ['title', 'summary', 'howTo', 'label', 'hint', 'options', 'saveLabel', 'placeholder', 'intro', 'description'] };
 }
 for (const file of readdirSync('src/pages/moments').filter((f) => f.endsWith('.tsx'))) {
-  CONTENT[`src/pages/moments/${file}`] = { fields: [...STEP_FIELDS, 'title'] };
+  CONTENT[`src/pages/moments/${file}`] = { fields: [...STEP_FIELDS, 'title'], consts: ['KINDS', 'END_NOTE'] };
 }
 
 const literal = (node: ts.Node | undefined): string | undefined =>
