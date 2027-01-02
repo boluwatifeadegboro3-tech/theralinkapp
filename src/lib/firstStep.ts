@@ -13,7 +13,7 @@ const STEPS = {
   start: { title: 'Find the one thing to start with', body: 'Write down what is weighing on you, then get help choosing just one.', to: '/moments/overwhelmed' },
   low: { title: 'Pick one small thing', body: "Do it now, then come back. Two minutes counts. It doesn't have to feel good.", to: '/moments/low' },
   lonely: { title: 'Who could you message in the next hour?', body: 'One name is enough. Someone you would be glad to hear from.', to: '/moments/lonely' },
-  heartbreak: { title: 'A plan for this evening', body: 'Evenings are usually the hardest part. What will you do this evening? Go hour by hour if it helps.', to: '/moments/heartbreak' },
+  heartbreak: { title: 'Tonight, hour by hour', body: 'What will you do until you go to bed? Keep it small: soup, a call, a series you know, bed.', to: '/moments/heartbreak' },
   grief: { title: 'Write to them', body: 'Tell them one thing about today, or something you did not get to say.', to: '/moments/grief' },
   anger: { title: 'Say it here first', body: 'Write exactly what you want to say, as strongly as you feel it. Nothing is sent to them.', to: '/moments/anger' },
   anxious: { title: 'What are you worried will happen?', body: 'One sentence is enough.', to: '/moments/anxious' },

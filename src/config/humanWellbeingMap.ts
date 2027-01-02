@@ -2,6 +2,7 @@ import type { LibraryGuide, LibraryGuideCategory } from './libraryGuides';
 import { MERGED_READS } from '../lib/retired';
 import { LOW_MOOD_READS } from './lowMoodReads';
 import { STRESS_READS } from './stressReads';
+import { RELATIONSHIP_READS } from './relationshipReads';
 import TOPIC_DETAILS from './wellbeingTopicDetails.json';
 
 type TopicDetail = { references?: string[]; summary: string; sections: { heading: string; body: string }[] };
@@ -1015,7 +1016,7 @@ const AREA_SUBTOPIC: Record<string, string> = {
 };
 
 /** Areas and topics whose full read lives in a set of its own. */
-const HAS_OWN_READ = new Set([...LOW_MOOD_READS, ...STRESS_READS].map((guide) => guide.id));
+const HAS_OWN_READ = new Set([...LOW_MOOD_READS, ...STRESS_READS, ...RELATIONSHIP_READS].map((guide) => guide.id));
 
 /** One overview for each area, except where a fuller read took its place. */
 export const WELLBEING_MAP_GUIDES: LibraryGuide[] = HUMAN_WELLBEING_MAP.filter(area => !MERGED_READS[`wellbeing-${area.id}`] && !HAS_OWN_READ.has(`wellbeing-${area.id}`)).map(area => ({

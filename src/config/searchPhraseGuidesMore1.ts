@@ -10,28 +10,6 @@ export const SEARCH_HELP = 'If you are in danger now, or think you might act on 
 
 export const SEARCH_PHRASE_GUIDES_1: LibraryGuide[] = [
   {
-    id: 'how-to-calm-down-after-an-argument',
-    category: 'relationships',
-    title: 'How to calm down after an argument',
-    summary: 'What to do in the hour after a row so you do not say more you regret, and how to go back and repair it once you are both calmer.',
-    minutes: 6,
-    references: ['Gottman, J. M., & Silver, N. (1999). The Seven Principles for Making Marriage Work. Crown.', 'Relate. Arguing and conflict. https://www.relate.org.uk'],
-    tryIt: { label: 'Try the "After an argument" Moment', to: '/moments/after-argument' },
-    sections: [
-      { heading: 'Why you cannot think straight yet', body: 'After an argument your body is still in fight mode for a while, often 20 minutes or more. Replaying it, texting more, or trying to win it now usually makes it worse. The first job is to let things cool before you decide anything.' },
-      { heading: 'In the first 20 minutes', body: '- Put physical distance in: another room, a walk round the block.\n- Do not send messages yet. Write them in your notes app instead.\n- Do something practical and absorbing: cook, tidy, shower.\n- If you live together, say one sentence: "I need 30 minutes, then I want to talk."' },
-      { heading: 'Then work out what it was really about', body: 'Arguments are often about something underneath: feeling ignored, not trusted, or carrying more than your share. Write down: what happened, what I felt, and what I needed. The need is usually the part worth talking about.' },
-      { heading: 'Going back to repair', body: '- Start with your part, however small: "I raised my voice, and I am sorry for that."\n- Say the need, not the charge: "I need to know you will tell me if plans change."\n- Ask what it was like for them, and listen without correcting.\n- Agree one thing to do differently next time.' },
-      { heading: 'A small step for today', body: 'Write the message you would send if you were calm. Read it in an hour. Send it only if it still feels fair.' },
-      { heading: 'When to look for more support', body: `If arguments happen often, frighten you, or you feel controlled or unsafe, talk to someone you trust or a domestic abuse service. Relationship counselling can help with repeated conflict. ${SEARCH_HELP}` },
-    ],
-    faq: [
-      { q: 'How long should you wait to talk after an argument?', a: 'Usually at least 20 to 30 minutes, until you both feel calm enough to listen. Agree a time to come back to it so the break does not feel like walking away.' },
-      { q: 'Should I apologise first?', a: 'Owning your part, even a small one, often makes it easier for the other person to own theirs. Apologise for what you did, not for how they feel.' },
-      { q: 'Is it normal to argue a lot?', a: 'Some disagreement is normal. If arguments are frequent, cruel, or leave you afraid, that is worth taking seriously and getting support for.' },
-    ],
-  },
-  {
     id: 'feeling-lonely-at-university',
     category: 'loneliness',
     title: 'Feeling lonely at university',

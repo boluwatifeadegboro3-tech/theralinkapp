@@ -34,7 +34,7 @@ const PRACTICE_GROUPS: { id: string; label: string; categories: Skill['category'
 
 /** Calm photos (the same set the Moments use), picked per group so tiles vary. */
 const GROUP_IMAGES: Record<string, string[]> = {
-  relationships: ['/moments/after-argument', '/moments/thinking-about-them'],
+  relationships: ['/moments/after-argument', '/moments/thinking-about-them', '/moments/no-reply'],
   parenting: ['/moments/too-hard-on-yourself', '/moments/starting-again'],
   loneliness: ['/moments/lonely', '/moments/homesick'],
   trauma: ['/moments/faraway', '/moments/ground'],

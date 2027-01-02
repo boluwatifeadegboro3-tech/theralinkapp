@@ -6,7 +6,6 @@ export const TOPIC_SUMMARIES: Record<string, string> = {
   'wellbeing-anger-conflict': 'Anger can be a clear message, or it can hide something softer. Learn how to cool down, say what you mean, and repair things afterwards.',
   'wellbeing-self-worth': 'If you find it hard to feel good enough, there is usually a history behind it. Learn where it can come from, and how to treat yourself more fairly.',
   'wellbeing-body-image': 'You do not have to love your body to be fair to it. This read looks at comparison, shame and changing bodies, and at small ways to feel more at ease.',
-  'wellbeing-relationships-love': 'Dating, closeness, trust, arguments and endings. What helps love to feel safe, and what is a warning sign.',
   'wellbeing-family-childhood': 'Family can be a source of love and of pain, sometimes on the same day. Understand old roles, and choose how you want to be with your family now.',
   'wellbeing-friendships': 'Making friends, keeping them, and losing them. Why it takes more time than people admit, and what to do when it is one-sided.',
   'wellbeing-loneliness-connection': 'Loneliness is the gap between the connection you have and the connection you want. Learn what eases it, whether you are alone or surrounded by people.',

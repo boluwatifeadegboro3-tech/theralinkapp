@@ -299,34 +299,6 @@ In that case, the problem is not only in your thinking. Finding others with simi
     ],
   },
 
-  'feeling-disconnected': {
-    sections: [
-      {
-        heading: 'Turning towards',
-        body: `John Gottman's research with couples found that small everyday moments matter a great deal. A "bid" is any attempt to connect: a comment, a question, a touch, a joke. Partners can turn towards the bid (respond with interest), turn away (ignore it) or turn against it (respond with irritation).
-
-In his studies, couples who stayed together turned towards each other's bids much more often than couples who later separated. The good news is that turning towards is a skill anyone can practise: looking up from your phone, responding to a small comment, asking a follow-up question.`,
-      },
-      {
-        heading: 'Talking about distance without blame',
-        body: `Raising disconnection can feel risky. It helps to start gently, speak about your own feelings, and make a clear, positive request:
-- "I've been missing you lately. Could we have an evening together this week without phones?"
-- "I feel like we've been passing each other. Can we go for a walk on Sunday and catch up?"
-
-Avoid starting with criticism, such as "You never make time for me", which tends to lead to defensiveness rather than closeness.`,
-      },
-      {
-        heading: 'Rebuilding closeness',
-        body: `Closeness often comes back through small, regular rituals rather than big gestures:
-- A proper greeting and goodbye each day.
-- A short daily check-in about each other's day.
-- A regular time together that is protected from interruptions.
-- Noticing and thanking each other for small things.
-
-Research on gratitude in relationships suggests that expressing appreciation helps both partners feel more connected.`,
-      },
-    ],
-  },
 
   'financial-stress': {
     sections: [
@@ -351,95 +323,6 @@ Be cautious about companies that charge fees for debt help or offer quick fixes.
     ],
   },
 
-  'conflict-without-damage': {
-    sections: [
-      {
-        heading: 'The four patterns to watch',
-        body: `Gottman's research identified four patterns in conflict that predict relationship breakdown, which he called the four horsemen:
-- Criticism: attacking the person rather than the behaviour. "You're so selfish."
-- Contempt: mockery, eye-rolling, sarcasm or disgust. This was the strongest predictor of all.
-- Defensiveness: deflecting responsibility. "It's not my fault, you…"
-- Stonewalling: shutting down and withdrawing from the conversation.
 
-Each has an antidote: a gentle start-up instead of criticism, appreciation instead of contempt, taking some responsibility instead of defensiveness, and a short break to calm down instead of stonewalling.`,
-      },
-      {
-        heading: 'Taking a break the right way',
-        body: `When a conversation gets heated, the body's stress response can make it almost impossible to listen. Gottman called this flooding. A short break helps, but how you take it matters.
 
-Say you need a break and when you will come back: "I'm getting too worked up. Can we take twenty minutes and come back to this?" During the break, do something calming rather than rehearsing your argument. Then return as promised. Leaving without saying when you will be back can feel like rejection to the other person.`,
-      },
-      {
-        heading: 'Phrases that help',
-        body: `- "I can see this really matters to you."
-- "Can I try saying that again, more calmly?"
-- "I think I got defensive there. What I meant was…"
-- "What would help right now?"
-- "I'm on your side, even though we disagree."
-
-These are small repair attempts. Research shows that couples who make and accept repair attempts during conflict do much better over time.`,
-      },
-    ],
-  },
-
-  'breakup-or-divorce': {
-    sections: [
-      {
-        heading: 'Why breakups hurt so much',
-        body: `Brain imaging studies have found that seeing a photo of an ex after a breakup activates brain areas involved in physical pain and in craving. This helps explain why a breakup can feel physical, and why the urge to check their social media or get in touch can be so strong.
-
-The pain is real, and it usually eases with time and distance. Reducing reminders, such as muting or unfollowing for a while, can help the urges fade more quickly.`,
-      },
-      {
-        heading: 'Rumination after a breakup',
-        body: `It is common to go over and over what went wrong. Some reflection helps you learn and move on. Endless replaying usually keeps the pain fresh without bringing new understanding.
-
-Try writing about the relationship for twenty minutes, once or twice, with the aim of making sense of it rather than finding someone to blame. Research on expressive writing suggests this can help people process difficult experiences. Then, when thoughts loop, gently bring your attention back to the present.`,
-      },
-      {
-        heading: 'Questions for reflection',
-        body: `When you feel ready, these questions can help you take what is useful from the relationship:
-- What did I value in this relationship?
-- What did I learn about what I need?
-- What would I want to do differently next time?
-- What parts of myself do I want to reconnect with now?`,
-      },
-    ],
-    extraReferences: [
-      'Kross, E. et al. (2011). Social rejection shares somatosensory representations with physical pain. Proceedings of the National Academy of Sciences, 108(15), 6270 to 6275.',
-    ],
-  },
-
-  'needs-in-relationships': {
-    sections: [
-      {
-        heading: 'Needs, wants and requests',
-        body: `It can help to separate three things:
-- A need is something important for your wellbeing, such as feeling respected, having time alone, or feeling close.
-- A preference is something you would like, but could manage without.
-- A request is a specific action that would help meet a need.
-
-For example, the need might be feeling valued, and the request might be "Could you ask about my day when you get home?" Clear, specific requests are much easier for others to respond to than general complaints.`,
-      },
-      {
-        heading: 'Where hiding needs comes from',
-        body: `Many people learned early on that having needs was risky. In some families, needs were met with irritation, mockery or not being met at all. Children adapt by becoming very independent, keeping quiet about what they want, or focusing on others' needs instead.
-
-These patterns made sense at the time. As adults, they can lead to resentment, loneliness and feeling unseen. Noticing where the pattern came from can make it easier to try something different.`,
-      },
-      {
-        heading: 'A simple script',
-        body: `This structure, adapted from nonviolent communication, can help:
-- When: describe the situation without blame. "When we didn't talk all weekend…"
-- I feel: name your feeling. "…I felt lonely…"
-- Because I need: name the need. "…because I need to feel connected to you."
-- Would you: make a clear request. "Would you be up for a walk together on Sunday?"
-
-It may feel stiff at first. Over time you can make it your own.`,
-      },
-    ],
-    extraReferences: [
-      'Rosenberg, M. B. (2015). Nonviolent Communication: A Language of Life (3rd ed.). PuddleDancer Press.',
-    ],
-  },
 };

@@ -30,9 +30,9 @@ const FOLLOW_UPS: Record<string, MomentFollowUp> = {
   'asking-for-help': { key: 'specificRequest', rawLabel: 'Ask for one specific kind of help', rawBody: 'Try: “Could you listen for ten minutes?” or “Could you help me decide the first step?” Choose someone safe; if they are unavailable, that is not a judgment of your needs.' },
   'life-figured-out': { key: 'ownTimeline', rawLabel: 'Bring the question back to this week', rawBody: 'What would support your wellbeing this week? One conversation, some rest, or exploring one option is enough to consider for now.' },
   ashamed: { key: 'fairAccount', rawLabel: 'Separate what happened from who you are', rawBody: 'Describe the facts without labels like “worthless”. If a repair is needed, choose one safe repair. If you were mistreated, the shame does not mean it was your fault.' },
-  heartbreak: { key: 'readBreakup', rawLabel: 'Read: why a breakup hurts so much', rawBody: 'A short read on why the end of a relationship can feel physical, and what tends to help in the weeks after.', to: '/library/why-breakups-hurt' },
+  heartbreak: { key: 'readBreakup', rawLabel: 'Read: the first weeks after a breakup', rawBody: 'A short read on why the end of a relationship can feel physical, and what tends to help in the weeks after.', to: '/library/why-breakups-hurt' },
   'message-my-ex': { key: 'readNoContact', rawLabel: 'Read: wanting to text your ex', rawBody: 'Why the urge is so strong, and a gentle plan for the moments it comes back.', to: '/library/wanting-to-text-your-ex' },
-  'thinking-about-them': { key: 'readRebuilding', rawLabel: 'Read: rebuilding yourself after a breakup', rawBody: 'Small, steady ways to feel more like yourself again, at your own pace.', to: '/library/rebuilding-after-a-breakup' },
+  'thinking-about-them': { key: 'readStopThinking', rawLabel: "Read: when you can't stop thinking about someone", rawBody: 'Why the mind goes on, and how to let it have a little less room.', to: '/library/how-to-stop-thinking-about-someone' },
   tearful: { key: 'comfortNow', rawLabel: 'Choose comfort, not an explanation', rawBody: 'Find a comfortable place and let your breathing be natural. You can ask someone safe to stay with you without needing to explain the tears.' },
   dreading: { key: 'prepareOnePart', rawLabel: 'Prepare one part, then stop rehearsing', rawBody: 'Write one question, gather what you need, or ask for support. You do not have to predict every possible outcome.' },
   guilty: { key: 'checkResponsibility', rawLabel: 'Check what is actually yours to repair', rawBody: 'If you caused harm, choose a proportionate repair. If the guilt is about a reasonable boundary or unmet expectations, you can keep the boundary without punishing yourself.' },
@@ -56,7 +56,7 @@ const WRITING_IDS: Record<string, string> = {
   overthinking_rest: 'overthinking-exhaustion', control_circle: 'control-everything', ask_for_help_words: 'asking-for-help',
   life_figured_out_values: 'life-figured-out', faraway_anchors: 'faraway', grief_letter: 'grief', spiralling_check: 'spiralling',
   heartbreak_kind_thing: 'heartbreak', ex_unsent_message: 'message-my-ex', ex_whole_picture: 'thinking-about-them', jealous_wish: 'jealous', homesick_connection: 'homesick', exam_nerves_focus: 'exam-nerves', after_argument_step: 'after-argument',
-  lonely_letter: 'lonely', bad_dream_note: 'bad-dream', waiting_for_news: 'waiting-for-news', switch_off_work: 'switch-off-work', about_to_snap: 'about-to-snap', numb_write: 'numb', panicky_write: 'panicky',
+  lonely_letter: 'lonely', bad_dream_note: 'bad-dream', waiting_for_news: 'waiting-for-news', switch_off_work: 'switch-off-work', no_reply: 'no-reply', about_to_snap: 'about-to-snap', numb_write: 'numb', panicky_write: 'panicky',
 };
 const MOMENT_IDS = ['spiralling', 'overwhelmed', 'ground', 'faraway', 'anger', 'grief', 'cant_sleep', 'numb', 'anxious', 'overthinking', 'low', 'lonely', 'panicky', 'racing_heart', 'restless', 'self_doubt', 'sensory_overload', ...Object.keys(FOLLOW_UPS)];
 

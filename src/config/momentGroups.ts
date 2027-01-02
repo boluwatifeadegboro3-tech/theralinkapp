@@ -57,6 +57,7 @@ export const MOMENT_GROUPS: Group[] = [
       m('message-my-ex', 'I want to message my ex', '/moments/message-my-ex', true),
       m('thinking-about-them', "I can't stop thinking about them", '/moments/thinking-about-them', true),
       m('after-argument', 'After an argument', '/moments/after-argument'),
+      m('no-reply', "They haven't replied", '/moments/no-reply', true),
       m('jealous', 'I feel jealous', '/moments/jealous'),
       m('saying-no', 'I need to say no', '/moments/saying-no'),
       m('disappointing-people', "I'm afraid of letting people down", '/moments/disappointing-people'),

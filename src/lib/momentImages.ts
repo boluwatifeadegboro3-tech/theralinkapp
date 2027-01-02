@@ -87,6 +87,7 @@ export const MOMENT_IMAGES: Record<string, string> = {
   'after-argument': calmLakeImg,
   'worst-best-likely': sunriseHillsImg,
   jealous: mistForestImg,
+  'no-reply': homeCupImg,
   'exam-nerves': valleyRiverImg,
   custom: startingAgainImg,
 };

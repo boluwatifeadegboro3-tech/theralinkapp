@@ -112,24 +112,6 @@ const FIRST_SEARCH_PHRASE_GUIDES: LibraryGuide[] = [
     ],
   },
   {
-    id: 'how-to-get-over-a-breakup',
-    category: 'relationships',
-    title: 'How to get over a breakup',
-    summary: 'Why a breakup can hurt in your body as well as your mind, what tends to help in the first weeks, and how to rebuild a life that feels like yours.',
-    minutes: 7,
-    references: ['Fisher, H. E., Brown, L. L., Aron, A., Strong, G., & Mashek, D. (2010). Reward, addiction, and emotion regulation systems associated with rejection in love. Journal of Neurophysiology, 104(1).', 'Sbarra, D. A., & Emery, R. E. (2005). The emotional sequelae of nonmarital relationship dissolution. Personal Relationships, 12(2).', 'Larson, G. M., & Sbarra, D. A. (2015). Participating in research on romantic breakups promotes emotional recovery via changes in self-concept clarity. Social Psychological and Personality Science, 6(4).'],
-    tryIt: { label: 'Try the "My heart is broken" Moment', to: '/moments/heartbreak' },
-    sections: [
-      { heading: 'Why it hurts so much', body: 'The end of a relationship can feel physical: a heavy chest, poor sleep, no appetite, or a restless pull towards the other person. Research suggests rejection in love activates some of the same brain systems involved in craving and reward. These reactions are real, and they usually ease with time.' },
-      { heading: 'What is normal in the first weeks', body: 'Waves of sadness, anger, relief, guilt or longing can all arrive in the same day. You may replay conversations or check their profiles. Many people feel worst in the evenings and at weekends, when the old routine leaves a gap.' },
-      { heading: 'Things that tend to help', body: '- Keep a basic routine: meals, sleep, some daylight and movement.\n- Limit contact and checking for a while. Muting or archiving can feel kinder than deleting.\n- Tell one or two people what happened, so you are not carrying it alone.\n- Write about the relationship as a whole story, good and hard parts, rather than replaying single moments.\n- Plan small things for the hours that feel emptiest.' },
-      { heading: 'When you want to message them', body: 'The urge to text often peaks late at night or after a trigger. Pause first: breathe out slowly, then write the message somewhere private instead of sending it. Ask what you need right now, such as comfort or answers, and whether someone else or something else could meet that need tonight.' },
-      { heading: 'Rebuilding who you are', body: 'Breakups can blur your sense of who you are, especially after a long relationship. Small steps help: returning to a hobby, seeing friends you drifted from, or trying something that is only yours. A clearer sense of self is linked with feeling better over time.' },
-      { heading: 'A small step for today', body: 'Choose one hour that feels hardest, often the evening, and plan one small thing for it: a call, a walk, a meal with someone, or a film you have wanted to see.' },
-      { heading: 'When to look for more support', body: `If low mood lasts most days for more than two weeks, you stop eating or sleeping, or you feel unsafe, talk to a GP, doctor or therapist. ${HELP}` },
-    ],
-  },
-  {
     id: 'how-to-stop-texting-your-ex',
     category: 'relationships',
     title: 'How to stop texting your ex',
@@ -180,11 +162,6 @@ const FIRST_FAQ: Record<string, { q: string; a: string }[]> = {
     { q: 'What is an example of a healthy boundary?', a: '"I do not answer work messages after 7pm" or "I can stay for an hour, then I need to go." A boundary describes what you will do.' },
     { q: 'How do I set boundaries without feeling guilty?', a: 'Keep it short and kind, expect some discomfort, and remember the guilt is usually from breaking an old habit.' },
     { q: 'What if someone ignores my boundaries?', a: 'Repeat it calmly and follow through on what you said you would do. Repeated disregard is worth taking seriously.' },
-  ],
-  'how-to-get-over-a-breakup': [
-    { q: 'How long does it take to get over a breakup?', a: 'It varies widely. Cutting contact, leaning on friends and keeping routines usually helps the pain ease over weeks to months.' },
-    { q: 'Should I stay friends with my ex?', a: 'Often not straight away. Some distance usually makes it easier to heal, whatever you decide later.' },
-    { q: 'Is it normal to feel physically sick after a breakup?', a: 'Yes. Breakups can affect sleep, appetite and energy. If it lasts weeks, talk to a doctor.' },
   ],
   'how-to-stop-texting-your-ex': [
     { q: 'Why do I want to text my ex?', a: 'Missing someone, loneliness, or wanting closure can all create a strong urge. It usually peaks and then passes if you wait.' },

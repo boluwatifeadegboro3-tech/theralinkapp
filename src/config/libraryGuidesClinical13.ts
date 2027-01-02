@@ -6,83 +6,6 @@ import type { GuideRewrite } from './libraryGuideRewrites';
  * "Try it" link; only the summary and sections are replaced.
  */
 export const EVERYDAY_REWRITES_A: Record<string, GuideRewrite> = {
-  'why-breakups-hurt': {
-    subtopic: 'Breakups and endings',
-    summary: 'A breakup can hurt like a physical injury, and for good reason. Understanding what is happening in your mind and body makes the pain less frightening and helps you through the first weeks.',
-    sections: [
-      {
-        heading: 'It hurts in the body too',
-        body: `People often describe heartbreak as an ache in the chest, a knot in the stomach, or feeling winded. This is not just a figure of speech. Brain imaging studies show that social rejection activates some of the same areas involved in physical pain. Stress hormones rise, sleep and appetite change, and concentration can disappear.
-
-If you feel physically unwell after a breakup, you are not being dramatic. Your body is reacting to a real loss.`,
-      },
-      {
-        heading: 'Like withdrawal',
-        body: `Romantic love involves the brain's reward system, the same system involved in cravings. When a relationship ends, that system keeps looking for the person. This is why you might check their social media, replay memories, or feel a strong pull to contact them, even when you know it will not help.
-
-Researchers have compared the early weeks after a breakup to withdrawal. Cravings come in waves, are strongest early on, and gradually ease with time, especially when you are not repeatedly "topping up" with contact or checking.`,
-      },
-      {
-        heading: 'Many feelings at once',
-        body: `Breakups rarely bring just one feeling. You might feel:
-- Sadness and grief, for the person and the future you imagined
-- Anger, at them, at yourself, or at the situation
-- Relief, especially if the relationship was difficult, followed by guilt about feeling relieved
-- Fear, about being alone or starting again
-- Shame or rejection, if you did not choose the ending
-- Numbness, as if it has not quite sunk in
-
-Feelings can switch quickly, sometimes within the same hour. This is normal grief, not a sign that something is wrong with you.`,
-      },
-      {
-        heading: 'Why some breakups hit harder',
-        body: `A breakup can feel especially hard when:
-- It was sudden or unexpected
-- You did not choose it
-- Your lives were closely linked, through a home, children, friends or work
-- It brings back earlier losses or rejections
-- Your sense of who you are was tied up with the relationship
-- You were already under stress, or have a history of depression or anxiety
-
-People with an anxious attachment style, who tend to fear abandonment, may find the loss of closeness particularly painful. This is understandable, and it can be worked with.`,
-      },
-      {
-        heading: 'What helps early on',
-        body: `Look after the basics. Try to eat regular meals, even small ones, keep some routine, and move a little each day. Sleep may be disrupted; a regular wake-up time helps.
-
-Lean on people. Tell friends or family what has happened. You do not have to explain everything. Company, even quiet company, helps.
-
-Limit contact and checking. Muting or unfollowing them for a while is not petty; it gives your mind a chance to settle.
-
-Let feelings come and go. Crying, writing or talking can help. Trying to push feelings away completely often makes them louder.
-
-Be careful with alcohol. It can numb pain briefly but tends to deepen low mood and make late-night messages more likely.
-
-Give it time. There is no set timeline, but most people find the intensity eases over weeks and months.`,
-      },
-      {
-        heading: 'An example',
-        body: `Tom, 31, was blindsided when his partner of five years ended their relationship. For the first few weeks, he could barely eat, woke at 4am every day, and checked her social media constantly. He felt embarrassed that he was struggling so much.
-
-A friend suggested he mute her accounts and come for dinner twice a week. He started walking every morning and wrote down his thoughts when they kept him awake. The pain came in waves, but slowly the waves got further apart. Three months later, he noticed he had gone a whole day without thinking about her, and felt both sad and relieved.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'In everyday life',
-        body: `Small things can catch you off guard: a song, a place, a shared joke, the time of day you used to talk. Expect these moments, and have a plan, such as texting a friend or going for a short walk. Over time, reminders lose some of their sting.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `Consider talking to a GP or therapist if, after several weeks, you are still struggling to eat, sleep or function, if low mood is not lifting, or if you are drinking more to cope. If the breakup involved abuse or control, specialist support services can help. If you have thoughts of ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Kross, E. et al. (2011). Social rejection shares somatosensory representations with physical pain. Proceedings of the National Academy of Sciences, 108(15), 6270 to 6275.',
-      'Fisher, H. E. et al. (2010). Reward, addiction, and emotion regulation systems associated with rejection in love. Journal of Neurophysiology, 104(1), 51 to 60.',
-      'Field, T. (2011). Romantic breakups, heartbreak and bereavement. Psychology, 2(4), 382 to 387.',
-    ],
-  },
   'wanting-to-text-your-ex': {
     subtopic: 'Breakups and endings',
     summary: 'The urge to message an ex can be overwhelming, especially late at night. Understanding why it is so strong, and having a plan for the moment, helps you decide what you really want to do.',
@@ -159,79 +82,6 @@ This is a composite example.`,
       'Fisher, H. E. et al. (2010). Reward, addiction, and emotion regulation systems associated with rejection in love. Journal of Neurophysiology, 104(1), 51 to 60.',
       'Bowen, S. & Marlatt, A. (2009). Surfing the urge: brief mindfulness-based intervention for college student smokers. Psychology of Addictive Behaviors, 23(4), 666 to 671.',
       'Fox, J. & Tokunaga, R. S. (2015). Romantic partner monitoring after breakups. Cyberpsychology, Behavior, and Social Networking, 18(9), 491 to 498.',
-    ],
-  },
-  'rebuilding-after-a-breakup': {
-    subtopic: 'Breakups and endings',
-    summary: 'After the first shock of a breakup, there is often a quieter question: who am I now? Rebuilding takes time, and it can also be a chance to reconnect with parts of yourself that got lost.',
-    sections: [
-      {
-        heading: 'Who am I without us?',
-        body: `In a relationship, our sense of self often becomes intertwined with our partner's: shared routines, friends, plans, jokes and even opinions. When it ends, people often feel unsure who they are. Research shows that this loss of clarity about yourself is linked with more distress after a breakup.
-
-Feeling lost is not a sign that you will always feel this way. It is a sign that you are in the middle of adjusting.`,
-      },
-      {
-        heading: 'Notice what is still yours',
-        body: `Make a list of things that are still part of you, whatever happened in the relationship:
-- Values you care about, such as kindness, honesty, creativity or fairness
-- People who matter to you
-- Interests and skills you have, or used to have
-- Places where you feel like yourself
-- Things you are proud of
-
-You might also notice things you set aside during the relationship that you would like to return to.`,
-      },
-      {
-        heading: 'Make sense of it, kindly',
-        body: `It is natural to go over what happened. Some reflection can be helpful; endless replaying is not. Writing about the relationship can help, especially when it includes what you learned and what you want in future, not only what went wrong.
-
-Try to avoid placing all the blame on yourself, or all of it on your ex. Most relationships end because of a mix of things. You can take responsibility for your part without turning on yourself.`,
-      },
-      {
-        heading: 'Build new small routines',
-        body: `Breakups often leave gaps in your week: evenings, weekends, meals, holidays. Filling a few of those gaps with new routines can help:
-- A regular call with a friend
-- A class, sport or group
-- A morning walk or coffee spot
-- Cooking a new recipe each week
-- A project you have been putting off
-
-Start small. The aim is not to keep busy every minute, but to rebuild a life that feels like yours.`,
-      },
-      {
-        heading: 'Reconnecting with people',
-        body: `Friendships sometimes get neglected during a relationship, or shared friends can feel complicated afterwards. Reaching out can feel awkward, but most people are glad to hear from you. A simple message, such as "I have missed you, are you free for a coffee?", is enough.
-
-If you have lost friends in the breakup, it may also be a time to meet new people through shared interests.`,
-      },
-      {
-        heading: 'Dating again, when you are ready',
-        body: `There is no right time to start dating again. Some people want to straight away; others need months or longer. It can help to ask yourself whether you are looking for connection, distraction, or reassurance, and whether you feel able to get to know someone new for who they are.
-
-If you notice you are comparing everyone to your ex, or using dating mainly to avoid painful feelings, it may help to wait a little longer.`,
-      },
-      {
-        heading: 'An example',
-        body: `Jo, 38, had been with her partner for twelve years. After they separated, she realised she had stopped doing many things she loved, including painting and seeing her university friends.
-
-At first, weekends felt empty and frightening. She signed up for a weekly art class and messaged two old friends. Some days she still felt sad and unsure of herself, but she started to recognise parts of herself she had missed. A year on, she says the breakup was one of the hardest things she has been through, and also when she found her way back to herself.
-
-This is a composite example.`,
-      },
-      {
-        heading: 'In everyday life',
-        body: `Expect progress to be uneven. You might feel strong one week and floored the next, especially around anniversaries, holidays or news about your ex. Setbacks do not undo the work you have done.`,
-      },
-      {
-        heading: 'When to look for more support',
-        body: `If you feel stuck in grief, unable to function, or very low for a long time, a therapist can help you work through the loss and rebuild. If you have thoughts of ending your life, please use Get help now.`,
-      },
-    ],
-    extraReferences: [
-      'Slotter, E. B., Gardner, W. L. & Finkel, E. J. (2010). Who am I without you? The influence of romantic breakup on the self-concept. Personality and Social Psychology Bulletin, 36(2), 147 to 160.',
-      'Larson, G. M. & Sbarra, D. A. (2015). Participating in research on romantic breakups promotes emotional recovery via changes in self-concept clarity. Social Psychological and Personality Science, 6(4), 399 to 406.',
-      'Lewandowski, G. W. & Bizzoco, N. M. (2007). Addition through subtraction: growth following the dissolution of a low quality relationship. Journal of Positive Psychology, 2(1), 40 to 54.',
     ],
   },
   'comparison-online': {
@@ -396,20 +246,6 @@ This is a composite example.`,
 
 /** Extra depth, inserted before each rewrite's support section. */
 const MORE_A: Record<string, { heading: string; body: string }[]> = {
-  'why-breakups-hurt': [
-    {
-      heading: 'Grief without a funeral',
-      body: `A breakup is a real loss, but it rarely gets the recognition other losses do. There is no ceremony, no time off work, and people may expect you to move on quickly. You may also be grieving a future you had imagined: a home, children, holidays, growing old together.
-
-Psychologists sometimes call this disenfranchised grief, meaning grief that is not fully acknowledged by others. Naming it as grief can help you give yourself permission to feel it, and to ask for support.`,
-    },
-    {
-      heading: 'If you were the one who ended it',
-      body: `Ending a relationship can hurt too. You might feel guilt, doubt, loneliness or sadness, even if you know it was the right decision. Others may assume you are fine and offer less support.
-
-It is possible to be sure about a decision and still grieve it. Let yourself feel the loss, and remember why you made the choice.`,
-    },
-  ],
   'wanting-to-text-your-ex': [
     {
       heading: 'Checking their social media',
@@ -422,24 +258,6 @@ If you notice you are checking often, try the same plan you use for texting: not
       body: `Many people want to contact an ex to get answers or closure. Sometimes a calm conversation can help. Often, though, the answers you get do not settle the questions, or the other person cannot give what you need.
 
 Closure is often something we build ourselves: making sense of what happened, accepting that some questions may not be answered, and deciding what we take forward. Writing an unsent letter can be a way to say what you need to say.`,
-    },
-  ],
-  'rebuilding-after-a-breakup': [
-    {
-      heading: 'Looking after your body',
-      body: `Grief and stress affect your body, and your body affects how you cope. During the months after a breakup, it helps to keep coming back to the basics: regular sleep and meals, some movement each day, time outdoors, and keeping alcohol in check.
-
-These things might feel small compared to the size of the loss, but they give your mind a steadier base for rebuilding.`,
-    },
-    {
-      heading: 'Growth after a breakup',
-      body: `Research on breakups shows that, alongside pain, many people later report positive changes: more independence, clearer values, closer friendships, or a better understanding of what they want in a relationship.
-
-This does not mean the breakup was "for the best", or that you should look for silver linings while you are hurting. It means that, over time, people often find they have grown in ways they did not expect. Reflecting on what you have learned, when you are ready, can help this happen.`,
-    },
-    {
-      heading: 'Patterns worth looking at',
-      body: `If you notice the same difficulties across several relationships, such as choosing partners who are unavailable, losing yourself, or ending things when they get close, it may be worth exploring with a therapist. Understanding patterns, often linked to early experiences and attachment, can help you build the kind of relationship you want.`,
     },
   ],
   'comparison-online': [

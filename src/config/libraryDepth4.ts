@@ -209,39 +209,6 @@ She did not begin to like her photographs. She decided to be in them. At her nie
 If you are restricting food, bingeing, vomiting, or spending hours on one part of your appearance, please speak to a doctor. These can be treated.`,
     'Alleva, J. M. et al. (2015). A meta-analytic review of stand-alone interventions to improve body image. PLoS ONE, 10(9), e0139177.',
   ),
-  'wellbeing-relationships-love': topicDepth(
-    `- Waiting for a message, and reading meaning into its length
-- Being someone's choice, but not their priority
-- Having the same argument in different clothes
-- Feeling lonely beside someone
-- Being so afraid of losing a person that you lose yourself
-- Wondering if this is love, habit or hope
-
-Every relationship has difficult weeks. It helps to look at the pattern over months: do you feel mostly safe, mostly respected and mostly yourself?`,
-    `We often judge a relationship by how it handles bad news. Researchers have also looked at good news. In a well-known set of studies, people who shared something good with others felt better for it. When a partner responded with real interest and warmth, the relationship tended to be stronger. A flat "that is nice", or a list of problems, did not have the same link.
-
-It is a small thing that you can use tonight.`,
-    `Turn towards. When they say something small, look up. "Really? What did she say then?"
-
-Ask for something you can see. "I want more love" is hard to give. "Could we eat together on Wednesdays, without phones?" is not.
-
-Begin softly. The first sentence often decides the conversation. "I miss you" opens more than "You never".
-
-Keep your own life. Friends, interests and money of your own make it possible to choose the relationship, instead of needing it.
-
-If you are dating, go by what they do. Interest is usually visible. If you need to be a detective, that is information.`,
-    `Yusuf got the job on a Friday and told his girlfriend from the car park. She said, "Is it not a long way?" He said it did not matter. That evening he told a friend on the phone, and heard his own voice become excited again.
-
-He nearly left it there. On Sunday he said, "I wanted you to be happy with me first." She said she had been frightened that he would move away. They had both been right, about different things. She asked him to tell her again, from the beginning.`,
-    `"If it is right, it will be easy." Good relationships still need work. The work should not be to feel safe.
-
-"Jealousy proves love." It proves fear. What people do with it matters.
-
-"I can change them." You can ask. You cannot do it for them.
-
-If you are afraid of your partner, controlled, or hurt, this is not a communication problem. Please use Get help now.`,
-    'Gable, S. L., Reis, H. T., Impett, E. A. & Asher, E. R. (2004). What do you do when things go right? The intrapersonal and interpersonal benefits of sharing positive events. Journal of Personality and Social Psychology, 87(2), 228 to 245.',
-  ),
   'wellbeing-family-childhood': topicDepth(
     `- Going home and turning into your fifteen-year-old self
 - Being the one who keeps the peace, or the one who gets the blame

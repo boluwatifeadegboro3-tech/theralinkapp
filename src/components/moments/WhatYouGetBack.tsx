@@ -90,6 +90,10 @@ const FALLBACKS: Record<string, { worth_knowing: string; this_week: string }> = 
     worth_knowing: "You cannot keep everyone happy all the time. Disappointing someone is not the same as hurting them.",
     this_week: "Notice one time you said yes only to avoid disappointing someone.",
   },
+  no_reply: {
+    worth_knowing: 'A silence tells you very little. The mind would rather have bad news than no news, so it fills the gap.',
+    this_week: 'Choose two times a day for looking at your messages, and leave them alone in between.',
+  },
   switch_off_work: {
     worth_knowing: 'A task you have written down with its next step is easier for the mind to let go of. That is why a clear last line at work helps the evening.',
     this_week: 'Before you stop work, write the first thing you will do tomorrow.',
